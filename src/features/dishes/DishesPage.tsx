@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
 import { Pencil, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { DataTable, type DataTableColumn } from '@/components/common/DataTable';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/features/auth/useAuth';
+import { displayName } from '@/lib/format';
 import { formatINR } from '@/lib/money';
 import { cn } from '@/lib/utils';
 import type { Dish } from '@/types/database';
@@ -11,7 +13,7 @@ import { DishFormDialog } from './DishFormDialog';
 import { useDishesList } from './useDishes';
 
 export function DishesPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const role = useAuth((s) => s.profile?.role);
   const canEdit = role === 'owner' || role === 'manager';
 
@@ -50,7 +52,9 @@ export function DishesPage() {
       header: t('dishes.nameEn'),
       cell: (dish) => (
         <div>
-          <p className="font-medium">{dish.name_en}</p>
+          <Link to={`/dishes/${dish.id}`} className="font-medium text-primary hover:underline">
+            {displayName(dish, i18n.language)}
+          </Link>
           {dish.name_gu && (
             <p className="text-xs text-muted-foreground">{dish.name_gu}</p>
           )}

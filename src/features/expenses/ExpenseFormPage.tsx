@@ -11,6 +11,7 @@ import {
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Combobox } from '@/components/common/Combobox';
 import { MoneyInput } from '@/components/common/MoneyInput';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -21,6 +22,7 @@ import { useCategoriesList } from '@/features/settings/useSettings';
 import { useVendorsList } from '@/features/vendors/useVendors';
 import { getErrorMessage } from '@/hooks/useCrudMutation';
 import { formatDate } from '@/lib/format';
+import { EXPENSE_PAY_MODE_KEY } from '@/lib/i18nKeys';
 import { cn } from '@/lib/utils';
 import { useToastStore } from '@/stores/toast';
 import { useUiStore } from '@/stores/ui';
@@ -79,7 +81,6 @@ export function ExpenseFormPage() {
     [categories],
   );
 
-  const [eventSearch, setEventSearch] = useState('');
   const [vendorSearch, setVendorSearch] = useState('');
 
   // Receipt state
@@ -149,17 +150,6 @@ export function ExpenseFormPage() {
       if (previewUrl) URL.revokeObjectURL(previewUrl);
     };
   }, [previewUrl]);
-
-  const filteredEvents = useMemo(() => {
-    const q = eventSearch.trim().toLowerCase();
-    if (!q) return events;
-    return events.filter(
-      (ev) =>
-        (ev.title?.toLowerCase().includes(q) ?? false) ||
-        (ev.bill_no != null && String(ev.bill_no).includes(q)) ||
-        formatDate(ev.event_date).includes(q),
-    );
-  }, [events, eventSearch]);
 
   const filteredVendors = useMemo(() => {
     const q = vendorSearch.trim().toLowerCase();
@@ -329,6 +319,21 @@ export function ExpenseFormPage() {
           <CardTitle className="text-xl">
             {isEdit ? t('expenses.editExpense') : t('expenses.newExpense')}
           </CardTitle>
+          {!isEdit && (
+            <div className="mt-2 flex gap-2">
+              <Button type="button" size="sm" variant="default">
+                {t('expenses.regularExpense')}
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => navigate('/inventory/purchase')}
+              >
+                {t('inventory.stockPurchaseBadge')}
+              </Button>
+            </div>
+          )}
         </CardHeader>
         <CardContent>
           <form
@@ -396,35 +401,18 @@ export function ExpenseFormPage() {
 
             {/* 3. Event (searchable, General overhead first) */}
             <div className="space-y-2">
-              <Label htmlFor="expense-event-search" className="text-sm font-medium">
-                {t('expenses.event')}
-              </Label>
-              <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  id="expense-event-search"
-                  value={eventSearch}
-                  onChange={(e) => setEventSearch(e.target.value)}
-                  placeholder={t('expenses.searchEvent')}
-                  className="min-h-[44px] pl-9"
-                />
-              </div>
-              <select
+              <Label className="text-sm font-medium">{t('expenses.event')}</Label>
+              <Combobox
                 aria-label={t('expenses.event')}
+                placeholder={t('expenses.generalOverhead')}
+                searchPlaceholder={t('expenses.searchEvent')}
+                options={events.map((ev) => ({
+                  value: ev.id,
+                  label: `${ev.bill_no ? `#${ev.bill_no} · ` : ''}${ev.title || t('orders.title')} (${formatDate(ev.event_date)})`,
+                }))}
                 value={selectedEventId ?? ''}
-                onChange={(e) =>
-                  setValue('event_id', e.target.value ? e.target.value : null)
-                }
-                className="flex min-h-[44px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-              >
-                <option value="">{t('expenses.generalOverhead')}</option>
-                {filteredEvents.map((ev) => (
-                  <option key={ev.id} value={ev.id}>
-                    {ev.bill_no ? `#${ev.bill_no} · ` : ''}
-                    {ev.title || t('orders.title')} ({formatDate(ev.event_date)})
-                  </option>
-                ))}
-              </select>
+                onChange={(val) => setValue('event_id', val ? val : null)}
+              />
             </div>
 
             {/* 4. Payment mode */}
@@ -447,7 +435,7 @@ export function ExpenseFormPage() {
                           : 'border-input bg-background hover:bg-muted',
                       )}
                     >
-                      {t(`expenses.modes.${m}`)}
+                      {t(EXPENSE_PAY_MODE_KEY[m])}
                     </button>
                   );
                 })}

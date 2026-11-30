@@ -10,6 +10,7 @@ import { MoneyInput } from '@/components/common/MoneyInput';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { PRICING_MODE_KEY } from '@/lib/i18nKeys';
 import { formatINR } from '@/lib/money';
 import { cn } from '@/lib/utils';
 import type { PricingMode, PricingRule } from '@/types/database';
@@ -163,7 +164,7 @@ export function PricingRulesTab() {
     {
       key: 'mode',
       header: t('settings.pricingRules.mode'),
-      cell: (r) => t(`settings.pricingRules.modes.${r.mode}`),
+      cell: (r) => t(PRICING_MODE_KEY[r.mode]),
     },
     {
       key: 'rate',
@@ -264,7 +265,7 @@ export function PricingRulesTab() {
               >
                 {PRICING_MODES.map((m) => (
                   <option key={m} value={m}>
-                    {t(`settings.pricingRules.modes.${m}`)}
+                    {t(PRICING_MODE_KEY[m])}
                   </option>
                 ))}
               </select>

@@ -223,15 +223,22 @@ export function useUpdateExpense() {
 export function useSoftDeleteExpense() {
   const { t } = useTranslation();
   return useCrudMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from('expenses')
-        .update({ deleted_at: new Date().toISOString() })
-        .eq('id', id);
-      if (error) throw error;
+    mutationFn: async (input: string | { id: string; isStockPurchase?: boolean }) => {
+      const id = typeof input === 'string' ? input : input.id;
+      const isStock = typeof input === 'string' ? false : Boolean(input.isStockPurchase);
+      if (isStock) {
+        const { error } = await supabase.rpc('delete_purchase', { p_expense: id });
+        if (error) throw error;
+      } else {
+        const { error } = await supabase
+          .from('expenses')
+          .update({ deleted_at: new Date().toISOString() })
+          .eq('id', id);
+        if (error) throw error;
+      }
       return id;
     },
-    invalidateKeys: [expensesKeys.all, ['orders'], ['vendors']],
+    invalidateKeys: [expensesKeys.all, ['orders'], ['vendors'], ['inventory'], ['cashbook'], ['dashboard']],
     successMessage: t('common.deleted'),
   });
 }

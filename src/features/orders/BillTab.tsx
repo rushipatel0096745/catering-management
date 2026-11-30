@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { formatDate } from '@/lib/format';
+import { BILL_LAYOUT_KEY, BILL_TYPE_KEY } from '@/lib/i18nKeys';
 import { formatINR } from '@/lib/money';
 import {
   BillPdf,
@@ -161,7 +162,7 @@ export function BillTab({
                       docType === type ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'
                     }`}
                   >
-                    {t(`bill.types.${type}`)}
+                    {t(BILL_TYPE_KEY[type])}
                   </button>
                 ))}
               </div>
@@ -201,7 +202,7 @@ export function BillTab({
                       layout === lay ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'
                     }`}
                   >
-                    {t(`bill.layouts.${lay}`)}
+                    {t(BILL_LAYOUT_KEY[lay])}
                   </button>
                 ))}
               </div>

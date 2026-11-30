@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ReceiptViewerDialog } from '@/features/expenses/ReceiptViewerDialog';
 import { formatDate } from '@/lib/format';
+import { PAY_MODE_KEY } from '@/lib/i18nKeys';
 import { formatINR } from '@/lib/money';
 import { cn } from '@/lib/utils';
 import type { VendorPayment } from '@/types/database';
@@ -219,7 +220,7 @@ export function VendorDetailPage() {
                     <div className="min-w-0">
                       <p className="font-medium">
                         {formatDate(pay.paid_on)} ·{' '}
-                        {t(`orders.payments.modes.${pay.mode}`)}
+                        {t(PAY_MODE_KEY[pay.mode])}
                       </p>
                       {pay.note && (
                         <p className="text-xs text-muted-foreground">{pay.note}</p>

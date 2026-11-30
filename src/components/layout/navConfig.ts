@@ -1,5 +1,6 @@
 import {
   BarChart3,
+  BookOpen,
   Boxes,
   CalendarDays,
   ClipboardCheck,
@@ -32,7 +33,7 @@ export const NAV_ITEMS: NavItem[] = [
     to: '/',
     labelKey: 'nav.dashboard',
     icon: LayoutDashboard,
-    roles: OFFICE_ROLES,
+    roles: ALL_ROLES,
     mobilePrimary: true,
   },
   {
@@ -93,6 +94,12 @@ export const NAV_ITEMS: NavItem[] = [
     labelKey: 'nav.vendors',
     icon: Store,
     roles: ALL_ROLES,
+  },
+  {
+    to: '/cashbook',
+    labelKey: 'nav.cashbook',
+    icon: BookOpen,
+    roles: OFFICE_ROLES,
   },
   {
     to: '/reports',

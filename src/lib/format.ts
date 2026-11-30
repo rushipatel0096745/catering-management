@@ -22,3 +22,16 @@ export function formatTime(value: string | null | undefined): string {
   if (!value) return '';
   return value.slice(0, 5);
 }
+
+/**
+ * Show a database row's name in the active UI language, falling back to English.
+ */
+export function displayName(
+  row: { name_en: string; name_gu?: string | null; name_hi?: string | null } | null | undefined,
+  lang: string,
+): string {
+  if (!row) return '—';
+  if (lang === 'gu' && row.name_gu) return row.name_gu;
+  if (lang === 'hi' && row.name_hi) return row.name_hi;
+  return row.name_en;
+}

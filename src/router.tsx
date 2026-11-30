@@ -1,10 +1,21 @@
+import { lazy, Suspense } from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { PlaceholderPage } from '@/components/common/PlaceholderPage';
 import { AppShell } from '@/components/layout/AppShell';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { RequireAuth } from '@/features/auth/RequireAuth';
 import { RequireRole } from '@/features/auth/RequireRole';
+import { DashboardPage } from '@/features/dashboard/DashboardPage';
+import { DishDetailPage } from '@/features/dishes/DishDetailPage';
 import { DishesPage } from '@/features/dishes/DishesPage';
+import { EquipmentDetailPage } from '@/features/equipment/EquipmentDetailPage';
+import { EquipmentPage } from '@/features/equipment/EquipmentPage';
+import { InventoryPage } from '@/features/inventory/InventoryPage';
+import { ItemDetailPage } from '@/features/inventory/ItemDetailPage';
+import { ItemsPage } from '@/features/inventory/ItemsPage';
+import { MovementsPage } from '@/features/inventory/MovementsPage';
+import { PurchasePage } from '@/features/inventory/PurchasePage';
+import { CashbookPage } from '@/features/cashbook/CashbookPage';
 import { ExpenseFormPage } from '@/features/expenses/ExpenseFormPage';
 import { ExpensesListPage } from '@/features/expenses/ExpensesListPage';
 import { OrderDetailPage } from '@/features/orders/OrderDetailPage';
@@ -17,6 +28,10 @@ import { StaffPage } from '@/features/staff/StaffPage';
 import { VendorDetailPage } from '@/features/vendors/VendorDetailPage';
 import { VendorsPage } from '@/features/vendors/VendorsPage';
 import type { AppRole } from '@/types/database';
+
+const ReportsPage = lazy(() =>
+  import('@/features/reports/ReportsPage').then((m) => ({ default: m.ReportsPage })),
+);
 
 const ALL_ROLES: AppRole[] = ['owner', 'manager', 'accountant', 'supervisor'];
 const OFFICE_ROLES: AppRole[] = ['owner', 'manager', 'accountant'];
@@ -42,7 +57,11 @@ export const router = createBrowserRouter([
         children: [
           {
             path: '/',
-            element: roleGuard(OFFICE_ROLES, 'nav.dashboard'),
+            element: (
+              <RequireRole roles={ALL_ROLES}>
+                <DashboardPage />
+              </RequireRole>
+            ),
           },
           {
             path: '/orders',
@@ -90,7 +109,11 @@ export const router = createBrowserRouter([
           },
           {
             path: '/dishes/:id',
-            element: roleGuard(['owner', 'manager'], 'nav.dishDetail'),
+            element: (
+              <RequireRole roles={OFFICE_ROLES}>
+                <DishDetailPage />
+              </RequireRole>
+            ),
           },
           {
             path: '/expenses',
@@ -142,15 +165,59 @@ export const router = createBrowserRouter([
           },
           {
             path: '/inventory',
-            element: roleGuard(ALL_ROLES, 'nav.inventory'),
+            element: (
+              <RequireRole roles={ALL_ROLES}>
+                <InventoryPage />
+              </RequireRole>
+            ),
+          },
+          {
+            path: '/inventory/items',
+            element: (
+              <RequireRole roles={ALL_ROLES}>
+                <ItemsPage />
+              </RequireRole>
+            ),
+          },
+          {
+            path: '/inventory/items/:id',
+            element: (
+              <RequireRole roles={ALL_ROLES}>
+                <ItemDetailPage />
+              </RequireRole>
+            ),
+          },
+          {
+            path: '/inventory/purchase',
+            element: (
+              <RequireRole roles={ALL_ROLES}>
+                <PurchasePage />
+              </RequireRole>
+            ),
           },
           {
             path: '/inventory/movements',
-            element: roleGuard(ALL_ROLES, 'nav.stockMovements'),
+            element: (
+              <RequireRole roles={ALL_ROLES}>
+                <MovementsPage />
+              </RequireRole>
+            ),
           },
           {
             path: '/equipment',
-            element: roleGuard(ALL_ROLES, 'nav.equipment'),
+            element: (
+              <RequireRole roles={ALL_ROLES}>
+                <EquipmentPage />
+              </RequireRole>
+            ),
+          },
+          {
+            path: '/equipment/:id',
+            element: (
+              <RequireRole roles={ALL_ROLES}>
+                <EquipmentDetailPage />
+              </RequireRole>
+            ),
           },
           {
             path: '/vendors',
@@ -169,8 +236,22 @@ export const router = createBrowserRouter([
             ),
           },
           {
+            path: '/cashbook',
+            element: (
+              <RequireRole roles={OFFICE_ROLES}>
+                <CashbookPage />
+              </RequireRole>
+            ),
+          },
+          {
             path: '/reports',
-            element: roleGuard(OFFICE_ROLES, 'nav.reports'),
+            element: (
+              <RequireRole roles={OFFICE_ROLES}>
+                <Suspense fallback={<div className="h-40 animate-pulse rounded-lg border bg-muted/40" />}>
+                  <ReportsPage />
+                </Suspense>
+              </RequireRole>
+            ),
           },
           {
             path: '/settings',

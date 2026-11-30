@@ -5,7 +5,7 @@ import gu from '@/locales/gu.json';
 import hi from '@/locales/hi.json';
 import { useUiStore } from '@/stores/ui';
 
-const savedLanguage = useUiStore.getState().language;
+const savedLanguage = useUiStore.getState().language || 'en';
 
 void i18n.use(initReactI18next).init({
   resources: {
@@ -15,6 +15,14 @@ void i18n.use(initReactI18next).init({
   },
   lng: savedLanguage,
   fallbackLng: 'en',
+  returnNull: false,
+  returnEmptyString: false,
+  saveMissing: import.meta.env.DEV,
+  missingKeyHandler: import.meta.env.DEV
+    ? (lngs, _ns, key) => {
+        console.warn(`[i18n] Missing key "${key}" for`, lngs);
+      }
+    : undefined,
   interpolation: {
     escapeValue: false,
   },

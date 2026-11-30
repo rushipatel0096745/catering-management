@@ -5,6 +5,7 @@ import { Link, useBlocker, useNavigate, useParams, useSearchParams } from 'react
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertTriangle, ArrowLeft, Loader2, Plus, Trash2, Users, X } from 'lucide-react';
 import { z } from 'zod';
+import { Combobox } from '@/components/common/Combobox';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { MoneyInput } from '@/components/common/MoneyInput';
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,7 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/features/auth/useAuth';
 import { useDishesList } from '@/features/dishes/useDishes';
 import { usePricingRulesList } from '@/features/settings/useSettings';
+import { EVENT_STATUS_KEY, PRICING_MODE_KEY, SERVICE_TYPE_KEY } from '@/lib/i18nKeys';
 import { formatINR } from '@/lib/money';
 import type { Dish, EventStatus, PricingMode, ServiceType } from '@/types/database';
 import { DishPicker } from './DishPicker';
@@ -531,20 +533,25 @@ export function OrderFormPage() {
             </div>
 
             {watchedClientMode === 'existing' ? (
-              <select
-                aria-label={t('orders.form.clientSection')}
-                disabled={isSaving}
-                className="flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                {...register('client_id')}
-              >
-                <option value="">{t('orders.form.selectClient')}</option>
-                {clients.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                    {c.phone ? ` (${c.phone})` : ''}
-                  </option>
-                ))}
-              </select>
+              <Controller
+                control={control}
+                name="client_id"
+                render={({ field }) => (
+                  <Combobox
+                    aria-label={t('orders.form.clientSection')}
+                    disabled={isSaving}
+                    placeholder={t('orders.form.selectClient')}
+                    options={clients.map((c) => ({
+                      value: c.id,
+                      label: c.name,
+                      sublabel: c.phone ?? undefined,
+                      searchText: c.phone ?? undefined,
+                    }))}
+                    value={field.value}
+                    onChange={field.onChange}
+                  />
+                )}
+              />
             ) : (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
@@ -589,17 +596,23 @@ export function OrderFormPage() {
 
               <div className="space-y-1.5">
                 <Label htmlFor="ev-type">{t('orders.form.eventType')}</Label>
-                <Input
-                  id="ev-type"
-                  list="event-type-suggestions"
-                  disabled={isSaving}
-                  {...register('event_type')}
+                <Controller
+                  control={control}
+                  name="event_type"
+                  render={({ field }) => (
+                    <Combobox
+                      id="ev-type"
+                      disabled={isSaving}
+                      allowCustom
+                      options={EVENT_TYPE_SUGGESTIONS.map((s) => ({
+                        value: s,
+                        label: s,
+                      }))}
+                      value={field.value}
+                      onChange={field.onChange}
+                    />
+                  )}
                 />
-                <datalist id="event-type-suggestions">
-                  {EVENT_TYPE_SUGGESTIONS.map((s) => (
-                    <option key={s} value={s} />
-                  ))}
-                </datalist>
               </div>
             </div>
 
@@ -636,7 +649,7 @@ export function OrderFormPage() {
                       {sameDateOrders.map((o) => (
                         <li key={o.id}>
                           #{o.bill_no} — {o.title || t('orders.title')} (
-                          {t(`orders.statuses.${o.status}`)})
+                          {t(EVENT_STATUS_KEY[o.status])})
                         </li>
                       ))}
                     </ul>
@@ -703,7 +716,7 @@ export function OrderFormPage() {
               >
                 {SERVICE_TYPES.map((st) => (
                   <option key={st} value={st}>
-                    {t(`orders.serviceTypes.${st}`)}
+                    {t(SERVICE_TYPE_KEY[st])}
                   </option>
                 ))}
               </select>
@@ -720,7 +733,7 @@ export function OrderFormPage() {
                 >
                   {EVENT_STATUSES.map((st) => (
                     <option key={st} value={st}>
-                      {t(`orders.statuses.${st}`)}
+                      {t(EVENT_STATUS_KEY[st])}
                     </option>
                   ))}
                 </select>
@@ -839,7 +852,7 @@ export function OrderFormPage() {
                       >
                         {PRICING_MODES.map((m) => (
                           <option key={m} value={m}>
-                            {t(`settings.pricingRules.modes.${m}`)}
+                            {t(PRICING_MODE_KEY[m])}
                           </option>
                         ))}
                       </select>

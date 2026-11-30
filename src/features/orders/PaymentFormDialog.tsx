@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { FormDialog } from '@/components/common/FormDialog';
 import { MoneyInput } from '@/components/common/MoneyInput';
 import { Button } from '@/components/ui/button';
+import { PAY_MODE_KEY } from '@/lib/i18nKeys';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import type { EventPayment, PayMode } from '@/types/database';
@@ -199,7 +200,7 @@ export function PaymentFormDialog({
             >
               {PAY_MODES.map((m) => (
                 <option key={m} value={m}>
-                  {t(`payments.modes.${m}`)}
+                  {t(PAY_MODE_KEY[m])}
                 </option>
               ))}
             </select>

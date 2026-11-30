@@ -7,6 +7,12 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/features/auth/useAuth';
 import { useBusinessSettings } from '@/features/settings/useSettings';
 import { formatDate, formatTime } from '@/lib/format';
+import {
+  EVENT_STATUS_KEY,
+  ORDER_TAB_KEY,
+  PRICING_MODE_KEY,
+  SERVICE_TYPE_KEY,
+} from '@/lib/i18nKeys';
 import { formatINR } from '@/lib/money';
 import { cn } from '@/lib/utils';
 import type { EventStatus } from '@/types/database';
@@ -14,6 +20,7 @@ import { BillTab } from './BillTab';
 import { OrderExpensesTab } from './OrderExpensesTab';
 import { OrderStaffTab } from './OrderStaffTab';
 import { OrderStatusBadge } from './OrderStatusBadge';
+import { OrderStockTab } from './OrderStockTab';
 import { PaymentsTab } from './PaymentsTab';
 import { useOrderDetail, useUpdateOrderStatus } from './useOrders';
 
@@ -27,8 +34,7 @@ const EVENT_STATUSES: EventStatus[] = [
   'cancelled',
 ];
 
-const DISABLED_TABS = ['stock'] as const;
-type ActiveTab = 'menu' | 'payments' | 'expenses' | 'staff' | 'bill';
+type ActiveTab = 'menu' | 'payments' | 'expenses' | 'staff' | 'stock' | 'bill';
 
 export function OrderDetailPage() {
   const { t } = useTranslation();
@@ -228,7 +234,7 @@ export function OrderDetailPage() {
                 </span>
                 <OrderStatusBadge status={event.status} />
                 <span className="text-xs text-muted-foreground">
-                  {t(`orders.serviceTypes.${event.service_type}`)}
+                  {t(SERVICE_TYPE_KEY[event.service_type])}
                 </span>
               </div>
               <h1 className="text-2xl font-bold tracking-tight">
@@ -258,7 +264,7 @@ export function OrderDetailPage() {
                 >
                   {EVENT_STATUSES.map((st) => (
                     <option key={st} value={st}>
-                      {t(`orders.statuses.${st}`)}
+                      {t(EVENT_STATUS_KEY[st])}
                     </option>
                   ))}
                 </select>
@@ -266,7 +272,7 @@ export function OrderDetailPage() {
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-3 border-t pt-4 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-3 border-t pt-4 sm:grid-cols-4 lg:grid-cols-7">
             <div>
               <p className="text-xs text-muted-foreground">{t('orders.billTotal')}</p>
               <p className="text-lg font-bold tabular-nums">{formatINR(billTotal)}</p>
@@ -296,6 +302,12 @@ export function OrderDetailPage() {
               </p>
             </div>
             <div>
+              <p className="text-xs text-muted-foreground">{t('orders.stockUsed')}</p>
+              <p className="text-lg font-semibold tabular-nums">
+                {formatINR(financials?.stock_cost_paise ?? 0)}
+              </p>
+            </div>
+            <div>
               <p className="text-xs text-muted-foreground">{t('orders.profit')}</p>
               <p
                 className={cn(
@@ -312,9 +324,9 @@ export function OrderDetailPage() {
         </CardContent>
       </Card>
 
-      {/* Tabs bar (Menu, Payments, Expenses, Staff, Bill active + disabled Stock) */}
+      {/* Tabs bar (Menu, Payments, Expenses, Staff, Stock, Bill) */}
       <div className="flex gap-1 overflow-x-auto border-b pb-px">
-        {(['menu', 'payments', 'expenses', ...(!isSupervisor ? (['staff'] as const) : [])] as const).map((tab) => (
+        {(['menu', 'payments', 'expenses', ...(!isSupervisor ? (['staff'] as const) : []), 'stock'] as const).map((tab) => (
           <button
             key={tab}
             type="button"
@@ -326,19 +338,7 @@ export function OrderDetailPage() {
                 : 'border-transparent text-muted-foreground hover:text-foreground',
             )}
           >
-            {t(`orders.detail.tabs.${tab}`)}
-          </button>
-        ))}
-
-        {DISABLED_TABS.map((tab) => (
-          <button
-            key={tab}
-            type="button"
-            disabled
-            title={t('orders.detail.comingSoon')}
-            className="shrink-0 border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted-foreground/50 cursor-not-allowed"
-          >
-            {t(`orders.detail.tabs.${tab}`)} ({t('orders.detail.comingSoon')})
+            {t(ORDER_TAB_KEY[tab])}
           </button>
         ))}
 
@@ -367,6 +367,8 @@ export function OrderDetailPage() {
         <OrderExpensesTab eventId={event.id} />
       ) : activeTab === 'staff' && !isSupervisor ? (
         <OrderStaffTab eventId={event.id} eventDate={event.event_date} />
+      ) : activeTab === 'stock' ? (
+        <OrderStockTab eventId={event.id} />
       ) : activeTab === 'bill' ? (
         <BillTab
           business={
@@ -378,6 +380,9 @@ export function OrderDetailPage() {
               logo_path: null,
               bill_prefix: 'BILL-',
               bill_footer: null,
+              books_start_date: null,
+              opening_cash_paise: 0,
+              opening_bank_paise: 0,
             }
           }
           event={event}
@@ -418,7 +423,7 @@ export function OrderDetailPage() {
                         {line.dish_gu ? ` (${line.dish_gu})` : ''}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {t(`settings.pricingRules.modes.${line.pricing_mode}`)}
+                        {t(PRICING_MODE_KEY[line.pricing_mode])}
                         {!isLump &&
                           ` · ${line.quantity} × ${formatINR(line.rate_paise)}`}
                         {line.pricing_mode === 'uchak_per_batch' && line.batch_size

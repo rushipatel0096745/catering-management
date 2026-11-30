@@ -41,7 +41,12 @@
     "note": "नोट",
     "none": "कोई नहीं",
     "fromDate": "शुरू की तारीख",
-    "toDate": "अंतिम तारीख"
+    "toDate": "अंतिम तारीख",
+    "total": "कुल",
+    "back": "वापस",
+    "clear": "साफ़ करें",
+    "empty": "कोई परिणाम नहीं मिला।",
+    "useCustom": "\"{{value}}\" चुनें"
   },
   "roles": {
     "owner": "मालिक",
@@ -85,7 +90,8 @@
     "vendorDetail": "विक्रेता खाता",
     "reports": "रिपोर्ट",
     "settings": "सेटिंग्स",
-    "audit": "ऑडिट लॉग"
+    "audit": "ऑडिट लॉग",
+    "cashbook": "रोकड़ बही"
   },
   "dishes": {
     "title": "व्यंजन",
@@ -97,7 +103,14 @@
     "nameHi": "हिंदी नाम",
     "defaultPrice": "डिफ़ॉल्ट मूल्य",
     "defaultUchakRate": "डिफ़ॉल्ट उचक दर",
-    "empty": "अभी कोई व्यंजन नहीं है। शुरू करने के लिए पहला व्यंजन जोड़ें।"
+    "empty": "अभी कोई व्यंजन नहीं है। शुरू करने के लिए पहला व्यंजन जोड़ें।",
+    "recipePer100": "रेसिपी (प्रति 100 प्लेट)",
+    "estCostPer100": "अनुमानित लागत / 100 प्लेट",
+    "addIngredient": "सामग्री जोड़ें",
+    "copyRecipe": "रेसिपी कॉपी करें",
+    "qtyPer100": "प्रति 100 प्लेट मात्रा",
+    "noRecipe": "अभी कोई सामग्री नहीं जोड़ी गई है।",
+    "missingPriceWarning": "कुछ सामग्री का खरीद भाव अभी उपलब्ध नहीं है।"
   },
   "staff": {
     "title": "स्टाफ",
@@ -216,7 +229,12 @@
       "address": "पता",
       "phone": "फ़ोन",
       "billPrefix": "बिल प्रीफ़िक्स",
-      "billFooter": "बिल फ़ुटर"
+      "billFooter": "बिल फ़ुटर",
+      "openingBalances": "प्रारंभिक शेष",
+      "openingBalancesNote": "इन्हें बाद में बदलने से हर बैलेंस बदल जाएगा।",
+      "booksStartDate": "हिसाब शुरू करने की तारीख",
+      "openingCash": "प्रारंभिक नकद",
+      "openingBank": "प्रारंभिक बैंक शेष"
     },
     "categories": {
       "add": "श्रेणी जोड़ें",
@@ -344,7 +362,8 @@
       "addCustomInclude": "कस्टम व्यंजन जोड़ें",
       "moveUp": "ऊपर ले जाएं",
       "moveDown": "नीचे ले जाएं",
-      "discardIncludesWarning": "मूल्य का तरीका बदलने से इस थाली में शामिल व्यंजन हट जाएंगे। जारी रखें?"
+      "discardIncludesWarning": "मूल्य का तरीका बदलने से इस थाली में शामिल व्यंजन हट जाएंगे। जारी रखें?",
+      "selectDish": "व्यंजन चुनें"
     },
     "detail": {
       "tabs": {
@@ -378,7 +397,23 @@
       "notePlaceholder": "जैसे: टीम लम्प सम (5 हेल्पर)",
       "deleteTitle": "कमाई हटाएं",
       "deleteDesc": "{{name}} की {{amount}} की कमाई हटाएं?"
-    }
+    },
+    "stockUsed": "उपयोग किया गया स्टॉक",
+    "qty": "मात्रा",
+    "stock": {
+      "ingredientsPlan": "सामग्री अनुमान बनाम वास्तविक",
+      "noRecipesEmpty": "अनुमानित मात्रा देखने के लिए व्यंजनों में रेसिपी जोड़ें।",
+      "planned": "अनुमानित",
+      "issued": "उपयोग",
+      "wasted": "बर्बादी",
+      "variance": "अंतर",
+      "cost": "लागत",
+      "shoppingList": "खरीदारी सूची",
+      "needed": "आवश्यक",
+      "toBuy": "खरीदना है",
+      "createPurchase": "खरीद बनाएं"
+    },
+    "titleField": "शीर्षक"
   },
   "payments": {
     "addPayment": "भुगतान जोड़ें",
@@ -471,7 +506,9 @@
       "online": "ऑनलाइन",
       "cheque": "चेक",
       "credit": "उधार"
-    }
+    },
+    "regularExpense": "सामान्य खर्च",
+    "attachReceipt": "रसीद जोड़ें"
   },
   "attendance": {
     "title": "हाज़िरी",
@@ -485,5 +522,203 @@
     "markAllPresent": "सभी को उपस्थित करें",
     "decreaseUnits": "यूनिट घटाएं",
     "increaseUnits": "यूनिट बढ़ाएं"
+  },
+  "dashboard": {
+    "selectMonth": "महीना चुनें",
+    "newOrder": "नया ऑर्डर",
+    "addExpense": "खर्च जोड़ें",
+    "markAttendance": "हाज़िरी लगाएं",
+    "billed": "बिल",
+    "received": "प्राप्त राशि",
+    "expenses": "खर्च",
+    "profit": "लाभ",
+    "clientDues": "ग्राहक बकाया",
+    "vendorPayable": "विक्रेता बकाया",
+    "staffDues": "स्टाफ बकाया",
+    "upcomingEvents": "आगामी ऑर्डर (14 दिन)",
+    "noUpcomingEvents": "कोई आगामी ऑर्डर नहीं।",
+    "needsAttention": "ध्यान दें (पूर्ण पर बकाया)",
+    "noAttention": "किसी पूर्ण ऑर्डर में बकाया नहीं है।",
+    "cashInHand": "हाथ में नकद (आज तक)",
+    "bankBalance": "बैंक बैलेंस (आज तक)",
+    "spent": "खर्च (नकद/उधार)",
+    "profitStockNote": "लाभ उपयोग किए गए स्टॉक पर आधारित है, खरीदे गए पर नहीं।"
+  },
+  "reports": {
+    "exportExcel": "Excel निर्यात",
+    "printPdf": "प्रिंट / PDF",
+    "excludeCancelled": "रद्द छोड़कर",
+    "allStatuses": "सभी स्थिति",
+    "empty": "इस अवधि में कोई रिकॉर्ड नहीं।",
+    "billTotal": "कुल बिल",
+    "staffCost": "स्टाफ खर्च",
+    "marginPct": "मार्जिन %",
+    "revenue": "आय",
+    "totalCost": "कुल खर्च",
+    "month": "महीना",
+    "eventCosts": "ऑर्डर खर्च",
+    "overhead": "सामान्य खर्च",
+    "groupBy": "समूह",
+    "entries": "एंट्रियां",
+    "sharePct": "हिस्सा %",
+    "earned": "कमाई",
+    "paidOut": "भुगतान",
+    "advancesGiven": "दिया गया एडवांस",
+    "clientReceivables": "ग्राहकों से लेना",
+    "vendorPayables": "विक्रेताओं को देना",
+    "presets": {
+      "this_month": "यह महीना",
+      "last_month": "पिछला महीना",
+      "last_30_days": "पिछले 30 दिन",
+      "this_fy": "चालू वित्त वर्ष",
+      "last_fy": "पिछला वित्त वर्ष",
+      "custom": "कस्टम"
+    },
+    "tabs": {
+      "profit": "ऑर्डर अनुसार लाभ",
+      "pnl": "मासिक लाभ-हानि",
+      "expenses": "खर्च",
+      "staff": "स्टाफ भुगतान",
+      "dues": "बकाया",
+      "variance": "खपत बनाम अनुमान"
+    },
+    "expenseGroups": {
+      "category": "श्रेणी",
+      "vendor": "विक्रेता",
+      "event": "ऑर्डर",
+      "mode": "मोड",
+      "month": "महीना"
+    },
+    "ageBuckets": {
+      "0_30": "0–30 दिन",
+      "31_60": "31–60 दिन",
+      "61_90": "61–90 दिन",
+      "over_90": "90 दिन से अधिक"
+    },
+    "over10Only": "केवल 10% से अधिक अंतर दिखाएं"
+  },
+  "cashbook": {
+    "title": "रोकड़ बही (कैश बुक)",
+    "addManual": "मैन्युअल एंट्री जोड़ें",
+    "editManual": "मैन्युअल एंट्री बदलें",
+    "cashToBank": "नकद बैंक में जमा",
+    "duesNote": "बकाया राशि नकद शेष का हिस्सा नहीं है।",
+    "opening": "प्रारंभिक",
+    "moneyIn": "जमा (आवक)",
+    "moneyOut": "निकासी (जावक)",
+    "description": "विवरण",
+    "runningBalance": "शेष",
+    "dailyClosing": "दैनिक अंतिम शेष",
+    "category": "श्रेणी",
+    "sourceFilter": "स्रोत से फ़िल्टर",
+    "allSources": "सभी स्रोत",
+    "empty": "इस अवधि में कोई लेन-देन नहीं।",
+    "deleteTitle": "एंट्री हटाएं",
+    "deleteDesc": "क्या यह मैन्युअल एंट्री हटानी है?",
+    "accounts": {
+      "all": "सभी",
+      "cash": "नकद",
+      "bank": "बैंक"
+    },
+    "sources": {
+      "client_payment": "ग्राहक भुगतान",
+      "expense": "खर्च",
+      "vendor_payment": "विक्रेता भुगतान",
+      "staff_advance": "स्टाफ एडवांस",
+      "staff_payout": "स्टाफ भुगतान",
+      "manual": "मैन्युअल"
+    }
+  },
+  "inventory": {
+    "stockPurchaseBadge": "स्टॉक खरीद",
+    "overview": "स्टॉक विवरण",
+    "itemsTitle": "वस्तुएं",
+    "addItem": "वस्तु जोड़ें",
+    "editItem": "वस्तु बदलें",
+    "searchItems": "अंग्रेजी, गुजराती या हिंदी में खोजें...",
+    "noItems": "कोई वस्तु नहीं मिली।",
+    "kind": "प्रकार",
+    "allKinds": "सभी प्रकार",
+    "baseUnit": "मूल इकाई",
+    "minStock": "न्यूनतम स्टॉक",
+    "unitsBtn": "इकाइयां",
+    "unitConversions": "इकाई रूपांतरण",
+    "baseUnitHint": "मूल इकाई {{unit}} है (फैक्टर 1)। अन्य खरीद इकाइयां नीचे जोड़ें।",
+    "noConversions": "अभी कोई अतिरिक्त इकाई नहीं।",
+    "factorPlaceholder": "1 इकाई में कितने {{unit}}",
+    "totalValue": "कुल स्टॉक मूल्य",
+    "buyStock": "स्टॉक खरीदें",
+    "reorderList": "रीऑर्डर सूची",
+    "lowStockOnly": "केवल कम स्टॉक",
+    "lowStock": "कम स्टॉक",
+    "balance": "शेष",
+    "avgPrice": "औसत भाव",
+    "stockValue": "मूल्य",
+    "shareWhatsapp": "WhatsApp पर शेयर करें",
+    "noReorder": "सभी वस्तुएं पर्याप्त मात्रा में हैं।",
+    "suggestedQty": "सुझाई गई मात्रा",
+    "lastVendor": "अंतिम विक्रेता",
+    "lastPrice": "अंतिम भाव",
+    "noVendor": "बिना विक्रेता",
+    "priceHistory": "भाव इतिहास",
+    "pricePerUnit": "भाव / इकाई",
+    "noMovements": "कोई स्टॉक गतिविधि दर्ज नहीं है।",
+    "purchaseDetails": "खरीद विवरण",
+    "item": "वस्तु",
+    "unit": "इकाई",
+    "creditNeedsVendor": "उधार खरीद के लिए विक्रेता आवश्यक है।",
+    "chooseEventToIssue": "स्टॉक देने के लिए ऑर्डर चुनें।",
+    "addAtLeastOneLine": "कम से कम एक वस्तु, मात्रा और राशि जोड़ें।",
+    "issueEventOptional": "ऑर्डर (वैकल्पिक)",
+    "issueToEventNow": "अभी इस ऑर्डर को दें",
+    "issueStock": "स्टॉक दें",
+    "allItems": "सभी वस्तुएं",
+    "allEvents": "सभी ऑर्डर",
+    "moveType": "प्रकार",
+    "generalKitchenUse": "सामान्य / रसोई उपयोग",
+    "exceedsBalanceWarning": "वर्तमान शेष ({{balance}} {{unit}}) से अधिक है।",
+    "noPriceYet": "अभी भाव नहीं",
+    "deleteMoveTitle": "गतिविधि हटाएं",
+    "deleteMoveDesc": "क्या यह स्टॉक गतिविधि हटानी है?",
+    "kinds": {
+      "storable": "संग्रहणीय",
+      "perishable": "नाशवान (सब्जी)"
+    },
+    "moveTypes": {
+      "purchase": "खरीद",
+      "issue": "निर्गम / उपयोग",
+      "return": "वापसी",
+      "wastage": "बर्बादी",
+      "adjustment": "समायोजन"
+    }
+  },
+  "equipment": {
+    "addEquipment": "उपकरण जोड़ें",
+    "editEquipment": "उपकरण बदलें",
+    "totalQty": "कुल मात्रा",
+    "outNow": "बाहर है",
+    "lost": "खोया",
+    "damaged": "क्षतिग्रस्त",
+    "available": "उपलब्ध",
+    "outstanding": "बकाया",
+    "issue": "उपकरण दें",
+    "returnChecklist": "वापसी चेकलिस्ट",
+    "empty": "अभी कोई उपकरण नहीं जोड़ा गया है।",
+    "noneOutstanding": "इस ऑर्डर पर कोई उपकरण बकाया नहीं है।",
+    "noEventEquipment": "इस ऑर्डर को अभी कोई उपकरण नहीं दिया गया है।",
+    "movementHistory": "गतिविधि इतिहास",
+    "exceedsAvailable": "उपलब्ध संख्या ({{available}}) से अधिक है।",
+    "returnExceedsError": "{{name}}: वापसी + खोया + क्षतिग्रस्त {{max}} से अधिक नहीं हो सकता।",
+    "lossDamageNotePlaceholder": "नोट (जैसे: नुकसान/खोने का कारण)...",
+    "moveTypes": {
+      "issue": "दिया गया",
+      "return": "वापसी",
+      "loss": "खोया",
+      "damage": "क्षतिग्रस्त"
+    }
+  },
+  "pwa": {
+    "updateAvailable": "नया वर्ज़न उपलब्ध है",
+    "reload": "रीलोड"
   }
 }

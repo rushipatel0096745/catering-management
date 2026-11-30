@@ -4,13 +4,24 @@ import { useTranslation } from 'react-i18next';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2 } from 'lucide-react';
 import { z } from 'zod';
+import { Combobox } from '@/components/common/Combobox';
 import { FormDialog } from '@/components/common/FormDialog';
 import { MoneyInput } from '@/components/common/MoneyInput';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { STAFF_PAY_TYPE_KEY } from '@/lib/i18nKeys';
 import type { Staff } from '@/types/database';
 import { useCreateStaff, useUpdateStaff } from './useStaff';
+
+const STAFF_SUGGESTION_KEY: Record<string, string> = {
+  maharaj: 'staff.suggestions.maharaj',
+  helper: 'staff.suggestions.helper',
+  waiter: 'staff.suggestions.waiter',
+  cleaner: 'staff.suggestions.cleaner',
+  driver: 'staff.suggestions.driver',
+  'team leader': 'staff.suggestions.team leader',
+};
 
 const STAFF_TYPE_SUGGESTIONS = [
   'maharaj',
@@ -155,23 +166,23 @@ export function StaffFormDialog({ open, onOpenChange, staff }: StaffFormDialogPr
 
           <div className="space-y-1.5">
             <Label htmlFor="staff-type">{t('staff.staffType')}</Label>
-            <select
-              id="staff-type"
-              disabled={isSaving}
-              className="flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              {...register('staff_type')}
-            >
-              <option value="">—</option>
-              {STAFF_TYPE_SUGGESTIONS.map((s) => (
-                <option key={s} value={s}>
-                  {t(`staff.suggestions.${s}`, { defaultValue: s })}
-                </option>
-              ))}
-              {staff?.staff_type &&
-                !STAFF_TYPE_SUGGESTIONS.includes(
-                  staff.staff_type as (typeof STAFF_TYPE_SUGGESTIONS)[number],
-                ) && <option value={staff.staff_type}>{staff.staff_type}</option>}
-            </select>
+            <Controller
+              control={control}
+              name="staff_type"
+              render={({ field }) => (
+                <Combobox
+                  id="staff-type"
+                  disabled={isSaving}
+                  allowCustom
+                  options={STAFF_TYPE_SUGGESTIONS.map((s) => ({
+                    value: s,
+                    label: t(STAFF_SUGGESTION_KEY[s] ?? s, { defaultValue: s }),
+                  }))}
+                  value={field.value}
+                  onChange={field.onChange}
+                />
+              )}
+            />
           </div>
         </div>
 
@@ -186,7 +197,7 @@ export function StaffFormDialog({ open, onOpenChange, staff }: StaffFormDialogPr
             >
               {PAY_TYPES.map((pt) => (
                 <option key={pt} value={pt}>
-                  {t(`staff.payTypes.${pt}`)}
+                  {t(STAFF_PAY_TYPE_KEY[pt])}
                 </option>
               ))}
             </select>

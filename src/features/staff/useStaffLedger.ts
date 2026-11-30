@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useCrudMutation } from '@/hooks/useCrudMutation';
 import { ordersKeys } from '@/features/orders/useOrders';
 import { supabase } from '@/lib/supabase';
-import type { Database, StaffBalance, StaffLedger } from '@/types/database';
+import type { Database, PayMode, StaffBalance, StaffLedger } from '@/types/database';
 import { computePartialAdvanceRecovery } from './settlement';
 
 export const staffLedgerKeys = {
@@ -142,7 +142,15 @@ export function useSoftDeleteLedgerEntry() {
 
 export function useSettleLedgerRows() {
   return useCrudMutation({
-    mutationFn: async ({ ids, paidOn }: { ids: string[]; paidOn: string }) => {
+    mutationFn: async ({
+      ids,
+      paidOn,
+      settledMode,
+    }: {
+      ids: string[];
+      paidOn: string;
+      settledMode: PayMode;
+    }) => {
       const settlementId = crypto.randomUUID();
       const { error } = await supabase
         .from('staff_ledger')
@@ -150,12 +158,13 @@ export function useSettleLedgerRows() {
           is_paid: true,
           paid_on: paidOn,
           settlement_id: settlementId,
+          settled_mode: settledMode,
         })
         .in('id', ids);
       if (error) throw error;
       return settlementId;
     },
-    invalidateKeys: [staffLedgerKeys.all, staffLedgerKeys.balances],
+    invalidateKeys: [staffLedgerKeys.all, staffLedgerKeys.balances, ['cashbook'], ['dashboard']],
   });
 }
 
@@ -166,11 +175,13 @@ export function useRecoverPartialAdvance() {
       recoverAmountPaise,
       paidOn,
       remainderNote,
+      settledMode = 'cash',
     }: {
       row: StaffLedger;
       recoverAmountPaise: number;
       paidOn: string;
       remainderNote: string;
+      settledMode?: PayMode;
     }) => {
       const { settledPaise, remainderPaise } = computePartialAdvanceRecovery(
         row.amount_paise,
@@ -185,6 +196,7 @@ export function useRecoverPartialAdvance() {
           is_paid: true,
           paid_on: paidOn,
           settlement_id: settlementId,
+          settled_mode: settledMode,
         })
         .eq('id', row.id);
       if (updateError) throw updateError;
@@ -198,6 +210,7 @@ export function useRecoverPartialAdvance() {
         is_paid: false,
         paid_on: null,
         settlement_id: null,
+        cash_mode: row.cash_mode,
         note: remainderNote,
       });
 
@@ -209,12 +222,13 @@ export function useRecoverPartialAdvance() {
             is_paid: false,
             paid_on: null,
             settlement_id: null,
+            settled_mode: null,
           })
           .eq('id', row.id);
         throw insertError;
       }
     },
-    invalidateKeys: [staffLedgerKeys.all, staffLedgerKeys.balances],
+    invalidateKeys: [staffLedgerKeys.all, staffLedgerKeys.balances, ['cashbook'], ['dashboard']],
   });
 }
 
@@ -227,10 +241,11 @@ export function useUndoSettlement() {
           is_paid: false,
           paid_on: null,
           settlement_id: null,
+          settled_mode: null,
         })
         .eq('settlement_id', settlementId);
       if (error) throw error;
     },
-    invalidateKeys: [staffLedgerKeys.all, staffLedgerKeys.balances],
+    invalidateKeys: [staffLedgerKeys.all, staffLedgerKeys.balances, ['cashbook'], ['dashboard']],
   });
 }

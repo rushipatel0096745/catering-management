@@ -17,9 +17,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/features/auth/useAuth';
 import { formatDate } from '@/lib/format';
+import { LEDGER_ADD_TITLE_KEY, LEDGER_TYPE_KEY, PAY_MODE_KEY } from '@/lib/i18nKeys';
 import { formatINR } from '@/lib/money';
 import { cn } from '@/lib/utils';
-import type { LedgerType, Staff, StaffLedger } from '@/types/database';
+import type { LedgerType, PayMode, Staff, StaffLedger } from '@/types/database';
 import { calculatePayoutPaise, validateSettlement } from './settlement';
 import { useAttendanceEvents } from './useAttendance';
 import { useStaffList } from './useStaff';
@@ -114,6 +115,7 @@ export function StaffDetailPage() {
   const [entryAmount, setEntryAmount] = useState<number | null>(null);
   const [adjSign, setAdjSign] = useState<1 | -1>(1);
   const [entryDate, setEntryDate] = useState(todayIso);
+  const [entryCashMode, setEntryCashMode] = useState<PayMode>('cash');
   const [entryEventId, setEntryEventId] = useState('');
   const [entryNote, setEntryNote] = useState('');
 
@@ -122,6 +124,7 @@ export function StaffDetailPage() {
     setEntryAmount(null);
     setAdjSign(1);
     setEntryDate(todayIso());
+    setEntryCashMode('cash');
     setEntryEventId('');
     setEntryNote('');
   };
@@ -139,6 +142,7 @@ export function StaffDetailPage() {
       entry_type: addType,
       amount_paise: signedAmount,
       entry_date: entryDate,
+      cash_mode: addType === 'advance' ? entryCashMode : 'cash',
       event_id: addType === 'earning' && entryEventId ? entryEventId : null,
       note: entryNote.trim() || null,
       is_paid: false,
@@ -150,10 +154,12 @@ export function StaffDetailPage() {
   const [settleOpen, setSettleOpen] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [settleDate, setSettleDate] = useState(todayIso);
+  const [settleMode, setSettleMode] = useState<PayMode>('cash');
 
   const openSettleDialog = () => {
     setSelectedIds(new Set(openRows.map((r) => r.id)));
     setSettleDate(todayIso());
+    setSettleMode('cash');
     setSettleOpen(true);
   };
 
@@ -180,6 +186,7 @@ export function StaffDetailPage() {
     await settleRows.mutateAsync({
       ids: tickedOpenRows.map((r) => r.id),
       paidOn: settleDate,
+      settledMode: settleMode,
     });
     setSettleOpen(false);
   };
@@ -238,7 +245,7 @@ export function StaffDetailPage() {
           styles[type],
         )}
       >
-        {t(`staff.ledger.types.${type}`)}
+        {t(LEDGER_TYPE_KEY[type])}
       </span>
     );
   };
@@ -542,7 +549,7 @@ export function StaffDetailPage() {
           if (!open) setAddType(null);
         }}
         title={
-          addType ? t(`staff.ledger.addTitle.${addType}`) : ''
+          addType ? t(LEDGER_ADD_TITLE_KEY[addType]) : ''
         }
       >
         <form onSubmit={(e) => void handleAddSubmit(e)} className="space-y-4">
@@ -581,6 +588,23 @@ export function StaffDetailPage() {
               required
             />
           </div>
+
+          {addType === 'advance' && (
+            <div>
+              <label className="mb-1 block text-sm font-medium">{t('payments.mode')}</label>
+              <select
+                value={entryCashMode}
+                onChange={(e) => setEntryCashMode(e.target.value as PayMode)}
+                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+              >
+                {(['cash', 'online', 'cheque'] as const).map((m) => (
+                  <option key={m} value={m}>
+                    {t(PAY_MODE_KEY[m])}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
 
           {addType === 'earning' && (
             <div>
@@ -701,14 +725,30 @@ export function StaffDetailPage() {
             </p>
           )}
 
-          <div>
-            <label className="mb-1 block text-sm font-medium">{t('staff.ledger.paidOn')}</label>
-            <Input
-              type="date"
-              value={settleDate}
-              onChange={(e) => setSettleDate(e.target.value)}
-              required
-            />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-sm font-medium">{t('staff.ledger.paidOn')}</label>
+              <Input
+                type="date"
+                value={settleDate}
+                onChange={(e) => setSettleDate(e.target.value)}
+                required
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-sm font-medium">{t('payments.mode')}</label>
+              <select
+                value={settleMode}
+                onChange={(e) => setSettleMode(e.target.value as PayMode)}
+                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+              >
+                {(['cash', 'online', 'cheque'] as const).map((m) => (
+                  <option key={m} value={m}>
+                    {t(PAY_MODE_KEY[m])}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           <div className="flex justify-end gap-2">

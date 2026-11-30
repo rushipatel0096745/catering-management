@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { EVENT_STATUS_KEY } from '@/lib/i18nKeys';
 import { cn } from '@/lib/utils';
 import type { EventStatus } from '@/types/database';
 
@@ -21,7 +22,7 @@ export function OrderStatusBadge({ status }: { status: EventStatus }) {
         STATUS_STYLES[status],
       )}
     >
-      {t(`orders.statuses.${status}`)}
+      {t(EVENT_STATUS_KEY[status])}
     </span>
   );
 }

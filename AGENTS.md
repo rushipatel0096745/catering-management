@@ -77,6 +77,16 @@ No custom backend server. Business logic lives in Postgres views and functions.
   hard-coded UI text. Use a font with Gujarati support.
 - Dates are DD/MM/YYYY. Currency is INR.
 - Quick entry first: expenses and attendance should take under 30 seconds.
+- **Never show a raw translation key** (such as `orders.form.selectDish`).
+  Every key used in code must exist in `en.json`, `gu.json` and `hi.json`.
+  `npm run check:i18n` must pass before any step is finished; it also runs as
+  a prebuild step.
+- **Never use `<datalist>` or `<input list>`.** Use the shared `Combobox`
+  (search, free text with `allowCustom`) for long or free-text pickers, and
+  `Select` or chips for 7 or fewer fixed options.
+- Database names (dishes, items) are shown with `displayName(row, lang)`.
+- Test the production build (`npm run build && npm run preview`) at 375 px and
+  1280 px, not only the dev server, before reporting a step as done.
 
 ## Offline (later phase)
 

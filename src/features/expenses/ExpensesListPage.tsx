@@ -8,7 +8,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -17,6 +17,7 @@ import { useAuth } from '@/features/auth/useAuth';
 import { useCategoriesList } from '@/features/settings/useSettings';
 import { useVendorsList } from '@/features/vendors/useVendors';
 import { formatDate } from '@/lib/format';
+import { EXPENSE_PAY_MODE_KEY } from '@/lib/i18nKeys';
 import { formatINR } from '@/lib/money';
 import type { ExpensePayMode } from '@/types/database';
 import { ReceiptViewerDialog } from './ReceiptViewerDialog';
@@ -41,14 +42,15 @@ export function ExpensesListPage() {
   const { data: events = [] } = useExpenseEventsPicker(isSupervisor);
   const softDelete = useSoftDeleteExpense();
 
+  const [searchParams] = useSearchParams();
   const [search, setSearch] = useState('');
-  const [fromDate, setFromDate] = useState('');
-  const [toDate, setToDate] = useState('');
-  const [categoryId, setCategoryId] = useState('');
-  const [vendorId, setVendorId] = useState('');
-  const [eventId, setEventId] = useState('');
-  const [mode, setMode] = useState<string>('');
-  const [overheadOnly, setOverheadOnly] = useState(false);
+  const [fromDate, setFromDate] = useState(() => searchParams.get('fromDate') ?? '');
+  const [toDate, setToDate] = useState(() => searchParams.get('toDate') ?? '');
+  const [categoryId, setCategoryId] = useState(() => searchParams.get('categoryId') ?? '');
+  const [vendorId, setVendorId] = useState(() => searchParams.get('vendorId') ?? '');
+  const [eventId, setEventId] = useState(() => searchParams.get('eventId') ?? '');
+  const [mode, setMode] = useState<string>(() => searchParams.get('mode') ?? '');
+  const [overheadOnly, setOverheadOnly] = useState(() => searchParams.get('overheadOnly') === '1');
 
   const [viewingReceipt, setViewingReceipt] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<ExpenseWithRelations | null>(null);
@@ -76,7 +78,10 @@ export function ExpensesListPage() {
   const handleConfirmDelete = async () => {
     if (!deleting) return;
     try {
-      await softDelete.mutateAsync(deleting.id);
+      await softDelete.mutateAsync({
+        id: deleting.id,
+        isStockPurchase: deleting.is_stock_purchase,
+      });
       setDeleting(null);
     } catch {
       // Toast handled in hook
@@ -167,7 +172,7 @@ export function ExpensesListPage() {
             <option value="">{t('expenses.allModes')}</option>
             {EXPENSE_MODES.map((m) => (
               <option key={m} value={m}>
-                {t(`expenses.modes.${m}`)}
+                {t(EXPENSE_PAY_MODE_KEY[m])}
               </option>
             ))}
           </select>
@@ -269,7 +274,14 @@ export function ExpensesListPage() {
                       {formatDate(row.paid_on)}
                     </td>
                     <td className="px-3 py-2.5">
-                      <div>{row.category_name ?? '—'}</div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span>{row.category_name ?? '—'}</span>
+                        {row.is_stock_purchase && (
+                          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-800">
+                            {t('inventory.stockPurchaseBadge')}
+                          </span>
+                        )}
+                      </div>
                       {row.description && (
                         <div className="text-xs text-muted-foreground line-clamp-1">
                           {row.description}
@@ -311,7 +323,7 @@ export function ExpensesListPage() {
                       {formatINR(row.amount_paise)}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2.5">
-                      {t(`expenses.modes.${row.mode}`)}
+                      {t(EXPENSE_PAY_MODE_KEY[row.mode])}
                     </td>
                     <td className="px-3 py-2.5 text-center">
                       {row.receipt_path ? (
@@ -334,12 +346,14 @@ export function ExpensesListPage() {
                     {canEdit && (
                       <td className="whitespace-nowrap px-3 py-2.5 text-right">
                         <div className="inline-flex items-center gap-1">
-                          <Button asChild variant="ghost" size="sm">
-                            <Link to={`/expenses/${row.id}/edit`}>
-                              <Pencil className="h-3.5 w-3.5" />
-                              {t('common.edit')}
-                            </Link>
-                          </Button>
+                          {!row.is_stock_purchase && (
+                            <Button asChild variant="ghost" size="sm">
+                              <Link to={`/expenses/${row.id}/edit`}>
+                                <Pencil className="h-3.5 w-3.5" />
+                                {t('common.edit')}
+                              </Link>
+                            </Button>
+                          )}
                           <Button
                             type="button"
                             variant="ghost"
@@ -369,7 +383,7 @@ export function ExpensesListPage() {
                       {row.category_name ?? '—'}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {formatDate(row.paid_on)} · {t(`expenses.modes.${row.mode}`)}
+                      {formatDate(row.paid_on)} · {t(EXPENSE_PAY_MODE_KEY[row.mode])}
                     </p>
                   </div>
                   <p className="text-base font-bold tabular-nums">
@@ -429,12 +443,14 @@ export function ExpensesListPage() {
                     )}
                     {canEdit && (
                       <>
-                        <Button asChild variant="ghost" size="sm" className="min-h-[44px]">
-                          <Link to={`/expenses/${row.id}/edit`}>
-                            <Pencil className="h-4 w-4" />
-                            {t('common.edit')}
-                          </Link>
-                        </Button>
+                        {!row.is_stock_purchase && (
+                          <Button asChild variant="ghost" size="sm" className="min-h-[44px]">
+                            <Link to={`/expenses/${row.id}/edit`}>
+                              <Pencil className="h-4 w-4" />
+                              {t('common.edit')}
+                            </Link>
+                          </Button>
+                        )}
                         <Button
                           type="button"
                           variant="ghost"

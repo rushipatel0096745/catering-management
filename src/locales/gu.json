@@ -41,7 +41,12 @@
     "note": "નોંધ",
     "none": "કોઈ નહીં",
     "fromDate": "શરૂઆતની તારીખ",
-    "toDate": "અંતિમ તારીખ"
+    "toDate": "અંતિમ તારીખ",
+    "total": "કુલ",
+    "back": "પાછા",
+    "clear": "સાફ કરો",
+    "empty": "કોઈ પરિણામ મળ્યું નથી.",
+    "useCustom": "\"{{value}}\" વાપરો"
   },
   "roles": {
     "owner": "માલિક",
@@ -85,7 +90,8 @@
     "vendorDetail": "વેપારી ખાતું",
     "reports": "રિપોર્ટ્સ",
     "settings": "સેટિંગ્સ",
-    "audit": "ઓડિટ લોગ"
+    "audit": "ઓડિટ લોગ",
+    "cashbook": "રોકડ ખાતું"
   },
   "dishes": {
     "title": "વાનગીઓ",
@@ -97,7 +103,14 @@
     "nameHi": "હિન્દી નામ",
     "defaultPrice": "મૂળભૂત ભાવ",
     "defaultUchakRate": "મૂળભૂત ઉચક દર",
-    "empty": "હજી સુધી કોઈ વાનગી નથી. શરૂ કરવા માટે પ્રથમ વાનગી ઉમેરો."
+    "empty": "હજી સુધી કોઈ વાનગી નથી. શરૂ કરવા માટે પ્રથમ વાનગી ઉમેરો.",
+    "recipePer100": "રેસીપી (100 પ્લેટ દીઠ)",
+    "estCostPer100": "અંદાજિત ખર્ચ / 100 પ્લેટ",
+    "addIngredient": "સામગ્રી ઉમેરો",
+    "copyRecipe": "રેસીપી કોપી કરો",
+    "qtyPer100": "100 પ્લેટ દીઠ જથ્થો",
+    "noRecipe": "હજી કોઈ સામગ્રી ઉમેરાઈ નથી.",
+    "missingPriceWarning": "કેટલીક સામગ્રીનો ખરીદ ભાવ હજી ઉપલબ્ધ નથી."
   },
   "staff": {
     "title": "સ્ટાફ",
@@ -216,7 +229,12 @@
       "address": "સરનામું",
       "phone": "ફોન",
       "billPrefix": "બિલ પ્રિફિક્સ",
-      "billFooter": "બિલ ફૂટર"
+      "billFooter": "બિલ ફૂટર",
+      "openingBalances": "શરૂઆતની સિલક",
+      "openingBalancesNote": "આ પછીથી બદલવાથી દરેક બેલેન્સ બદલાઈ જશે.",
+      "booksStartDate": "હિસાબ શરૂઆતની તારીખ",
+      "openingCash": "શરૂઆતની રોકડ",
+      "openingBank": "શરૂઆતની બેંક સિલક"
     },
     "categories": {
       "add": "શ્રેણી ઉમેરો",
@@ -344,7 +362,8 @@
       "addCustomInclude": "કસ્ટમ વાનગી ઉમેરો",
       "moveUp": "ઉપર ખસેડો",
       "moveDown": "નીચે ખસેડો",
-      "discardIncludesWarning": "ભાવનો પ્રકાર બદલવાથી આ થાળીમાં સમાવિષ્ટ વાનગીઓ દૂર થઈ જશે. આગળ વધવું?"
+      "discardIncludesWarning": "ભાવનો પ્રકાર બદલવાથી આ થાળીમાં સમાવિષ્ટ વાનગીઓ દૂર થઈ જશે. આગળ વધવું?",
+      "selectDish": "વાનગી પસંદ કરો"
     },
     "detail": {
       "tabs": {
@@ -378,7 +397,23 @@
       "notePlaceholder": "દા.ત. ટીમ લમ્પ સમ (5 હેલ્પર)",
       "deleteTitle": "કમાણી કાઢી નાખો",
       "deleteDesc": "{{name}} ની {{amount}} ની કમાણી કાઢી નાખવી છે?"
-    }
+    },
+    "stockUsed": "વપરાયેલ સ્ટોક",
+    "qty": "જથ્થો",
+    "stock": {
+      "ingredientsPlan": "સામગ્રી અંદાજ વિરુદ્ધ વપરાશ",
+      "noRecipesEmpty": "અંદાજિત જથ્થો જોવા માટે વાનગીઓમાં રેસીપી ઉમેરો.",
+      "planned": "અંદાજિત",
+      "issued": "વપરાયેલ",
+      "wasted": "બગાડ",
+      "variance": "તફાવત",
+      "cost": "વપરાયેલ ખર્ચ",
+      "shoppingList": "ખરીદીની યાદી",
+      "needed": "જરૂરી",
+      "toBuy": "ખરીદવાનું",
+      "createPurchase": "ખરીદી બનાવો"
+    },
+    "titleField": "શીર્ષક"
   },
   "payments": {
     "addPayment": "ચુકવણી ઉમેરો",
@@ -471,7 +506,9 @@
       "online": "ઓનલાઈન",
       "cheque": "ચેક",
       "credit": "ઉધાર"
-    }
+    },
+    "regularExpense": "સામાન્ય ખર્ચ",
+    "attachReceipt": "રસીદ જોડો"
   },
   "attendance": {
     "title": "હાજરી",
@@ -485,5 +522,203 @@
     "markAllPresent": "બધાને હાજર કરો",
     "decreaseUnits": "યુનિટ ઘટાડો",
     "increaseUnits": "યુનિટ વધારો"
+  },
+  "dashboard": {
+    "selectMonth": "મહિનો પસંદ કરો",
+    "newOrder": "નવો ઓર્ડર",
+    "addExpense": "ખર્ચ ઉમેરો",
+    "markAttendance": "હાજરી નોંધો",
+    "billed": "બિલ",
+    "received": "મળેલ રકમ",
+    "expenses": "ખર્ચ",
+    "profit": "નફો",
+    "clientDues": "ગ્રાહક બાકી",
+    "vendorPayable": "વેપારી બાકી",
+    "staffDues": "સ્ટાફ બાકી",
+    "upcomingEvents": "આવનારા ઓર્ડર (14 દિવસ)",
+    "noUpcomingEvents": "કોઈ આવનારો ઓર્ડર નથી.",
+    "needsAttention": "ધ્યાન આપવું (પૂર્ણ પણ બાકી)",
+    "noAttention": "કોઈ પૂર્ણ ઓર્ડરમાં બાકી નથી.",
+    "cashInHand": "હાથ પર રોકડ (આજ સુધી)",
+    "bankBalance": "બેંક બેલેન્સ (આજ સુધી)",
+    "spent": "ખર્ચ (રોકડ/ઉધાર)",
+    "profitStockNote": "નફો વપરાયેલ સ્ટોક પર આધારિત છે, ખરીદેલ સ્ટોક પર નહીં."
+  },
+  "reports": {
+    "exportExcel": "Excel નિકાસ",
+    "printPdf": "પ્રિન્ટ / PDF",
+    "excludeCancelled": "રદ કરેલ સિવાય",
+    "allStatuses": "બધી સ્થિતિ",
+    "empty": "આ સમયગાળામાં કોઈ રેકોર્ડ નથી.",
+    "billTotal": "કુલ બિલ",
+    "staffCost": "સ્ટાફ ખર્ચ",
+    "marginPct": "માર્જિન %",
+    "revenue": "આવક",
+    "totalCost": "કુલ ખર્ચ",
+    "month": "મહિનો",
+    "eventCosts": "ઓર્ડર ખર્ચ",
+    "overhead": "સામાન્ય ખર્ચ",
+    "groupBy": "જૂથ મુજબ",
+    "entries": "એન્ટ્રીઓ",
+    "sharePct": "હિસ્સો %",
+    "earned": "કમાણી",
+    "paidOut": "ચૂકવેલ",
+    "advancesGiven": "આપેલ ઉપાડ",
+    "clientReceivables": "ગ્રાહકો પાસેથી લેવાના",
+    "vendorPayables": "વેપારીઓને ચૂકવવાના",
+    "presets": {
+      "this_month": "આ મહિનો",
+      "last_month": "ગયો મહિનો",
+      "last_30_days": "છેલ્લા 30 દિવસ",
+      "this_fy": "આ નાણાકીય વર્ષ",
+      "last_fy": "ગયું નાણાકીય વર્ષ",
+      "custom": "કસ્ટમ"
+    },
+    "tabs": {
+      "profit": "ઓર્ડર મુજબ નફો",
+      "pnl": "માસિક નફો-નુકસાન",
+      "expenses": "ખર્ચ",
+      "staff": "સ્ટાફ ચૂકવણી",
+      "dues": "બાકી હિસાબ",
+      "variance": "વપરાશ વિરુદ્ધ અંદાજ"
+    },
+    "expenseGroups": {
+      "category": "કેટેગરી",
+      "vendor": "વેપારી",
+      "event": "ઓર્ડર",
+      "mode": "મોડ",
+      "month": "મહિનો"
+    },
+    "ageBuckets": {
+      "0_30": "0–30 દિવસ",
+      "31_60": "31–60 દિવસ",
+      "61_90": "61–90 દિવસ",
+      "over_90": "90 દિવસથી વધુ"
+    },
+    "over10Only": "માત્ર 10% થી વધુ તફાવત બતાવો"
+  },
+  "cashbook": {
+    "title": "રોકડ ખાતું (કેશ બુક)",
+    "addManual": "મેન્યુઅલ એન્ટ્રી ઉમેરો",
+    "editManual": "મેન્યુઅલ એન્ટ્રી સુધારો",
+    "cashToBank": "રોકડ બેંકમાં જમા",
+    "duesNote": "બાકી હિસાબ રોકડ સિલકનો ભાગ નથી.",
+    "opening": "શરૂઆતની સિલક",
+    "moneyIn": "જમા (આવક)",
+    "moneyOut": "ઉધાર (જાવક)",
+    "description": "વિગત",
+    "runningBalance": "સિલક",
+    "dailyClosing": "દિવસની અંતિમ સિલક",
+    "category": "કેટેગરી",
+    "sourceFilter": "સ્ત્રોત મુજબ ફિલ્ટર",
+    "allSources": "બધા સ્ત્રોત",
+    "empty": "આ સમયગાળામાં કોઈ એન્ટ્રી નથી.",
+    "deleteTitle": "એન્ટ્રી કાઢી નાખો",
+    "deleteDesc": "આ મેન્યુઅલ એન્ટ્રી કાઢી નાખવી છે?",
+    "accounts": {
+      "all": "બધા",
+      "cash": "રોકડ",
+      "bank": "બેંક"
+    },
+    "sources": {
+      "client_payment": "ગ્રાહક ચુકવણી",
+      "expense": "ખર્ચ",
+      "vendor_payment": "વેપારી ચુકવણી",
+      "staff_advance": "સ્ટાફ ઉપાડ",
+      "staff_payout": "સ્ટાફ ચૂકવણી",
+      "manual": "મેન્યુઅલ"
+    }
+  },
+  "inventory": {
+    "stockPurchaseBadge": "સ્ટોક ખરીદી",
+    "overview": "સ્ટોક વિગત",
+    "itemsTitle": "વસ્તુઓ",
+    "addItem": "વસ્તુ ઉમેરો",
+    "editItem": "વસ્તુ સુધારો",
+    "searchItems": "અંગ્રેજી, ગુજરાતી કે હિન્દીમાં શોધો...",
+    "noItems": "કોઈ વસ્તુ મળી નથી.",
+    "kind": "પ્રકાર",
+    "allKinds": "બધા પ્રકાર",
+    "baseUnit": "મૂળ એકમ",
+    "minStock": "ન્યૂનતમ સ્ટોક",
+    "unitsBtn": "એકમો",
+    "unitConversions": "એકમ રૂપાંતરણ",
+    "baseUnitHint": "મૂળ એકમ {{unit}} છે (ફેક્ટર 1). અન્ય ખરીદ એકમો નીચે ઉમેરો.",
+    "noConversions": "કોઈ વધારાનું એકમ નથી.",
+    "factorPlaceholder": "1 એકમમાં કેટલા {{unit}}",
+    "totalValue": "કુલ સ્ટોક મૂલ્ય",
+    "buyStock": "સ્ટોક ખરીદો",
+    "reorderList": "રીઓર્ડર લિસ્ટ",
+    "lowStockOnly": "માત્ર ઓછો સ્ટોક",
+    "lowStock": "ઓછો સ્ટોક",
+    "balance": "સિલક",
+    "avgPrice": "સરેરાશ ભાવ",
+    "stockValue": "મૂલ્ય",
+    "shareWhatsapp": "WhatsApp પર શેર કરો",
+    "noReorder": "બધી વસ્તુઓ પૂરતી માત્રામાં છે.",
+    "suggestedQty": "સૂચવેલ જથ્થો",
+    "lastVendor": "છેલ્લો વેપારી",
+    "lastPrice": "છેલ્લો ભાવ",
+    "noVendor": "વેપારી વિના",
+    "priceHistory": "ભાવ ઈતિહાસ",
+    "pricePerUnit": "ભાવ / એકમ",
+    "noMovements": "કોઈ સ્ટોક હલચલ નોંધાઈ નથી.",
+    "purchaseDetails": "ખરીદી વિગતો",
+    "item": "વસ્તુ",
+    "unit": "એકમ",
+    "creditNeedsVendor": "ઉધાર ખરીદી માટે વેપારી જરૂરી છે.",
+    "chooseEventToIssue": "સ્ટોક આપવા માટે ઓર્ડર પસંદ કરો.",
+    "addAtLeastOneLine": "ઓછામાં ઓછી એક વસ્તુ અને રકમ ઉમેરો.",
+    "issueEventOptional": "ઓર્ડર (વૈકલ્પિક)",
+    "issueToEventNow": "અત્યારે જ આ ઓર્ડરને આપો",
+    "issueStock": "સ્ટોક આપો",
+    "allItems": "બધી વસ્તુઓ",
+    "allEvents": "બધા ઓર્ડર",
+    "moveType": "હલચલ પ્રકાર",
+    "generalKitchenUse": "સામાન્ય / રસોડાનો વપરાશ",
+    "exceedsBalanceWarning": "હાલની સિલક ({{balance}} {{unit}}) કરતાં વધુ છે.",
+    "noPriceYet": "હજી ભાવ નથી",
+    "deleteMoveTitle": "હલચલ કાઢી નાખો",
+    "deleteMoveDesc": "આ સ્ટોક હલચલ કાઢી નાખવી છે?",
+    "kinds": {
+      "storable": "સંગ્રહ કરી શકાય તેવું",
+      "perishable": "નાશવંત (શાકભાજી)"
+    },
+    "moveTypes": {
+      "purchase": "ખરીદી",
+      "issue": "વપરાશ / આપેલ",
+      "return": "પરત",
+      "wastage": "બગાડ",
+      "adjustment": "સુધારો"
+    }
+  },
+  "equipment": {
+    "addEquipment": "સાધન ઉમેરો",
+    "editEquipment": "સાધન સુધારો",
+    "totalQty": "કુલ જથ્થો",
+    "outNow": "બહાર ગયેલ",
+    "lost": "ખોવાયેલ",
+    "damaged": "તૂટેલ/નુકસાન",
+    "available": "ઉપલબ્ધ",
+    "outstanding": "બાકી",
+    "issue": "સાધન આપો",
+    "returnChecklist": "પરત ચેકલિસ્ટ",
+    "empty": "હજી કોઈ સાધન ઉમેરાયું નથી.",
+    "noneOutstanding": "આ ઓર્ડર પર કોઈ સાધન બાકી નથી.",
+    "noEventEquipment": "આ ઓર્ડરને હજી કોઈ સાધન આપવામાં આવ્યું નથી.",
+    "movementHistory": "હલચલ ઈતિહાસ",
+    "exceedsAvailable": "ઉપલબ્ધ જથ્થા ({{available}}) કરતાં વધુ છે.",
+    "returnExceedsError": "{{name}}: પરત + ખોવાયેલ + તૂટેલ {{max}} કરતાં વધુ ન હોઈ શકે.",
+    "lossDamageNotePlaceholder": "નોંધ (દા.ત. નુકસાન/ખોવાયાનું કારણ)...",
+    "moveTypes": {
+      "issue": "આપેલ",
+      "return": "પરત",
+      "loss": "ખોવાયેલ",
+      "damage": "નુકસાન"
+    }
+  },
+  "pwa": {
+    "updateAvailable": "નવું વર્ઝન ઉપલબ્ધ છે",
+    "reload": "રીલોડ"
   }
 }

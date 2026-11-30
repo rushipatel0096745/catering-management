@@ -49,7 +49,7 @@ export function useUpdateBusinessSettings() {
       if (error) throw error;
       return data;
     },
-    invalidateKeys: [settingsKeys.business],
+    invalidateKeys: [settingsKeys.business, ['cashbook'], ['dashboard']],
   });
 }
 

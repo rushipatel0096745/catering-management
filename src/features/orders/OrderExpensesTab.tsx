@@ -12,6 +12,7 @@ import {
   type ExpenseWithRelations,
 } from '@/features/expenses/useExpenses';
 import { formatDate } from '@/lib/format';
+import { EXPENSE_PAY_MODE_KEY } from '@/lib/i18nKeys';
 import { formatINR } from '@/lib/money';
 
 interface OrderExpensesTabProps {
@@ -95,7 +96,7 @@ export function OrderExpensesTab({ eventId }: OrderExpensesTabProps) {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium">{row.category_name ?? '—'}</span>
                       <span className="text-xs text-muted-foreground">
-                        · {formatDate(row.paid_on)} · {t(`expenses.modes.${row.mode}`)}
+                        · {formatDate(row.paid_on)} · {t(EXPENSE_PAY_MODE_KEY[row.mode])}
                       </span>
                     </div>
                     <div className="text-xs text-muted-foreground">

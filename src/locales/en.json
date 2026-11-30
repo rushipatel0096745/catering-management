@@ -41,7 +41,12 @@
     "note": "Note",
     "none": "None",
     "fromDate": "From date",
-    "toDate": "To date"
+    "toDate": "To date",
+    "total": "Total",
+    "back": "Back",
+    "clear": "Clear",
+    "empty": "No matches found.",
+    "useCustom": "Use \"{{value}}\""
   },
   "roles": {
     "owner": "Owner",
@@ -85,7 +90,8 @@
     "vendorDetail": "Vendor Ledger",
     "reports": "Reports",
     "settings": "Settings",
-    "audit": "Audit Log"
+    "audit": "Audit Log",
+    "cashbook": "Cash Book"
   },
   "dishes": {
     "title": "Dishes",
@@ -97,7 +103,14 @@
     "nameHi": "Hindi Name",
     "defaultPrice": "Default Price",
     "defaultUchakRate": "Default Uchak Rate",
-    "empty": "No dishes yet. Add your first dish to get started."
+    "empty": "No dishes yet. Add your first dish to get started.",
+    "recipePer100": "Recipe (per 100 plates)",
+    "estCostPer100": "Est. cost / 100 plates",
+    "addIngredient": "Add Ingredient",
+    "copyRecipe": "Copy Recipe",
+    "qtyPer100": "Qty per 100 plates",
+    "noRecipe": "No ingredients added to this recipe yet.",
+    "missingPriceWarning": "Some ingredients have no purchase price yet."
   },
   "staff": {
     "title": "Staff",
@@ -216,7 +229,12 @@
       "address": "Address",
       "phone": "Phone",
       "billPrefix": "Bill Prefix",
-      "billFooter": "Bill Footer"
+      "billFooter": "Bill Footer",
+      "openingBalances": "Opening Balances",
+      "openingBalancesNote": "Changing these later changes every cash book balance.",
+      "booksStartDate": "Books Start Date",
+      "openingCash": "Opening Cash",
+      "openingBank": "Opening Bank (Online + Cheque)"
     },
     "categories": {
       "add": "Add Category",
@@ -344,7 +362,8 @@
       "addCustomInclude": "Add custom dish",
       "moveUp": "Move up",
       "moveDown": "Move down",
-      "discardIncludesWarning": "Changing pricing mode will remove the dishes included in this plate. Continue?"
+      "discardIncludesWarning": "Changing pricing mode will remove the dishes included in this plate. Continue?",
+      "selectDish": "Select dish"
     },
     "detail": {
       "tabs": {
@@ -378,7 +397,23 @@
       "notePlaceholder": "e.g. Team lump sum (5 helpers)",
       "deleteTitle": "Delete Earning",
       "deleteDesc": "Remove earning of {{amount}} for {{name}}?"
-    }
+    },
+    "stockUsed": "Stock Used",
+    "qty": "Qty",
+    "stock": {
+      "ingredientsPlan": "Ingredients Plan vs Actual",
+      "noRecipesEmpty": "No planned quantities yet. Add recipes to the dishes to see ingredient estimates.",
+      "planned": "Planned",
+      "issued": "Issued",
+      "wasted": "Wasted",
+      "variance": "Variance",
+      "cost": "Issued Cost",
+      "shoppingList": "Shopping List",
+      "needed": "Needed",
+      "toBuy": "To Buy",
+      "createPurchase": "Create Purchase"
+    },
+    "titleField": "Title"
   },
   "payments": {
     "addPayment": "Add Payment",
@@ -471,7 +506,9 @@
       "online": "Online",
       "cheque": "Cheque",
       "credit": "Credit (Udhar)"
-    }
+    },
+    "regularExpense": "Regular Expense",
+    "attachReceipt": "Attach Receipt"
   },
   "attendance": {
     "title": "Attendance",
@@ -485,5 +522,203 @@
     "markAllPresent": "Mark all present",
     "decreaseUnits": "Decrease units",
     "increaseUnits": "Increase units"
+  },
+  "dashboard": {
+    "selectMonth": "Select Month",
+    "newOrder": "New Order",
+    "addExpense": "Add Expense",
+    "markAttendance": "Mark Attendance",
+    "billed": "Billed",
+    "received": "Received",
+    "expenses": "Expenses",
+    "profit": "Profit",
+    "clientDues": "Client Dues",
+    "vendorPayable": "Vendor Payable",
+    "staffDues": "Staff Dues",
+    "upcomingEvents": "Upcoming Events (14 days)",
+    "noUpcomingEvents": "No upcoming events.",
+    "needsAttention": "Needs Attention (Completed with Due)",
+    "noAttention": "No completed orders with pending dues.",
+    "cashInHand": "Cash in Hand (Today)",
+    "bankBalance": "Bank Balance (Today)",
+    "spent": "Spent",
+    "profitStockNote": "Profit is based on stock used, not stock bought."
+  },
+  "reports": {
+    "exportExcel": "Export Excel",
+    "printPdf": "Print / PDF",
+    "excludeCancelled": "Exclude cancelled",
+    "allStatuses": "All statuses",
+    "empty": "No records for this range.",
+    "billTotal": "Bill Total",
+    "staffCost": "Staff Cost",
+    "marginPct": "Margin %",
+    "revenue": "Revenue",
+    "totalCost": "Total Cost",
+    "month": "Month",
+    "eventCosts": "Event Costs",
+    "overhead": "Overhead",
+    "groupBy": "Group by",
+    "entries": "Entries",
+    "sharePct": "Share %",
+    "earned": "Earned",
+    "paidOut": "Paid Out",
+    "advancesGiven": "Advances Given",
+    "clientReceivables": "Client Receivables",
+    "vendorPayables": "Vendor Payables",
+    "presets": {
+      "this_month": "This month",
+      "last_month": "Last month",
+      "last_30_days": "Last 30 days",
+      "this_fy": "This FY",
+      "last_fy": "Last FY",
+      "custom": "Custom"
+    },
+    "tabs": {
+      "profit": "Profit per Event",
+      "pnl": "Monthly P&L",
+      "expenses": "Expenses",
+      "staff": "Staff Payouts",
+      "dues": "Dues",
+      "variance": "Consumption vs Estimate"
+    },
+    "expenseGroups": {
+      "category": "Category",
+      "vendor": "Vendor",
+      "event": "Event",
+      "mode": "Mode",
+      "month": "Month"
+    },
+    "ageBuckets": {
+      "0_30": "0–30 days",
+      "31_60": "31–60 days",
+      "61_90": "61–90 days",
+      "over_90": "Over 90 days"
+    },
+    "over10Only": "Show variance > 10% only"
+  },
+  "cashbook": {
+    "title": "Cash Book",
+    "addManual": "Add Manual Entry",
+    "editManual": "Edit Manual Entry",
+    "cashToBank": "Cash to Bank Deposit",
+    "duesNote": "Dues are not part of the cash balance.",
+    "opening": "Opening",
+    "moneyIn": "Money In",
+    "moneyOut": "Money Out",
+    "description": "Description",
+    "runningBalance": "Balance",
+    "dailyClosing": "Day closing",
+    "category": "Category",
+    "sourceFilter": "Filter by source",
+    "allSources": "All Sources",
+    "empty": "No cash movements in this range.",
+    "deleteTitle": "Delete Manual Entry",
+    "deleteDesc": "Soft-delete this manual cash entry?",
+    "accounts": {
+      "all": "All",
+      "cash": "Cash",
+      "bank": "Bank"
+    },
+    "sources": {
+      "client_payment": "Client Payment",
+      "expense": "Expense",
+      "vendor_payment": "Vendor Payment",
+      "staff_advance": "Staff Advance",
+      "staff_payout": "Staff Payout",
+      "manual": "Manual"
+    }
+  },
+  "inventory": {
+    "stockPurchaseBadge": "Stock Purchase",
+    "overview": "Stock Overview",
+    "itemsTitle": "Items",
+    "addItem": "Add Item",
+    "editItem": "Edit Item",
+    "searchItems": "Search items in English, Gujarati, or Hindi...",
+    "noItems": "No items found.",
+    "kind": "Kind",
+    "allKinds": "All Kinds",
+    "baseUnit": "Base Unit",
+    "minStock": "Min Stock",
+    "unitsBtn": "Units",
+    "unitConversions": "Unit Conversions",
+    "baseUnitHint": "Base unit is {{unit}} (factor 1). Add larger purchase units below.",
+    "noConversions": "No extra unit conversions yet.",
+    "factorPlaceholder": "How many {{unit}} in 1 unit",
+    "totalValue": "Total Stock Value",
+    "buyStock": "Buy Stock",
+    "reorderList": "Reorder List",
+    "lowStockOnly": "Low stock only",
+    "lowStock": "Low stock",
+    "balance": "Balance",
+    "avgPrice": "Avg Price",
+    "stockValue": "Value",
+    "shareWhatsapp": "Share on WhatsApp",
+    "noReorder": "All items are above minimum stock.",
+    "suggestedQty": "Suggested Qty",
+    "lastVendor": "Last Vendor",
+    "lastPrice": "Last Price",
+    "noVendor": "No vendor",
+    "priceHistory": "Price History",
+    "pricePerUnit": "Price / Unit",
+    "noMovements": "No stock movements recorded.",
+    "purchaseDetails": "Purchase Details",
+    "item": "Item",
+    "unit": "Unit",
+    "creditNeedsVendor": "Credit purchases require a vendor.",
+    "chooseEventToIssue": "Select an event to issue stock to.",
+    "addAtLeastOneLine": "Add at least one item with quantity and amount.",
+    "issueEventOptional": "Event (optional)",
+    "issueToEventNow": "Issue to this event now",
+    "issueStock": "Issue Stock",
+    "allItems": "All Items",
+    "allEvents": "All Events",
+    "moveType": "Movement Type",
+    "generalKitchenUse": "General / kitchen use (no event)",
+    "exceedsBalanceWarning": "Exceeds current balance ({{balance}} {{unit}}).",
+    "noPriceYet": "No price yet",
+    "deleteMoveTitle": "Delete Movement",
+    "deleteMoveDesc": "Soft-delete this stock movement?",
+    "kinds": {
+      "storable": "Storable",
+      "perishable": "Perishable"
+    },
+    "moveTypes": {
+      "purchase": "Purchase",
+      "issue": "Issue",
+      "return": "Return",
+      "wastage": "Wastage",
+      "adjustment": "Adjustment"
+    }
+  },
+  "equipment": {
+    "addEquipment": "Add Equipment",
+    "editEquipment": "Edit Equipment",
+    "totalQty": "Total Quantity",
+    "outNow": "Out Now",
+    "lost": "Lost",
+    "damaged": "Damaged",
+    "available": "Available",
+    "outstanding": "Outstanding",
+    "issue": "Issue Equipment",
+    "returnChecklist": "Return Checklist",
+    "empty": "No equipment added yet.",
+    "noneOutstanding": "No equipment outstanding for this event.",
+    "noEventEquipment": "No equipment issued to this event yet.",
+    "movementHistory": "Movement History",
+    "exceedsAvailable": "Exceeds available count ({{available}}).",
+    "returnExceedsError": "{{name}}: returned + lost + damaged cannot exceed {{max}}.",
+    "lossDamageNotePlaceholder": "Note (e.g. reason for loss/damage)...",
+    "moveTypes": {
+      "issue": "Issued",
+      "return": "Returned",
+      "loss": "Lost",
+      "damage": "Damaged"
+    }
+  },
+  "pwa": {
+    "updateAvailable": "New version available",
+    "reload": "Reload"
   }
 }

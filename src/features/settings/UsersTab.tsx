@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { DataTable, type DataTableColumn } from '@/components/common/DataTable';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/features/auth/useAuth';
+import { ROLE_KEY } from '@/lib/i18nKeys';
 import { cn } from '@/lib/utils';
 import type { AppRole, Profile } from '@/types/database';
 import { useUpdateUserProfile, useUsersList } from './useSettings';
@@ -51,7 +52,7 @@ export function UsersTab() {
           >
             {ROLES.map((r) => (
               <option key={r} value={r}>
-                {t(`roles.${r}`)}
+                {t(ROLE_KEY[r])}
               </option>
             ))}
           </select>

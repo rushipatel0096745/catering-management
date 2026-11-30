@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { DataTable, type DataTableColumn } from '@/components/common/DataTable';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/features/auth/useAuth';
+import { STAFF_PAY_TYPE_KEY } from '@/lib/i18nKeys';
 import { formatINR } from '@/lib/money';
 import { cn } from '@/lib/utils';
 import type { Staff, StaffPublic } from '@/types/database';
@@ -101,7 +102,7 @@ export function StaffPage() {
             cell: (member: Staff | StaffPublic) => {
               if (!isFullStaff(member)) return '—';
               const payLabel = member.default_pay_type
-                ? t(`staff.payTypes.${member.default_pay_type}`, {
+                ? t(STAFF_PAY_TYPE_KEY[member.default_pay_type] ?? member.default_pay_type, {
                     defaultValue: member.default_pay_type,
                   })
                 : null;

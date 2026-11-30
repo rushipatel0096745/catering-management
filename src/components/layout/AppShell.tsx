@@ -4,6 +4,7 @@ import { Outlet } from 'react-router-dom';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/features/auth/useAuth';
+import { ROLE_KEY } from '@/lib/i18nKeys';
 import { BottomNav } from './BottomNav';
 import { Sidebar } from './Sidebar';
 
@@ -28,7 +29,7 @@ export function AppShell() {
               </p>
               {profile?.role && (
                 <p className="truncate text-xs text-muted-foreground">
-                  {t(`roles.${profile.role}`)}
+                  {t(ROLE_KEY[profile.role])}
                 </p>
               )}
             </div>

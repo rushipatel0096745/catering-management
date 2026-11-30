@@ -6,6 +6,7 @@ import { DataTable, type DataTableColumn } from '@/components/common/DataTable';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { formatDate } from '@/lib/format';
+import { PAY_MODE_KEY } from '@/lib/i18nKeys';
 import { formatINR } from '@/lib/money';
 import type { EventPayment } from '@/types/database';
 import { PaymentFormDialog } from './PaymentFormDialog';
@@ -55,7 +56,7 @@ export function PaymentsTab({
     {
       key: 'mode',
       header: t('payments.mode'),
-      cell: (p) => t(`payments.modes.${p.mode}`),
+      cell: (p) => t(PAY_MODE_KEY[p.mode]),
     },
     {
       key: 'amount',

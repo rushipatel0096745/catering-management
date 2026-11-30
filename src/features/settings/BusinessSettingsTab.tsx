@@ -1,9 +1,10 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2, RefreshCw } from 'lucide-react';
 import { z } from 'zod';
+import { MoneyInput } from '@/components/common/MoneyInput';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -22,6 +23,9 @@ export function BusinessSettingsTab() {
   const { t } = useTranslation();
   const { data, isLoading, isError, refetch } = useBusinessSettings();
   const updateSettings = useUpdateBusinessSettings();
+  const [booksStartDate, setBooksStartDate] = useState('');
+  const [openingCashPaise, setOpeningCashPaise] = useState<number | null>(0);
+  const [openingBankPaise, setOpeningBankPaise] = useState<number | null>(0);
 
   const schema = useMemo(
     () =>
@@ -60,6 +64,9 @@ export function BusinessSettingsTab() {
         bill_prefix: data.bill_prefix,
         bill_footer: data.bill_footer ?? '',
       });
+      setBooksStartDate(data.books_start_date ?? '');
+      setOpeningCashPaise(data.opening_cash_paise ?? 0);
+      setOpeningBankPaise(data.opening_bank_paise ?? 0);
     }
   }, [data, reset]);
 
@@ -88,6 +95,9 @@ export function BusinessSettingsTab() {
       phone: values.phone.trim() || null,
       bill_prefix: values.bill_prefix.trim(),
       bill_footer: values.bill_footer.trim() || null,
+      books_start_date: booksStartDate || null,
+      opening_cash_paise: openingCashPaise ?? 0,
+      opening_bank_paise: openingBankPaise ?? 0,
     });
   };
 
@@ -141,6 +151,45 @@ export function BusinessSettingsTab() {
               className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
               {...register('bill_footer')}
             />
+          </div>
+
+          <div className="space-y-3 border-t pt-4">
+            <div>
+              <h3 className="text-sm font-semibold">{t('settings.business.openingBalances')}</h3>
+              <p className="text-xs text-muted-foreground">
+                {t('settings.business.openingBalancesNote')}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="space-y-1.5">
+                <Label htmlFor="biz-books-start">{t('settings.business.booksStartDate')}</Label>
+                <Input
+                  id="biz-books-start"
+                  type="date"
+                  disabled={isSaving}
+                  value={booksStartDate}
+                  onChange={(e) => setBooksStartDate(e.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="biz-open-cash">{t('settings.business.openingCash')}</Label>
+                <MoneyInput
+                  id="biz-open-cash"
+                  disabled={isSaving}
+                  value={openingCashPaise}
+                  onChange={setOpeningCashPaise}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="biz-open-bank">{t('settings.business.openingBank')}</Label>
+                <MoneyInput
+                  id="biz-open-bank"
+                  disabled={isSaving}
+                  value={openingBankPaise}
+                  onChange={setOpeningBankPaise}
+                />
+              </div>
+            </div>
           </div>
 
           <Button type="submit" disabled={isSaving}>

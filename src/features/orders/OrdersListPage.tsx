@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { useAuth } from '@/features/auth/useAuth';
 import { useBusinessSettings } from '@/features/settings/useSettings';
 import { formatDate } from '@/lib/format';
+import { EVENT_STATUS_KEY } from '@/lib/i18nKeys';
 import { formatINR } from '@/lib/money';
 import type { EventStatus } from '@/types/database';
 import { OrderStatusBadge } from './OrderStatusBadge';
@@ -155,7 +156,7 @@ export function OrdersListPage() {
               <option value="all">{t('orders.allStatuses')}</option>
               {ALL_STATUSES.map((s) => (
                 <option key={s} value={s}>
-                  {t(`orders.statuses.${s}`)}
+                  {t(EVENT_STATUS_KEY[s])}
                 </option>
               ))}
             </select>
