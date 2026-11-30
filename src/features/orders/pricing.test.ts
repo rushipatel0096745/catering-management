@@ -37,6 +37,29 @@ describe('calcLineTotal', () => {
     expect(calcLineTotal('uchak_per_event', 250, 1000, null, 1_000_000)).toBe(1_000_000);
     expect(calcLineTotal('uchak_per_event', 250, 1000, null, null)).toBe(0);
   });
+
+  it('per_plate: 200 plates at Rs 350 -> Rs 70,000 regardless of included dishes', () => {
+    const line = {
+      pricing_mode: 'per_plate' as const,
+      quantity: 200,
+      rate_paise: 35_000,
+      includes: ['Dal', 'Kadhi', 'Rotli', 'Shaak', 'Rice'],
+    };
+    const totalWithFive = calcLineTotal(line.pricing_mode, line.quantity, line.rate_paise, null, null);
+    expect(totalWithFive).toBe(7_000_000);
+
+    // Adding or removing included dishes does not change the line total or bill total
+    const afterAdd = { ...line, includes: [...line.includes, 'Gulab Jamun'] };
+    const afterRemove = { ...line, includes: line.includes.slice(0, 2) };
+    const totalAfterAdd = calcLineTotal(afterAdd.pricing_mode, afterAdd.quantity, afterAdd.rate_paise, null, null);
+    const totalAfterRemove = calcLineTotal(afterRemove.pricing_mode, afterRemove.quantity, afterRemove.rate_paise, null, null);
+
+    expect(totalAfterAdd).toBe(7_000_000);
+    expect(totalAfterRemove).toBe(7_000_000);
+    expect(calcBillTotals([totalWithFive], [], 0).billTotalPaise).toBe(7_000_000);
+    expect(calcBillTotals([totalAfterAdd], [], 0).billTotalPaise).toBe(7_000_000);
+    expect(calcBillTotals([totalAfterRemove], [], 0).billTotalPaise).toBe(7_000_000);
+  });
 });
 
 describe('calcBillTotals', () => {

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { DataTable, type DataTableColumn } from '@/components/common/DataTable';
 import { Button } from '@/components/ui/button';
@@ -56,7 +57,14 @@ export function VendorsPage() {
     {
       key: 'name',
       header: t('common.name'),
-      cell: (v) => <span className="font-medium">{v.name}</span>,
+      cell: (v) =>
+        canEdit ? (
+          <Link to={`/vendors/${v.id}`} className="font-medium text-primary hover:underline">
+            {v.name}
+          </Link>
+        ) : (
+          <span className="font-medium">{v.name}</span>
+        ),
     },
     {
       key: 'phone',

@@ -17,6 +17,7 @@ import { usePricingRulesList } from '@/features/settings/useSettings';
 import { formatINR } from '@/lib/money';
 import type { Dish, EventStatus, PricingMode, ServiceType } from '@/types/database';
 import { DishPicker } from './DishPicker';
+import { PlateIncludesPicker, type PlateIncludeFormValue } from './PlateIncludesPicker';
 import { calcBillTotals, calcLineTotal } from './pricing';
 import {
   useClientsList,
@@ -60,6 +61,7 @@ type LineFormValue = {
   batch_size: string;
   lump_sum_paise: number | null;
   note: string;
+  includes: PlateIncludeFormValue[];
 };
 
 type ExtraFormValue = {
@@ -123,6 +125,10 @@ export function OrderFormPage() {
 
   const [dismissedWarningDate, setDismissedWarningDate] = useState<string | null>(null);
   const [allowLeave, setAllowLeave] = useState(false);
+  const [pendingModeChange, setPendingModeChange] = useState<{
+    idx: number;
+    nextMode: PricingMode;
+  } | null>(null);
 
   const defaultBatchRule = useMemo(
     () =>
@@ -181,6 +187,13 @@ export function OrderFormPage() {
                 batch_size: z.string(),
                 lump_sum_paise: z.number().int().min(0).nullable(),
                 note: z.string(),
+                includes: z.array(
+                  z.object({
+                    dish_id: z.string().nullable(),
+                    dish_name: z.string(),
+                    note: z.string(),
+                  }),
+                ),
               })
               .superRefine((line, ctx) => {
                 const hasDish = line.is_custom
@@ -261,6 +274,7 @@ export function OrderFormPage() {
           batch_size: defaultBatchRule?.batch_size ? String(defaultBatchRule.batch_size) : '',
           lump_sum_paise: null,
           note: '',
+          includes: [],
         },
       ],
       extras: [],
@@ -296,6 +310,11 @@ export function OrderFormPage() {
         batch_size: l.batch_size !== null ? String(l.batch_size) : '',
         lump_sum_paise: l.lump_sum_paise,
         note: l.note ?? '',
+        includes: (l.includes ?? []).map((inc) => ({
+          dish_id: inc.dish_id,
+          dish_name: inc.dish_name ?? '',
+          note: inc.note ?? '',
+        })),
       })),
       extras: extras.map((ex) => ({
         label: ex.label,
@@ -371,7 +390,31 @@ export function OrderFormPage() {
       batch_size: defaultBatchRule?.batch_size ? String(defaultBatchRule.batch_size) : '',
       lump_sum_paise: null,
       note: '',
+      includes: [],
     });
+  };
+
+  const applyLineModeChange = (idx: number, nextMode: PricingMode, clearIncludes: boolean) => {
+    const line = watchedLines[idx];
+    if (!line) return;
+    setValue(`lines.${idx}.pricing_mode`, nextMode, { shouldDirty: true });
+    if (clearIncludes) {
+      setValue(`lines.${idx}.includes`, [], { shouldDirty: true });
+    }
+    if (nextMode === 'uchak_per_batch' && !line.batch_size && defaultBatchRule?.batch_size) {
+      setValue(`lines.${idx}.batch_size`, String(defaultBatchRule.batch_size), {
+        shouldDirty: true,
+      });
+    }
+    if (line.dish_id) {
+      const dish = dishes.find((d) => d.id === line.dish_id);
+      if (dish) {
+        const rate = defaultRateForDish(dish, nextMode);
+        if (rate !== null) {
+          setValue(`lines.${idx}.rate_paise`, rate, { shouldDirty: true });
+        }
+      }
+    }
   };
 
   const onSubmit = async (values: OrderFormValues) => {
@@ -414,6 +457,15 @@ export function OrderFormPage() {
               ? l.lump_sum_paise ?? 0
               : null,
           note: l.note.trim() || null,
+          includes:
+            l.pricing_mode === 'per_plate'
+              ? l.includes.map((inc, incIdx) => ({
+                  dish_id: inc.dish_id || null,
+                  dish_name: inc.dish_id ? null : inc.dish_name.trim() || null,
+                  sort_order: incIdx,
+                  note: inc.note.trim() || null,
+                }))
+              : [],
         })),
         extras: values.extras.map((ex) => ({
           label: ex.label.trim(),
@@ -774,29 +826,15 @@ export function OrderFormPage() {
                         value={line.pricing_mode}
                         onChange={(e) => {
                           const nextMode = e.target.value as PricingMode;
-                          setValue(`lines.${idx}.pricing_mode`, nextMode, {
-                            shouldDirty: true,
-                          });
-                          if (nextMode === 'uchak_per_batch' && !line.batch_size) {
-                            if (defaultBatchRule?.batch_size) {
-                              setValue(
-                                `lines.${idx}.batch_size`,
-                                String(defaultBatchRule.batch_size),
-                                { shouldDirty: true },
-                              );
-                            }
+                          if (
+                            line.pricing_mode === 'per_plate' &&
+                            nextMode !== 'per_plate' &&
+                            line.includes.length > 0
+                          ) {
+                            setPendingModeChange({ idx, nextMode });
+                            return;
                           }
-                          if (line.dish_id) {
-                            const dish = dishes.find((d) => d.id === line.dish_id);
-                            if (dish) {
-                              const rate = defaultRateForDish(dish, nextMode);
-                              if (rate !== null) {
-                                setValue(`lines.${idx}.rate_paise`, rate, {
-                                  shouldDirty: true,
-                                });
-                              }
-                            }
-                          }
+                          applyLineModeChange(idx, nextMode, false);
                         }}
                       >
                         {PRICING_MODES.map((m) => (
@@ -871,6 +909,17 @@ export function OrderFormPage() {
                         </p>
                       )}
                     </div>
+                  )}
+
+                  {line.pricing_mode === 'per_plate' && (
+                    <PlateIncludesPicker
+                      dishes={dishes}
+                      includes={line.includes}
+                      disabled={isSaving}
+                      onChange={(next) =>
+                        setValue(`lines.${idx}.includes`, next, { shouldDirty: true })
+                      }
+                    />
                   )}
                 </div>
               );
@@ -991,6 +1040,22 @@ export function OrderFormPage() {
         description={t('orders.form.unsavedWarning')}
         onConfirm={() => {
           if (blocker.state === 'blocked') blocker.proceed();
+        }}
+      />
+
+      <ConfirmDialog
+        open={pendingModeChange !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingModeChange(null);
+        }}
+        title={t('common.confirm')}
+        description={t('orders.form.discardIncludesWarning')}
+        destructive
+        onConfirm={() => {
+          if (pendingModeChange) {
+            applyLineModeChange(pendingModeChange.idx, pendingModeChange.nextMode, true);
+            setPendingModeChange(null);
+          }
         }}
       />
     </div>

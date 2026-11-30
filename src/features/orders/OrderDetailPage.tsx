@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowLeft, Pencil, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
@@ -7,8 +8,13 @@ import { useAuth } from '@/features/auth/useAuth';
 import { useBusinessSettings } from '@/features/settings/useSettings';
 import { formatDate, formatTime } from '@/lib/format';
 import { formatINR } from '@/lib/money';
+import { cn } from '@/lib/utils';
 import type { EventStatus } from '@/types/database';
+import { BillTab } from './BillTab';
+import { OrderExpensesTab } from './OrderExpensesTab';
+import { OrderStaffTab } from './OrderStaffTab';
 import { OrderStatusBadge } from './OrderStatusBadge';
+import { PaymentsTab } from './PaymentsTab';
 import { useOrderDetail, useUpdateOrderStatus } from './useOrders';
 
 const EVENT_STATUSES: EventStatus[] = [
@@ -21,11 +27,13 @@ const EVENT_STATUSES: EventStatus[] = [
   'cancelled',
 ];
 
-const DISABLED_TABS = ['payments', 'expenses', 'staff', 'stock', 'bill'] as const;
+const DISABLED_TABS = ['stock'] as const;
+type ActiveTab = 'menu' | 'payments' | 'expenses' | 'staff' | 'bill';
 
 export function OrderDetailPage() {
   const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
+  const [activeTab, setActiveTab] = useState<ActiveTab>('menu');
   const role = useAuth((s) => s.profile?.role);
   const isSupervisor = role === 'supervisor';
   const isOwner = role === 'owner';
@@ -69,6 +77,36 @@ export function OrderDetailPage() {
 
   if (data.kind === 'supervisor') {
     const { event, menu } = data;
+    const topLevel = menu.filter((m) => !m.parent_line_id);
+    const includesByParent = new Map<string, typeof menu>();
+    for (const item of menu) {
+      if (!item.parent_line_id) continue;
+      const arr = includesByParent.get(item.parent_line_id) ?? [];
+      arr.push(item);
+      includesByParent.set(item.parent_line_id, arr);
+    }
+
+    const parentEntries = Array.from(includesByParent.entries());
+    const attachedChildren = new Map<number, typeof menu>();
+    const claimedParents = new Set<string>();
+
+    topLevel.forEach((top, idx) => {
+      if (topLevel.length === 1 && parentEntries.length === 1) {
+        attachedChildren.set(idx, parentEntries[0][1]);
+        claimedParents.add(parentEntries[0][0]);
+        return;
+      }
+      const match = parentEntries.find(
+        ([pid, children]) => !claimedParents.has(pid) && children[0]?.quantity === top.quantity,
+      );
+      if (match) {
+        attachedChildren.set(idx, match[1]);
+        claimedParents.add(match[0]);
+      }
+    });
+
+    const unclaimedGroups = parentEntries.filter(([pid]) => !claimedParents.has(pid));
+
     return (
       <div className="mx-auto max-w-4xl space-y-4">
         <p className="text-xs text-muted-foreground">{t('orders.detail.supervisorNotice')}</p>
@@ -103,18 +141,45 @@ export function OrderDetailPage() {
               <p className="text-sm text-muted-foreground">{t('common.noResults')}</p>
             ) : (
               <ul className="divide-y">
-                {menu.map((item, idx) => (
-                  <li
-                    key={`${item.dish_id ?? item.dish_name ?? idx}`}
-                    className="flex items-center justify-between py-2.5 text-sm"
-                  >
-                    <div>
-                      <p className="font-medium">{item.dish_name || '—'}</p>
-                      {item.name_gu && (
-                        <p className="text-xs text-muted-foreground">{item.name_gu}</p>
+                {topLevel.map((item, idx) => {
+                  const children = attachedChildren.get(idx) ?? [];
+                  return (
+                    <li
+                      key={`${item.dish_id ?? item.dish_name ?? idx}`}
+                      className="py-2.5 text-sm"
+                    >
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="font-medium">{item.dish_name || '—'}</p>
+                          {item.name_gu && (
+                            <p className="text-xs text-muted-foreground">{item.name_gu}</p>
+                          )}
+                        </div>
+                        <span className="font-semibold tabular-nums">{item.quantity}</span>
+                      </div>
+                      {children.length > 0 && (
+                        <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+                          {children.map((ch, cIdx) => (
+                            <li key={`${ch.dish_id ?? ch.dish_name ?? cIdx}`}>
+                              {ch.dish_name || '—'}
+                              {ch.name_gu ? ` (${ch.name_gu})` : ''}
+                            </li>
+                          ))}
+                        </ul>
                       )}
-                    </div>
-                    <span className="font-semibold tabular-nums">{item.quantity}</span>
+                    </li>
+                  );
+                })}
+                {unclaimedGroups.map(([pid, children]) => (
+                  <li key={pid} className="py-2.5 text-sm">
+                    <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+                      {children.map((ch, cIdx) => (
+                        <li key={`${ch.dish_id ?? ch.dish_name ?? cIdx}`}>
+                          {ch.dish_name || '—'}
+                          {ch.name_gu ? ` (${ch.name_gu})` : ''}
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 ))}
               </ul>
@@ -201,7 +266,7 @@ export function OrderDetailPage() {
             )}
           </div>
 
-          <div className="grid grid-cols-3 gap-3 border-t pt-4">
+          <div className="grid grid-cols-2 gap-3 border-t pt-4 sm:grid-cols-3 lg:grid-cols-6">
             <div>
               <p className="text-xs text-muted-foreground">{t('orders.billTotal')}</p>
               <p className="text-lg font-bold tabular-nums">{formatINR(billTotal)}</p>
@@ -218,18 +283,53 @@ export function OrderDetailPage() {
                 {formatINR(financials?.due_paise ?? billTotal)}
               </p>
             </div>
+            <div>
+              <p className="text-xs text-muted-foreground">{t('orders.expensesTotal')}</p>
+              <p className="text-lg font-semibold tabular-nums">
+                {formatINR(financials?.expenses_paise ?? 0)}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground">{t('orders.staffCostSoFar')}</p>
+              <p className="text-lg font-semibold tabular-nums">
+                {formatINR(financials?.staff_cost_paise ?? 0)}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground">{t('orders.profit')}</p>
+              <p
+                className={cn(
+                  'text-lg font-bold tabular-nums',
+                  (financials?.profit_paise ?? billTotal) >= 0
+                    ? 'text-emerald-700'
+                    : 'text-destructive',
+                )}
+              >
+                {formatINR(financials?.profit_paise ?? billTotal)}
+              </p>
+            </div>
           </div>
         </CardContent>
       </Card>
 
-      {/* Tabs bar (Menu active + disabled placeholders) */}
+      {/* Tabs bar (Menu, Payments, Expenses, Staff, Bill active + disabled Stock) */}
       <div className="flex gap-1 overflow-x-auto border-b pb-px">
-        <button
-          type="button"
-          className="shrink-0 border-b-2 border-primary px-3 py-2 text-sm font-medium text-primary"
-        >
-          {t('orders.detail.tabs.menu')}
-        </button>
+        {(['menu', 'payments', 'expenses', ...(!isSupervisor ? (['staff'] as const) : [])] as const).map((tab) => (
+          <button
+            key={tab}
+            type="button"
+            onClick={() => setActiveTab(tab)}
+            className={cn(
+              'shrink-0 border-b-2 px-3 py-2 text-sm font-medium cursor-pointer',
+              activeTab === tab
+                ? 'border-primary text-primary'
+                : 'border-transparent text-muted-foreground hover:text-foreground',
+            )}
+          >
+            {t(`orders.detail.tabs.${tab}`)}
+          </button>
+        ))}
+
         {DISABLED_TABS.map((tab) => (
           <button
             key={tab}
@@ -241,10 +341,58 @@ export function OrderDetailPage() {
             {t(`orders.detail.tabs.${tab}`)} ({t('orders.detail.comingSoon')})
           </button>
         ))}
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('bill')}
+          className={cn(
+            'shrink-0 border-b-2 px-3 py-2 text-sm font-medium cursor-pointer',
+            activeTab === 'bill'
+              ? 'border-primary text-primary'
+              : 'border-transparent text-muted-foreground hover:text-foreground',
+          )}
+        >
+          {t('orders.detail.tabs.bill')}
+        </button>
       </div>
 
-      {/* Menu and pricing */}
-      <Card>
+      {activeTab === 'payments' ? (
+        <PaymentsTab
+          eventId={event.id}
+          billTotalPaise={billTotal}
+          receivedPaise={financials?.received_paise ?? 0}
+          duePaise={financials?.due_paise ?? billTotal}
+        />
+      ) : activeTab === 'expenses' ? (
+        <OrderExpensesTab eventId={event.id} />
+      ) : activeTab === 'staff' && !isSupervisor ? (
+        <OrderStaffTab eventId={event.id} eventDate={event.event_date} />
+      ) : activeTab === 'bill' ? (
+        <BillTab
+          business={
+            biz ?? {
+              id: 1,
+              business_name: 'My Catering',
+              address: null,
+              phone: null,
+              logo_path: null,
+              bill_prefix: 'BILL-',
+              bill_footer: null,
+            }
+          }
+          event={event}
+          client={client}
+          lines={lines}
+          extras={extras}
+          menuTotalPaise={menuTotal}
+          extrasTotalPaise={extrasTotal}
+          billTotalPaise={billTotal}
+          receivedPaise={financials?.received_paise ?? 0}
+          duePaise={financials?.due_paise ?? billTotal}
+        />
+      ) : (
+        /* Menu and pricing */
+        <Card>
         <CardHeader>
           <CardTitle className="text-base">{t('orders.detail.tabs.menu')}</CardTitle>
         </CardHeader>
@@ -277,6 +425,16 @@ export function OrderDetailPage() {
                           ? ` (${t('orders.form.batchSize')}: ${line.batch_size})`
                           : ''}
                       </p>
+                      {line.includes.length > 0 && (
+                        <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+                          {line.includes.map((inc) => (
+                            <li key={inc.id}>
+                              {inc.dish_en ?? inc.dish_name ?? '—'}
+                              {inc.dish_gu ? ` (${inc.dish_gu})` : ''}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                     <p className="font-semibold tabular-nums">
                       {formatINR(line.line_total_paise)}
@@ -321,6 +479,7 @@ export function OrderDetailPage() {
           </div>
         </CardContent>
       </Card>
+      )}
     </div>
   );
 }

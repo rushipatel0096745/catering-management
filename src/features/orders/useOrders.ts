@@ -3,12 +3,13 @@ import { useCrudMutation } from '@/hooks/useCrudMutation';
 import { supabase } from '@/lib/supabase';
 import type {
   Client,
-  EventDish,
   EventExtra,
   EventFinancials,
+  EventLineDish,
   EventRow,
   EventStatus,
   Json,
+  OrderLine,
   PricingMode,
   ServiceType,
   SupervisorEvent,
@@ -100,12 +101,23 @@ export function useSameDateOrders(eventDate: string, excludeId?: string) {
   });
 }
 
+export interface OrderLineInclude extends EventLineDish {
+  dish_en?: string | null;
+  dish_gu?: string | null;
+}
+
+export interface OrderLineDetail extends OrderLine {
+  dish_en?: string | null;
+  dish_gu?: string | null;
+  includes: OrderLineInclude[];
+}
+
 export interface OfficeOrderDetail {
   kind: 'office';
   event: EventRow;
   financials: EventFinancials | null;
   client: Client | null;
-  lines: (EventDish & { dish_en?: string | null; dish_gu?: string | null })[];
+  lines: OrderLineDetail[];
   extras: EventExtra[];
 }
 
@@ -178,7 +190,31 @@ export function useOrderDetail(id: string | undefined, isSupervisor: boolean) {
         client = c;
       }
 
+      const lineIds = (lines ?? []).map((l) => l.id);
+      let lineIncludes: EventLineDish[] = [];
+      if (lineIds.length > 0) {
+        const { data: incData, error: incErr } = await supabase
+          .from('event_line_dishes')
+          .select('*')
+          .in('line_id', lineIds)
+          .order('sort_order', { ascending: true });
+        if (incErr) throw incErr;
+        lineIncludes = incData ?? [];
+      }
+
       const dishMap = new Map((dishes ?? []).map((d) => [d.id, d]));
+      const includesByLine = new Map<string, OrderLineInclude[]>();
+      for (const inc of lineIncludes) {
+        const d = inc.dish_id ? dishMap.get(inc.dish_id) : undefined;
+        const enriched: OrderLineInclude = {
+          ...inc,
+          dish_en: d?.name_en ?? null,
+          dish_gu: d?.name_gu ?? null,
+        };
+        const arr = includesByLine.get(inc.line_id) ?? [];
+        arr.push(enriched);
+        includesByLine.set(inc.line_id, arr);
+      }
 
       return {
         kind: 'office',
@@ -187,7 +223,12 @@ export function useOrderDetail(id: string | undefined, isSupervisor: boolean) {
         client,
         lines: (lines ?? []).map((l) => {
           const d = l.dish_id ? dishMap.get(l.dish_id) : undefined;
-          return { ...l, dish_en: d?.name_en ?? null, dish_gu: d?.name_gu ?? null };
+          return {
+            ...l,
+            dish_en: d?.name_en ?? null,
+            dish_gu: d?.name_gu ?? null,
+            includes: includesByLine.get(l.id) ?? [],
+          };
         }),
         extras: extras ?? [],
       };
@@ -218,6 +259,12 @@ export interface SaveEventPayload {
     batch_size: number | null;
     lump_sum_paise: number | null;
     note: string | null;
+    includes?: {
+      dish_id: string | null;
+      dish_name: string | null;
+      sort_order: number;
+      note: string | null;
+    }[];
   }[];
   extras: {
     label: string;

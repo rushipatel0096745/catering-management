@@ -5,11 +5,16 @@ import { LoginPage } from '@/features/auth/LoginPage';
 import { RequireAuth } from '@/features/auth/RequireAuth';
 import { RequireRole } from '@/features/auth/RequireRole';
 import { DishesPage } from '@/features/dishes/DishesPage';
+import { ExpenseFormPage } from '@/features/expenses/ExpenseFormPage';
+import { ExpensesListPage } from '@/features/expenses/ExpensesListPage';
 import { OrderDetailPage } from '@/features/orders/OrderDetailPage';
 import { OrderFormPage } from '@/features/orders/OrderFormPage';
 import { OrdersListPage } from '@/features/orders/OrdersListPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
+import { AttendancePage } from '@/features/staff/AttendancePage';
+import { StaffDetailPage } from '@/features/staff/StaffDetailPage';
 import { StaffPage } from '@/features/staff/StaffPage';
+import { VendorDetailPage } from '@/features/vendors/VendorDetailPage';
 import { VendorsPage } from '@/features/vendors/VendorsPage';
 import type { AppRole } from '@/types/database';
 
@@ -89,11 +94,27 @@ export const router = createBrowserRouter([
           },
           {
             path: '/expenses',
-            element: roleGuard(ALL_ROLES, 'nav.expenses'),
+            element: (
+              <RequireRole roles={ALL_ROLES}>
+                <ExpensesListPage />
+              </RequireRole>
+            ),
           },
           {
             path: '/expenses/new',
-            element: roleGuard(ALL_ROLES, 'nav.newExpense'),
+            element: (
+              <RequireRole roles={ALL_ROLES}>
+                <ExpenseFormPage />
+              </RequireRole>
+            ),
+          },
+          {
+            path: '/expenses/:id/edit',
+            element: (
+              <RequireRole roles={OFFICE_ROLES}>
+                <ExpenseFormPage />
+              </RequireRole>
+            ),
           },
           {
             path: '/staff',
@@ -105,11 +126,19 @@ export const router = createBrowserRouter([
           },
           {
             path: '/staff/:id',
-            element: roleGuard(OFFICE_ROLES, 'nav.staffDetail'),
+            element: (
+              <RequireRole roles={OFFICE_ROLES}>
+                <StaffDetailPage />
+              </RequireRole>
+            ),
           },
           {
             path: '/attendance',
-            element: roleGuard(ALL_ROLES, 'nav.attendance'),
+            element: (
+              <RequireRole roles={ALL_ROLES}>
+                <AttendancePage />
+              </RequireRole>
+            ),
           },
           {
             path: '/inventory',
@@ -133,7 +162,11 @@ export const router = createBrowserRouter([
           },
           {
             path: '/vendors/:id',
-            element: roleGuard(OFFICE_ROLES, 'nav.vendorDetail'),
+            element: (
+              <RequireRole roles={OFFICE_ROLES}>
+                <VendorDetailPage />
+              </RequireRole>
+            ),
           },
           {
             path: '/reports',

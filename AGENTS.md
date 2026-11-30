@@ -1,10 +1,3 @@
-## Scope
-
-Everything in docs/REQUIREMENTS.md and the schema is a real requirement, not
-speculative. Keep the code minimal, but never drop a listed feature, audit
-logging, RLS rules, ledger structure, or the Gujarati/Hindi/English strings
-to save code. If a requirement seems over-built, ask before removing it.
-
 # Catering Management System - agent rules
 
 In-house web app for one Gujarat catering business (2-3 users). Tracks orders,
@@ -17,6 +10,17 @@ expenses, staff payments and inventory. Zero recurring cost: free tiers only.
   doc and the schema disagree about the database, the schema wins.
 - Do not change the schema silently. Add a new numbered migration file and
   say what changed and why.
+
+## Naming notes
+
+- `dishes` is the master list (names, default price, default uchak rate,
+  recipes). `event_dishes` holds the **order lines** of one event, despite the
+  name. Each line keeps its own pricing mode and rate, so changing a master
+  dish never changes old orders. A line can link to a master dish (`dish_id`)
+  or use free text (`dish_name`), and can be a package such as a thali.
+- `event_line_dishes` lists the unpriced dishes inside a per-plate line.
+- Do not rename `event_dishes`. In code, name the TypeScript type
+  `OrderLine` (or similar) and add a comment pointing to this note.
 
 ## Stack
 

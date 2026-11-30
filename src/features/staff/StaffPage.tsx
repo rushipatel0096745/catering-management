@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Pencil, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { DataTable, type DataTableColumn } from '@/components/common/DataTable';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/features/auth/useAuth';
@@ -9,6 +10,7 @@ import { cn } from '@/lib/utils';
 import type { Staff, StaffPublic } from '@/types/database';
 import { StaffFormDialog } from './StaffFormDialog';
 import { useStaffList } from './useStaff';
+import { useStaffBalances } from './useStaffLedger';
 
 function isFullStaff(row: Staff | StaffPublic): row is Staff {
   return 'default_rate_paise' in row;
@@ -21,6 +23,14 @@ export function StaffPage() {
   const canEdit = role === 'owner' || role === 'manager';
 
   const { data = [], isLoading, isError, error, refetch } = useStaffList(isSupervisor);
+  const { data: balances = [] } = useStaffBalances(!isSupervisor);
+  const balanceByStaff = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const b of balances) {
+      map.set(b.staff_id, b.net_due_paise);
+    }
+    return map;
+  }, [balances]);
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
   const [showInactive, setShowInactive] = useState(false);
@@ -64,7 +74,13 @@ export function StaffPage() {
       header: t('common.name'),
       cell: (member) => (
         <div>
-          <p className="font-medium">{member.name}</p>
+          {!isSupervisor ? (
+            <Link to={`/staff/${member.id}`} className="font-medium hover:underline">
+              {member.name}
+            </Link>
+          ) : (
+            <p className="font-medium">{member.name}</p>
+          )}
           {isFullStaff(member) && member.phone && (
             <p className="text-xs text-muted-foreground">{member.phone}</p>
           )}
@@ -96,6 +112,24 @@ export function StaffPage() {
                     <p className="text-xs text-muted-foreground">{payLabel}</p>
                   )}
                 </div>
+              );
+            },
+          },
+          {
+            key: 'netDue',
+            header: t('staff.netDue'),
+            className: 'text-right tabular-nums',
+            cell: (member: Staff | StaffPublic) => {
+              const net = balanceByStaff.get(member.id) ?? 0;
+              return (
+                <span
+                  className={cn(
+                    'font-semibold',
+                    net > 0 ? 'text-amber-700' : net < 0 ? 'text-destructive' : '',
+                  )}
+                >
+                  {formatINR(net)}
+                </span>
               );
             },
           },

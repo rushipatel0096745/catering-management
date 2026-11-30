@@ -397,6 +397,237 @@ export type Database = {
         };
         Relationships: [];
       };
+      attendance: {
+        Row: {
+          id: string;
+          event_id: string;
+          staff_id: string;
+          units: number;
+          marked_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          event_id: string;
+          staff_id: string;
+          units?: number;
+          marked_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          event_id?: string;
+          staff_id?: string;
+          units?: number;
+          marked_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      event_line_dishes: {
+        Row: {
+          id: string;
+          line_id: string;
+          dish_id: string | null;
+          dish_name: string | null;
+          sort_order: number;
+          note: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          line_id: string;
+          dish_id?: string | null;
+          dish_name?: string | null;
+          sort_order?: number;
+          note?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          line_id?: string;
+          dish_id?: string | null;
+          dish_name?: string | null;
+          sort_order?: number;
+          note?: string | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      event_payments: {
+        Row: {
+          id: string;
+          event_id: string;
+          amount_paise: number;
+          mode: Database['public']['Enums']['pay_mode'];
+          paid_on: string;
+          note: string | null;
+          created_by: string | null;
+          created_at: string;
+          deleted_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          event_id: string;
+          amount_paise: number;
+          mode?: Database['public']['Enums']['pay_mode'];
+          paid_on?: string;
+          note?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          deleted_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          event_id?: string;
+          amount_paise?: number;
+          mode?: Database['public']['Enums']['pay_mode'];
+          paid_on?: string;
+          note?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          deleted_at?: string | null;
+        };
+        Relationships: [];
+      };
+      expenses: {
+        Row: {
+          id: string;
+          event_id: string | null;
+          category_id: string | null;
+          vendor_id: string | null;
+          description: string | null;
+          amount_paise: number;
+          mode: Database['public']['Enums']['expense_pay_mode'];
+          paid_on: string;
+          receipt_path: string | null;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+          deleted_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          event_id?: string | null;
+          category_id?: string | null;
+          vendor_id?: string | null;
+          description?: string | null;
+          amount_paise: number;
+          mode?: Database['public']['Enums']['expense_pay_mode'];
+          paid_on?: string;
+          receipt_path?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          deleted_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          event_id?: string | null;
+          category_id?: string | null;
+          vendor_id?: string | null;
+          description?: string | null;
+          amount_paise?: number;
+          mode?: Database['public']['Enums']['expense_pay_mode'];
+          paid_on?: string;
+          receipt_path?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          deleted_at?: string | null;
+        };
+        Relationships: [];
+      };
+      staff_ledger: {
+        Row: {
+          id: string;
+          staff_id: string;
+          event_id: string | null;
+          entry_type: Database['public']['Enums']['ledger_type'];
+          units: number | null;
+          rate_paise: number | null;
+          amount_paise: number;
+          is_paid: boolean;
+          paid_on: string | null;
+          settlement_id: string | null;
+          entry_date: string;
+          note: string | null;
+          created_by: string | null;
+          created_at: string;
+          deleted_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          staff_id: string;
+          event_id?: string | null;
+          entry_type: Database['public']['Enums']['ledger_type'];
+          units?: number | null;
+          rate_paise?: number | null;
+          amount_paise: number;
+          is_paid?: boolean;
+          paid_on?: string | null;
+          settlement_id?: string | null;
+          entry_date?: string;
+          note?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          deleted_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          staff_id?: string;
+          event_id?: string | null;
+          entry_type?: Database['public']['Enums']['ledger_type'];
+          units?: number | null;
+          rate_paise?: number | null;
+          amount_paise?: number;
+          is_paid?: boolean;
+          paid_on?: string | null;
+          settlement_id?: string | null;
+          entry_date?: string;
+          note?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          deleted_at?: string | null;
+        };
+        Relationships: [];
+      };
+      vendor_payments: {
+        Row: {
+          id: string;
+          vendor_id: string;
+          amount_paise: number;
+          mode: Database['public']['Enums']['pay_mode'];
+          paid_on: string;
+          note: string | null;
+          created_by: string | null;
+          created_at: string;
+          deleted_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          vendor_id: string;
+          amount_paise: number;
+          mode?: Database['public']['Enums']['pay_mode'];
+          paid_on?: string;
+          note?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          deleted_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          vendor_id?: string;
+          amount_paise?: number;
+          mode?: Database['public']['Enums']['pay_mode'];
+          paid_on?: string;
+          note?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          deleted_at?: string | null;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       event_financials: {
@@ -449,6 +680,30 @@ export type Database = {
           dish_name: string | null;
           name_gu: string | null;
           quantity: number;
+          parent_line_id: string | null;
+        };
+        Relationships: [];
+      };
+      staff_balances: {
+        Row: {
+          staff_id: string;
+          name: string;
+          unpaid_earnings_paise: number;
+          paid_earnings_paise: number;
+          advances_paise: number;
+          deductions_paise: number;
+          adjustments_paise: number;
+          net_due_paise: number;
+        };
+        Relationships: [];
+      };
+      vendor_balances: {
+        Row: {
+          vendor_id: string;
+          name: string;
+          credit_purchases_paise: number;
+          paid_paise: number;
+          payable_paise: number;
         };
         Relationships: [];
       };
@@ -509,9 +764,22 @@ export type PricingRule = Database['public']['Tables']['pricing_rules']['Row'];
 export type Client = Database['public']['Tables']['clients']['Row'];
 export type EventRow = Database['public']['Tables']['events']['Row'];
 export type EventDish = Database['public']['Tables']['event_dishes']['Row'];
+// `event_dishes` holds the order lines of one event (see AGENTS.md).
+export type OrderLine = EventDish;
 export type EventExtra = Database['public']['Tables']['event_extras']['Row'];
 export type EventStatus = Database['public']['Enums']['event_status'];
 export type ServiceType = Database['public']['Enums']['service_type'];
 export type EventFinancials = Database['public']['Views']['event_financials']['Row'];
 export type SupervisorEvent = Database['public']['Views']['supervisor_events']['Row'];
 export type SupervisorMenu = Database['public']['Views']['supervisor_menu']['Row'];
+export type PayMode = Database['public']['Enums']['pay_mode'];
+export type ExpensePayMode = Database['public']['Enums']['expense_pay_mode'];
+export type LedgerType = Database['public']['Enums']['ledger_type'];
+export type Attendance = Database['public']['Tables']['attendance']['Row'];
+export type StaffLedger = Database['public']['Tables']['staff_ledger']['Row'];
+export type StaffBalance = Database['public']['Views']['staff_balances']['Row'];
+export type EventLineDish = Database['public']['Tables']['event_line_dishes']['Row'];
+export type EventPayment = Database['public']['Tables']['event_payments']['Row'];
+export type Expense = Database['public']['Tables']['expenses']['Row'];
+export type VendorPayment = Database['public']['Tables']['vendor_payments']['Row'];
+export type VendorBalance = Database['public']['Views']['vendor_balances']['Row'];
