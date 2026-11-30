@@ -5,6 +5,9 @@ import { LoginPage } from '@/features/auth/LoginPage';
 import { RequireAuth } from '@/features/auth/RequireAuth';
 import { RequireRole } from '@/features/auth/RequireRole';
 import { DishesPage } from '@/features/dishes/DishesPage';
+import { OrderDetailPage } from '@/features/orders/OrderDetailPage';
+import { OrderFormPage } from '@/features/orders/OrderFormPage';
+import { OrdersListPage } from '@/features/orders/OrdersListPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { StaffPage } from '@/features/staff/StaffPage';
 import { VendorsPage } from '@/features/vendors/VendorsPage';
@@ -38,15 +41,35 @@ export const router = createBrowserRouter([
           },
           {
             path: '/orders',
-            element: roleGuard(OFFICE_ROLES, 'nav.orders'),
+            element: (
+              <RequireRole roles={OFFICE_ROLES}>
+                <OrdersListPage />
+              </RequireRole>
+            ),
           },
           {
             path: '/orders/new',
-            element: roleGuard(['owner', 'manager'], 'nav.newOrder'),
+            element: (
+              <RequireRole roles={['owner', 'manager']}>
+                <OrderFormPage />
+              </RequireRole>
+            ),
+          },
+          {
+            path: '/orders/:id/edit',
+            element: (
+              <RequireRole roles={['owner', 'manager']}>
+                <OrderFormPage />
+              </RequireRole>
+            ),
           },
           {
             path: '/orders/:id',
-            element: roleGuard(ALL_ROLES, 'nav.orderDetail'),
+            element: (
+              <RequireRole roles={ALL_ROLES}>
+                <OrderDetailPage />
+              </RequireRole>
+            ),
           },
           {
             path: '/calendar',

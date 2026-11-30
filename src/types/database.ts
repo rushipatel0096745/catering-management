@@ -39,6 +39,42 @@ export type Database = {
         };
         Relationships: [];
       };
+      clients: {
+        Row: {
+          id: string;
+          name: string;
+          phone: string | null;
+          address: string | null;
+          notes: string | null;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+          deleted_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          phone?: string | null;
+          address?: string | null;
+          notes?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          deleted_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          phone?: string | null;
+          address?: string | null;
+          notes?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          deleted_at?: string | null;
+        };
+        Relationships: [];
+      };
       dishes: {
         Row: {
           id: string;
@@ -72,6 +108,136 @@ export type Database = {
           active?: boolean;
           created_at?: string;
           updated_at?: string;
+        };
+        Relationships: [];
+      };
+      event_dishes: {
+        Row: {
+          id: string;
+          event_id: string;
+          dish_id: string | null;
+          dish_name: string | null;
+          pricing_mode: Database['public']['Enums']['pricing_mode'];
+          quantity: number;
+          rate_paise: number | null;
+          batch_size: number | null;
+          lump_sum_paise: number | null;
+          line_total_paise: number;
+          note: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          event_id: string;
+          dish_id?: string | null;
+          dish_name?: string | null;
+          pricing_mode?: Database['public']['Enums']['pricing_mode'];
+          quantity?: number;
+          rate_paise?: number | null;
+          batch_size?: number | null;
+          lump_sum_paise?: number | null;
+          note?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          event_id?: string;
+          dish_id?: string | null;
+          dish_name?: string | null;
+          pricing_mode?: Database['public']['Enums']['pricing_mode'];
+          quantity?: number;
+          rate_paise?: number | null;
+          batch_size?: number | null;
+          lump_sum_paise?: number | null;
+          note?: string | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      event_extras: {
+        Row: {
+          id: string;
+          event_id: string;
+          label: string;
+          amount_paise: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          event_id: string;
+          label: string;
+          amount_paise: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          event_id?: string;
+          label?: string;
+          amount_paise?: number;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      events: {
+        Row: {
+          id: string;
+          bill_no: number;
+          client_id: string | null;
+          title: string | null;
+          event_type: string | null;
+          event_date: string;
+          event_time: string | null;
+          venue: string | null;
+          status: Database['public']['Enums']['event_status'];
+          service_type: Database['public']['Enums']['service_type'];
+          est_guests: number | null;
+          final_guests: number | null;
+          discount_paise: number;
+          notes: string | null;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+          deleted_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          bill_no?: number;
+          client_id?: string | null;
+          title?: string | null;
+          event_type?: string | null;
+          event_date: string;
+          event_time?: string | null;
+          venue?: string | null;
+          status?: Database['public']['Enums']['event_status'];
+          service_type?: Database['public']['Enums']['service_type'];
+          est_guests?: number | null;
+          final_guests?: number | null;
+          discount_paise?: number;
+          notes?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          deleted_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          bill_no?: number;
+          client_id?: string | null;
+          title?: string | null;
+          event_type?: string | null;
+          event_date?: string;
+          event_time?: string | null;
+          venue?: string | null;
+          status?: Database['public']['Enums']['event_status'];
+          service_type?: Database['public']['Enums']['service_type'];
+          est_guests?: number | null;
+          final_guests?: number | null;
+          discount_paise?: number;
+          notes?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          deleted_at?: string | null;
         };
         Relationships: [];
       };
@@ -233,6 +399,26 @@ export type Database = {
       };
     };
     Views: {
+      event_financials: {
+        Row: {
+          event_id: string;
+          bill_no: number;
+          title: string | null;
+          event_date: string;
+          status: Database['public']['Enums']['event_status'];
+          client_id: string | null;
+          menu_total_paise: number;
+          extras_paise: number;
+          discount_paise: number;
+          bill_total_paise: number;
+          received_paise: number;
+          due_paise: number;
+          expenses_paise: number;
+          staff_cost_paise: number;
+          profit_paise: number;
+        };
+        Relationships: [];
+      };
       staff_public: {
         Row: {
           id: string;
@@ -242,11 +428,39 @@ export type Database = {
         };
         Relationships: [];
       };
+      supervisor_events: {
+        Row: {
+          id: string;
+          title: string | null;
+          event_type: string | null;
+          event_date: string;
+          event_time: string | null;
+          venue: string | null;
+          status: Database['public']['Enums']['event_status'];
+          est_guests: number | null;
+          final_guests: number | null;
+        };
+        Relationships: [];
+      };
+      supervisor_menu: {
+        Row: {
+          event_id: string;
+          dish_id: string | null;
+          dish_name: string | null;
+          name_gu: string | null;
+          quantity: number;
+        };
+        Relationships: [];
+      };
     };
     Functions: {
       current_app_role: {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Enums']['app_role'] | null;
+      };
+      save_event: {
+        Args: { p: Json };
+        Returns: string;
       };
     };
     Enums: {
@@ -292,3 +506,12 @@ export type BusinessSettings = Database['public']['Tables']['business_settings']
 export type ExpenseCategory = Database['public']['Tables']['expense_categories']['Row'];
 export type Unit = Database['public']['Tables']['units']['Row'];
 export type PricingRule = Database['public']['Tables']['pricing_rules']['Row'];
+export type Client = Database['public']['Tables']['clients']['Row'];
+export type EventRow = Database['public']['Tables']['events']['Row'];
+export type EventDish = Database['public']['Tables']['event_dishes']['Row'];
+export type EventExtra = Database['public']['Tables']['event_extras']['Row'];
+export type EventStatus = Database['public']['Enums']['event_status'];
+export type ServiceType = Database['public']['Enums']['service_type'];
+export type EventFinancials = Database['public']['Views']['event_financials']['Row'];
+export type SupervisorEvent = Database['public']['Views']['supervisor_events']['Row'];
+export type SupervisorMenu = Database['public']['Views']['supervisor_menu']['Row'];

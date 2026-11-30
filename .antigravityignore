@@ -1,0 +1,8 @@
+node_modules/
+dist/
+build/
+.next/
+*.lock
+*.log
+*.png
+*.jpg
