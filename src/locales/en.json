@@ -1,0 +1,185 @@
+{
+  "app": {
+    "title": "Catering Manager"
+  },
+  "common": {
+    "loading": "Loading...",
+    "signOut": "Sign out",
+    "comingSoon": "This screen will be built in an upcoming step.",
+    "menu": "Menu",
+    "more": "More",
+    "close": "Close",
+    "toggleSidebar": "Toggle sidebar",
+    "search": "Search...",
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "saving": "Saving...",
+    "saved": "Saved successfully",
+    "saveError": "Failed to save changes",
+    "deleted": "Deleted successfully",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "retry": "Retry",
+    "loadError": "Could not load data. Please try again.",
+    "noResults": "No records found",
+    "active": "Active",
+    "inactive": "Inactive",
+    "showInactive": "Show inactive",
+    "status": "Status",
+    "actions": "Actions",
+    "all": "All",
+    "yes": "Yes",
+    "no": "No",
+    "notes": "Notes",
+    "phone": "Phone",
+    "name": "Name",
+    "required": "This field is required"
+  },
+  "roles": {
+    "owner": "Owner",
+    "manager": "Manager",
+    "accountant": "Accountant",
+    "supervisor": "Supervisor"
+  },
+  "auth": {
+    "subtitle": "Sign in to your team account",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in...",
+    "emailInvalid": "Enter a valid email address",
+    "passwordMin": "Password must be at least 6 characters",
+    "invalidCredentials": "Invalid email or password",
+    "accountInactive": "Your account is inactive. Please contact the owner.",
+    "profileNotFound": "User profile not found. Please contact the owner.",
+    "supabaseMissing": "Supabase environment variables are not configured. Copy .env.example to .env and add your project credentials.",
+    "notAllowedTitle": "Not allowed",
+    "notAllowedDescription": "You do not have permission to view this page.",
+    "goHome": "Go to home"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "orders": "Orders",
+    "newOrder": "New Order",
+    "orderDetail": "Order Detail",
+    "calendar": "Calendar",
+    "dishes": "Dishes",
+    "dishDetail": "Dish Detail",
+    "expenses": "Expenses",
+    "newExpense": "Quick Expense",
+    "staff": "Staff",
+    "staffDetail": "Staff Ledger",
+    "attendance": "Attendance",
+    "inventory": "Inventory",
+    "stockMovements": "Stock Movements",
+    "equipment": "Equipment",
+    "vendors": "Vendors",
+    "vendorDetail": "Vendor Ledger",
+    "reports": "Reports",
+    "settings": "Settings",
+    "audit": "Audit Log"
+  },
+  "dishes": {
+    "title": "Dishes",
+    "addDish": "Add Dish",
+    "editDish": "Edit Dish",
+    "searchPlaceholder": "Search by English, Gujarati, or Hindi name...",
+    "nameEn": "English Name",
+    "nameGu": "Gujarati Name",
+    "nameHi": "Hindi Name",
+    "defaultPrice": "Default Price",
+    "defaultUchakRate": "Default Uchak Rate",
+    "empty": "No dishes yet. Add your first dish to get started."
+  },
+  "staff": {
+    "title": "Staff",
+    "addStaff": "Add Staff",
+    "editStaff": "Edit Staff",
+    "searchPlaceholder": "Search staff by name or type...",
+    "staffType": "Staff Type",
+    "allTypes": "All Types",
+    "defaultPayType": "Default Pay Type",
+    "defaultRate": "Default Rate",
+    "isTeamLeader": "Team Leader",
+    "empty": "No staff members found.",
+    "supervisorNotice": "Showing staff names and roles only.",
+    "payTypes": {
+      "per_event": "Per Event",
+      "daily": "Daily Wage",
+      "per_dish": "Per Dish",
+      "monthly": "Monthly",
+      "team": "Team Lump Sum"
+    },
+    "suggestions": {
+      "maharaj": "maharaj",
+      "helper": "helper",
+      "waiter": "waiter",
+      "cleaner": "cleaner",
+      "driver": "driver",
+      "team leader": "team leader"
+    }
+  },
+  "vendors": {
+    "title": "Vendors",
+    "addVendor": "Add Vendor",
+    "editVendor": "Edit Vendor",
+    "searchPlaceholder": "Search vendors by name or phone...",
+    "deleteTitle": "Delete Vendor",
+    "deleteConfirm": "Are you sure you want to delete \"{{name}}\"? Existing expenses will keep their reference.",
+    "empty": "No vendors found."
+  },
+  "settings": {
+    "title": "Settings",
+    "tabs": {
+      "business": "Business Details",
+      "categories": "Expense Categories",
+      "units": "Units",
+      "pricingRules": "Pricing Rules",
+      "users": "Users"
+    },
+    "business": {
+      "businessName": "Business Name",
+      "address": "Address",
+      "phone": "Phone",
+      "billPrefix": "Bill Prefix",
+      "billFooter": "Bill Footer"
+    },
+    "categories": {
+      "add": "Add Category",
+      "edit": "Edit Category",
+      "name": "Category Name"
+    },
+    "units": {
+      "add": "Add Unit",
+      "code": "Unit Code",
+      "name": "Unit Name",
+      "codePlaceholder": "e.g. box"
+    },
+    "pricingRules": {
+      "add": "Add Pricing Rule",
+      "edit": "Edit Pricing Rule",
+      "name": "Rule Name",
+      "mode": "Pricing Mode",
+      "defaultRate": "Default Rate",
+      "batchSize": "Batch Size (plates)",
+      "batchSizeRequired": "Batch size is required for per-batch mode",
+      "modes": {
+        "direct": "Direct (Qty × Price)",
+        "per_plate": "Per Plate",
+        "per_dish": "Per Dish",
+        "uchak_per_dish": "Uchak Per Dish",
+        "uchak_per_batch": "Uchak Per Batch",
+        "uchak_per_event": "Uchak Per Event",
+        "lump_sum": "Lump Sum"
+      }
+    },
+    "users": {
+      "dashboardNote": "New user accounts must be created in the Supabase Dashboard (Authentication → Users). Here you can change roles or activate/deactivate existing users.",
+      "role": "Role",
+      "you": "You",
+      "selfGuard": "You cannot change your own role or deactivate your own account."
+    }
+  }
+}

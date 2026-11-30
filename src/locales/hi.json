@@ -1,0 +1,185 @@
+{
+  "app": {
+    "title": "केटरिंग मैनेजर"
+  },
+  "common": {
+    "loading": "लोड हो रहा है...",
+    "signOut": "साइन आउट",
+    "comingSoon": "यह स्क्रीन अगले चरण में बनाई जाएगी।",
+    "menu": "मेनू",
+    "more": "अधिक",
+    "close": "बंद करें",
+    "toggleSidebar": "साइडबार टॉगल करें",
+    "search": "खोजें...",
+    "add": "जोड़ें",
+    "edit": "संपादित करें",
+    "delete": "हटाएं",
+    "save": "सहेजें",
+    "saving": "सहेजा जा रहा है...",
+    "saved": "सफलतापूर्वक सहेजा गया",
+    "saveError": "बदलाव सहेजने में विफल",
+    "deleted": "सफलतापूर्वक हटाया गया",
+    "cancel": "रद्द करें",
+    "confirm": "पुष्टि करें",
+    "retry": "पुनः प्रयास करें",
+    "loadError": "डेटा लोड नहीं हो सका। कृपया पुनः प्रयास करें।",
+    "noResults": "कोई रिकॉर्ड नहीं मिला",
+    "active": "सक्रिय",
+    "inactive": "निष्क्रिय",
+    "showInactive": "निष्क्रिय दिखाएं",
+    "status": "स्थिति",
+    "actions": "कार्रवाई",
+    "all": "सभी",
+    "yes": "हाँ",
+    "no": "नहीं",
+    "notes": "नोट्स",
+    "phone": "फ़ोन",
+    "name": "नाम",
+    "required": "यह फ़ील्ड आवश्यक है"
+  },
+  "roles": {
+    "owner": "मालिक",
+    "manager": "मैनेजर",
+    "accountant": "अकाउंटेंट",
+    "supervisor": "सुपरवाइज़र"
+  },
+  "auth": {
+    "subtitle": "अपने टीम खाते में साइन इन करें",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "signIn": "साइन इन",
+    "signingIn": "साइन इन हो रहा है...",
+    "emailInvalid": "मान्य ईमेल पता दर्ज करें",
+    "passwordMin": "पासवर्ड कम से कम 6 अक्षरों का होना चाहिए",
+    "invalidCredentials": "गलत ईमेल या पासवर्ड",
+    "accountInactive": "आपका खाता निष्क्रिय है। कृपया मालिक से संपर्क करें।",
+    "profileNotFound": "उपयोगकर्ता प्रोफ़ाइल नहीं मिली। कृपया मालिक से संपर्क करें।",
+    "supabaseMissing": "Supabase एनवायरनमेंट वेरिएबल सेट नहीं हैं। .env.example को .env में कॉपी करके विवरण जोड़ें।",
+    "notAllowedTitle": "अनुमति नहीं है",
+    "notAllowedDescription": "आपको यह पृष्ठ देखने की अनुमति नहीं है।",
+    "goHome": "होम पर जाएं"
+  },
+  "nav": {
+    "dashboard": "डैशबोर्ड",
+    "orders": "ऑर्डर",
+    "newOrder": "नया ऑर्डर",
+    "orderDetail": "ऑर्डर विवरण",
+    "calendar": "कैलेंडर",
+    "dishes": "व्यंजन",
+    "dishDetail": "व्यंजन विवरण",
+    "expenses": "खर्च",
+    "newExpense": "त्वरित खर्च",
+    "staff": "स्टाफ",
+    "staffDetail": "स्टाफ खाता",
+    "attendance": "हाज़िरी",
+    "inventory": "स्टॉक",
+    "stockMovements": "स्टॉक मूवमेंट",
+    "equipment": "उपकरण",
+    "vendors": "विक्रेता",
+    "vendorDetail": "विक्रेता खाता",
+    "reports": "रिपोर्ट",
+    "settings": "सेटिंग्स",
+    "audit": "ऑडिट लॉग"
+  },
+  "dishes": {
+    "title": "व्यंजन",
+    "addDish": "व्यंजन जोड़ें",
+    "editDish": "व्यंजन संपादित करें",
+    "searchPlaceholder": "अंग्रेजी, गुजराती या हिंदी नाम से खोजें...",
+    "nameEn": "अंग्रेजी नाम",
+    "nameGu": "गुजराती नाम",
+    "nameHi": "हिंदी नाम",
+    "defaultPrice": "डिफ़ॉल्ट मूल्य",
+    "defaultUchakRate": "डिफ़ॉल्ट उचक दर",
+    "empty": "अभी कोई व्यंजन नहीं है। शुरू करने के लिए पहला व्यंजन जोड़ें।"
+  },
+  "staff": {
+    "title": "स्टाफ",
+    "addStaff": "स्टाफ जोड़ें",
+    "editStaff": "स्टाफ संपादित करें",
+    "searchPlaceholder": "नाम या प्रकार से स्टाफ खोजें...",
+    "staffType": "स्टाफ प्रकार",
+    "allTypes": "सभी प्रकार",
+    "defaultPayType": "डिफ़ॉल्ट वेतन प्रकार",
+    "defaultRate": "डिफ़ॉल्ट दर",
+    "isTeamLeader": "टीम लीडर",
+    "empty": "कोई स्टाफ सदस्य नहीं मिला।",
+    "supervisorNotice": "केवल स्टाफ के नाम और भूमिका दिखाई जा रही है।",
+    "payTypes": {
+      "per_event": "प्रति कार्यक्रम",
+      "daily": "दैनिक मज़दूरी",
+      "per_dish": "प्रति व्यंजन",
+      "monthly": "मासिक",
+      "team": "टीम एकमुश्त"
+    },
+    "suggestions": {
+      "maharaj": "महाराज",
+      "helper": "हेल्पर",
+      "waiter": "वेटर",
+      "cleaner": "सफाई कर्मचारी",
+      "driver": "ड्राइवर",
+      "team leader": "टीम लीडर"
+    }
+  },
+  "vendors": {
+    "title": "विक्रेता",
+    "addVendor": "विक्रेता जोड़ें",
+    "editVendor": "विक्रेता संपादित करें",
+    "searchPlaceholder": "नाम या फ़ोन से विक्रेता खोजें...",
+    "deleteTitle": "विक्रेता हटाएं",
+    "deleteConfirm": "क्या आप वाकई \"{{name}}\" को हटाना चाहते हैं? पुराने खर्चों में इसका संदर्भ बना रहेगा।",
+    "empty": "कोई विक्रेता नहीं मिला।"
+  },
+  "settings": {
+    "title": "सेटिंग्स",
+    "tabs": {
+      "business": "व्यवसाय विवरण",
+      "categories": "खर्च श्रेणियाँ",
+      "units": "इकाइयाँ",
+      "pricingRules": "मूल्य नियम",
+      "users": "उपयोगकर्ता"
+    },
+    "business": {
+      "businessName": "व्यवसाय का नाम",
+      "address": "पता",
+      "phone": "फ़ोन",
+      "billPrefix": "बिल प्रीफ़िक्स",
+      "billFooter": "बिल फ़ुटर"
+    },
+    "categories": {
+      "add": "श्रेणी जोड़ें",
+      "edit": "श्रेणी संपादित करें",
+      "name": "श्रेणी का नाम"
+    },
+    "units": {
+      "add": "इकाई जोड़ें",
+      "code": "इकाई कोड",
+      "name": "इकाई का नाम",
+      "codePlaceholder": "उदा. box"
+    },
+    "pricingRules": {
+      "add": "मूल्य नियम जोड़ें",
+      "edit": "मूल्य नियम संपादित करें",
+      "name": "नियम का नाम",
+      "mode": "मूल्य मोड",
+      "defaultRate": "डिफ़ॉल्ट दर",
+      "batchSize": "बैच साइज (प्लेट)",
+      "batchSizeRequired": "प्रति-बैच मोड के लिए बैच साइज आवश्यक है",
+      "modes": {
+        "direct": "सीधा (मात्रा × मूल्य)",
+        "per_plate": "प्रति प्लेट",
+        "per_dish": "प्रति व्यंजन",
+        "uchak_per_dish": "उचक प्रति व्यंजन",
+        "uchak_per_batch": "उचक प्रति बैच",
+        "uchak_per_event": "उचक प्रति कार्यक्रम",
+        "lump_sum": "एकमुश्त"
+      }
+    },
+    "users": {
+      "dashboardNote": "नए उपयोगकर्ता खाते Supabase Dashboard (Authentication → Users) से बनाए जाने चाहिए। यहाँ आप भूमिका बदल सकते हैं या उपयोगकर्ता को सक्रिय/निष्क्रिय कर सकते हैं।",
+      "role": "भूमिका",
+      "you": "आप",
+      "selfGuard": "आप अपनी स्वयं की भूमिका नहीं बदल सकते या अपना खाता निष्क्रिय नहीं कर सकते।"
+    }
+  }
+}
