@@ -11,6 +11,7 @@
     "check:rls": "node scripts/rls-check.ts",
     "test": "vitest run",
     "e2e": "playwright test",
+    "e2e:quick": "E2E_QUICK=1 playwright test",
     "lint": "eslint .",
     "preview": "vite preview",
     "gen:types": "supabase gen types typescript --linked > src/types/database.ts"

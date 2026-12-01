@@ -1,10 +1,37 @@
+import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { handleSupabaseRoute, MOCK_PROFILES, type MockRole } from './fixtures/mockData';
 
-const VIEWPORTS = [
-  { name: 'mobile', width: 375, height: 812 },
-  { name: 'desktop', width: 1280, height: 800 },
-] as const;
+function getAuthStorageKey(): string {
+  let url = process.env.VITE_SUPABASE_URL ?? '';
+  if (!url && fs.existsSync('.env')) {
+    const match = /^VITE_SUPABASE_URL=(.+)$/m.exec(fs.readFileSync('.env', 'utf8'));
+    if (match) url = match[1].trim().replace(/^["']|["']$/g, '');
+  }
+  try {
+    const host = new URL(url || 'https://mock-supabase.local').hostname.split('.')[0];
+    return `sb-${host}-auth-token`;
+  } catch {
+    return 'sb-mock-supabase-auth-token';
+  }
+}
+
+const AUTH_STORAGE_KEY = getAuthStorageKey();
+
+const IS_QUICK = process.env.E2E_QUICK === '1';
+const TAKE_SCREENSHOTS = process.env.SCREENSHOTS === '1';
+
+const VIEWPORTS = IS_QUICK
+  ? ([{ name: 'mobile', width: 375, height: 812 }] as const)
+  : ([
+      { name: 'mobile', width: 375, height: 812 },
+      { name: 'desktop', width: 1280, height: 800 },
+    ] as const);
+
+const QUICK_ROUTES: Record<'owner' | 'supervisor', string[]> = {
+  owner: ['/', '/orders', '/orders/ord-1', '/orders/new', '/expenses', '/attendance', '/inventory', '/calendar'],
+  supervisor: ['/', '/orders/ord-1', '/expenses', '/attendance', '/inventory', '/calendar'],
+};
 
 const ROLE_ROUTES: Record<MockRole, { allowed: string[]; forbidden: string[] }> = {
   owner: {
@@ -48,7 +75,11 @@ function slugify(route: string): string {
   return route === '/' ? 'home' : route.slice(1).replace(/\//g, '_');
 }
 
-for (const role of Object.keys(ROLE_ROUTES) as MockRole[]) {
+const ACTIVE_ROLES: MockRole[] = IS_QUICK
+  ? ['owner', 'supervisor']
+  : (Object.keys(ROLE_ROUTES) as MockRole[]);
+
+for (const role of ACTIVE_ROLES) {
   test.describe(`Smoke [${role}]`, () => {
     for (const vp of VIEWPORTS) {
       test(`routes and guards at ${vp.width}px`, async ({ page }) => {
@@ -80,14 +111,14 @@ for (const role of Object.keys(ROLE_ROUTES) as MockRole[]) {
             return route.fulfill({ status: 200, contentType: 'text/css', body: '' });
           }
           if (reqUrl.hostname.endsWith('.supabase.co') || reqUrl.hostname.endsWith('.supabase.in')) {
-            throw new Error(`BLOCKED real Supabase request: ${reqUrl.href}`);
+            return handleSupabaseRoute(route, role);
           }
           return route.abort();
         });
 
         // Seed Supabase auth session in localStorage before app boot
         const profile = MOCK_PROFILES[role];
-        await page.addInitScript((p) => {
+        await page.addInitScript(({ p, key }) => {
           const session = {
             access_token: 'mock-access-token',
             refresh_token: 'mock-refresh-token',
@@ -101,11 +132,15 @@ for (const role of Object.keys(ROLE_ROUTES) as MockRole[]) {
               role: 'authenticated',
             },
           };
-          localStorage.setItem('sb-mock-supabase-auth-token', JSON.stringify(session));
-        }, profile);
+          localStorage.setItem(key, JSON.stringify(session));
+        }, { p: profile, key: AUTH_STORAGE_KEY });
 
-        for (const path of ROLE_ROUTES[role].allowed) {
-          await page.goto(path, { waitUntil: 'networkidle' });
+        const routesToCheck = IS_QUICK
+          ? QUICK_ROUTES[role as 'owner' | 'supervisor']
+          : ROLE_ROUTES[role].allowed;
+
+        for (const path of routesToCheck) {
+          await page.goto(path);
           await expect(page.locator('main')).toBeVisible({ timeout: 10_000 });
           // TODO(Phase 5): /calendar, /expenses/new, and supervisor /orders/:id lack h1/h2 headings
           if (
@@ -127,15 +162,19 @@ for (const role of Object.keys(ROLE_ROUTES) as MockRole[]) {
             expect(overflow, `Horizontal overflow on ${path} at ${vp.width}px`).toBe(false);
           }
 
-          await page.screenshot({
-            path: `e2e/screenshots/before/${role}-${vp.name}-${slugify(path)}.png`,
-            fullPage: false,
-          });
+          if (TAKE_SCREENSHOTS) {
+            await page.screenshot({
+              path: `e2e/screenshots/before/${role}-${vp.name}-${slugify(path)}.png`,
+              fullPage: false,
+            });
+          }
         }
 
-        for (const path of ROLE_ROUTES[role].forbidden) {
-          await page.goto(path, { waitUntil: 'networkidle' });
-          await expect(page.getByText(/not allowed|access denied|પરવાનગી નથી|अनुमति नहीं/i)).toBeVisible();
+        if (!IS_QUICK) {
+          for (const path of ROLE_ROUTES[role].forbidden) {
+            await page.goto(path);
+            await expect(page.getByText(/not allowed|access denied|પરવાનગી નથી|अनुमति नहीं/i)).toBeVisible();
+          }
         }
 
         expect(consoleErrors, 'Uncaught console errors').toEqual([]);

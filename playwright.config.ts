@@ -1,18 +1,22 @@
-import { defineConfig } from '@playwright/test';
+import os from 'node:os';
+import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './e2e',
-  timeout: 90_000,
+  timeout: 60_000,
   retries: 0,
+  fullyParallel: true,
+  workers: os.cpus().length,
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   use: {
     baseURL: 'http://127.0.0.1:4173',
-    trace: 'off',
+    trace: 'retain-on-failure',
+    video: 'retain-on-failure',
   },
   webServer: {
-    command:
-      'VITE_SUPABASE_URL=https://mock-supabase.local VITE_SUPABASE_ANON_KEY=mock-anon-key npx vite --port 4173 --strictPort',
+    command: 'npx vite preview --port 4173 --strictPort',
     url: 'http://127.0.0.1:4173',
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: true,
     timeout: 30_000,
   },
 });
