@@ -88,6 +88,21 @@ No custom backend server. Business logic lives in Postgres views and functions.
 - Test the production build (`npm run build && npm run preview`) at 375 px and
   1280 px, not only the dev server, before reporting a step as done.
 
+## UI changes must not change behaviour
+
+- Presentation, navigation and layout changes must not alter queries, RPC
+  calls, calculations, role rules, migrations or what data a screen shows.
+- Never rename or remove a route; keep old paths as redirects.
+- Before finishing any UI work run `npm run build`, `npm test`,
+  `npm run check:i18n` and `npm run e2e`, and go through
+  `docs/REGRESSION_CHECKLIST.md`.
+- Reuse the shared components (`PageHeader`, `ResponsiveList`, `FormSection`,
+  `StickyActionBar`, `StatusBadge`, `MoneyText`, `Combobox`) instead of
+  building one-off versions.
+- Form drafts may be kept on the device (persisted store) until saved; this is
+  the only allowed use of local storage for form data besides auth and UI
+  preferences.
+
 ## Offline (later phase)
 
 Queue writes in IndexedDB (Dexie) and sync when online. Do not build this

@@ -5,6 +5,7 @@ import { AppShell } from '@/components/layout/AppShell';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { RequireAuth } from '@/features/auth/RequireAuth';
 import { RequireRole } from '@/features/auth/RequireRole';
+import { CalendarPage } from '@/features/calendar/CalendarPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { DishDetailPage } from '@/features/dishes/DishDetailPage';
 import { DishesPage } from '@/features/dishes/DishesPage';
@@ -97,7 +98,11 @@ export const router = createBrowserRouter([
           },
           {
             path: '/calendar',
-            element: roleGuard(['owner', 'manager', 'supervisor'], 'nav.calendar'),
+            element: (
+              <RequireRole roles={['owner', 'manager', 'supervisor']}>
+                <CalendarPage />
+              </RequireRole>
+            ),
           },
           {
             path: '/dishes',

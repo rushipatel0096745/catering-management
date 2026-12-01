@@ -235,7 +235,9 @@
       "openingBalancesNote": "Changing these later changes every cash book balance.",
       "booksStartDate": "Books Start Date",
       "openingCash": "Opening Cash",
-      "openingBank": "Opening Bank (Online + Cheque)"
+      "openingBank": "Opening Bank (Online + Cheque)",
+      "dailyEventLimit": "Events we can handle per day",
+      "dailyEventLimitMin": "Must be at least 1"
     },
     "categories": {
       "add": "Add Category",
@@ -739,5 +741,62 @@
   "pwa": {
     "updateAvailable": "New version available",
     "reload": "Reload"
+  },
+  "calendar": {
+    "prev": "Previous",
+    "next": "Next",
+    "today": "Today",
+    "month": "Month",
+    "year": "Year",
+    "views": {
+      "month": "Month",
+      "week": "Week",
+      "agenda": "Agenda"
+    },
+    "showCancelled": "Show cancelled",
+    "weekStartsOn": "Week starts on",
+    "startSunday": "Week starts Sunday",
+    "startMonday": "Week starts Monday",
+    "shareWeek": "Share schedule",
+    "shareHeader": "Schedule ({{from}} – {{to}})",
+    "shareOpened": "Opened WhatsApp share",
+    "noEventsThisWeek": "No events scheduled this week.",
+    "noEventsOnDay": "No events on this date.",
+    "print": "Print",
+    "guestsCount": "{{count}} guests",
+    "newOrderOnDate": "New order on this date",
+    "openOrder": "Open order",
+    "viewInCalendar": "View in calendar",
+    "status": {
+      "free": "{{count}}/{{limit}} events booked",
+      "full": "Full ({{count}}/{{limit}} events)",
+      "overbooked": "Overbooked ({{count}}/{{limit}} events)",
+      "blocked": "Blocked: {{title}}"
+    },
+    "warning": {
+      "underLimit": "Already {{count}} of {{limit}} events on this date.",
+      "full": "This will make the day full ({{count}}/{{limit}} events).",
+      "overbooked": "Overbooked! {{count}} events for a limit of {{limit}}.",
+      "blocked": "Date blocked: {{title}}"
+    },
+    "block": {
+      "addButton": "Block dates",
+      "blockThisDate": "Block this date",
+      "addTitle": "Block Dates",
+      "editTitle": "Edit Block",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "titleLabel": "Reason / Title",
+      "titlePlaceholder": "e.g. Family function, Festival",
+      "endBeforeStart": "End date must be on or after start date.",
+      "deleteTitle": "Delete Block",
+      "deleteConfirm": "Remove block \"{{title}}\"?"
+    },
+    "reschedule": {
+      "label": "Reschedule to",
+      "confirmTitle": "Confirm Reschedule",
+      "confirmDesc": "Move this order to {{date}}?",
+      "confirmWarning": "Warning: {{date}} is full, overbooked, or blocked. Move this order anyway?"
+    }
   }
 }

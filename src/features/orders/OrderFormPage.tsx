@@ -3,7 +3,7 @@ import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Link, useBlocker, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertTriangle, ArrowLeft, Loader2, Plus, Trash2, Users, X } from 'lucide-react';
+import { ArrowLeft, Loader2, Plus, Trash2, Users } from 'lucide-react';
 import { z } from 'zod';
 import { Combobox } from '@/components/common/Combobox';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
@@ -13,6 +13,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/features/auth/useAuth';
+import { DayAvailabilityAlert } from '@/features/calendar/DayAvailabilityAlert';
+import { useDateAvailability } from '@/features/calendar/useCalendar';
 import { useDishesList } from '@/features/dishes/useDishes';
 import { usePricingRulesList } from '@/features/settings/useSettings';
 import { EVENT_STATUS_KEY, PRICING_MODE_KEY, SERVICE_TYPE_KEY } from '@/lib/i18nKeys';
@@ -25,7 +27,6 @@ import {
   useClientsList,
   useCreateClient,
   useOrderDetail,
-  useSameDateOrders,
   useSaveEvent,
 } from './useOrders';
 
@@ -114,6 +115,9 @@ export function OrderFormPage() {
 
   const isEdit = Boolean(id);
   const isDirectPreset = searchParams.get('mode') === 'direct';
+  const dateParam = searchParams.get('date');
+  const initialDate =
+    dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : todayIso();
   const role = useAuth((s) => s.profile?.role);
   const isOwner = role === 'owner';
 
@@ -125,7 +129,6 @@ export function OrderFormPage() {
   const createClient = useCreateClient();
   const saveEvent = useSaveEvent();
 
-  const [dismissedWarningDate, setDismissedWarningDate] = useState<string | null>(null);
   const [allowLeave, setAllowLeave] = useState(false);
   const [pendingModeChange, setPendingModeChange] = useState<{
     idx: number;
@@ -256,7 +259,7 @@ export function OrderFormPage() {
       new_client_phone: '',
       title: '',
       event_type: '',
-      event_date: todayIso(),
+      event_date: initialDate,
       event_time: '',
       venue: '',
       est_guests: '',
@@ -345,9 +348,7 @@ export function OrderFormPage() {
   const watchedExtras = watch('extras');
   const watchedDiscount = watch('discount_paise');
 
-  const { data: sameDateOrders = [] } = useSameDateOrders(watchedDate, id);
-  const showDateWarning =
-    sameDateOrders.length > 0 && dismissedWarningDate !== watchedDate;
+  const dateAvailability = useDateAvailability(watchedDate, id);
 
   // Unsaved changes guard (browser tab + React Router navigation)
   useEffect(() => {
@@ -636,34 +637,13 @@ export function OrderFormPage() {
               </div>
             </div>
 
-            {showDateWarning && (
-              <div
-                role="alert"
-                className="flex items-start justify-between gap-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"
-              >
-                <div className="flex items-start gap-2">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                  <div>
-                    <p className="font-semibold">{t('orders.form.doubleBookingTitle')}</p>
-                    <ul className="mt-1 list-disc pl-4 text-xs">
-                      {sameDateOrders.map((o) => (
-                        <li key={o.id}>
-                          #{o.bill_no} — {o.title || t('orders.title')} (
-                          {t(EVENT_STATUS_KEY[o.status])})
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setDismissedWarningDate(watchedDate)}
-                  className="rounded p-1 hover:bg-amber-100 cursor-pointer"
-                  aria-label={t('common.close')}
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+            {watchedDate && dateAvailability.data && (
+              <DayAvailabilityAlert
+                date={watchedDate}
+                statusResult={dateAvailability.data.projectedStatus}
+                otherOrders={dateAvailability.data.otherOrders}
+                showCalendarLink
+              />
             )}
 
             <div className="grid grid-cols-2 gap-4">

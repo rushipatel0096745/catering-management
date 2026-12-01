@@ -21,6 +21,7 @@ export type Database = {
           books_start_date: string | null;
           opening_cash_paise: number;
           opening_bank_paise: number;
+          daily_event_limit: number;
         };
         Insert: {
           id?: number;
@@ -33,6 +34,7 @@ export type Database = {
           books_start_date?: string | null;
           opening_cash_paise?: number;
           opening_bank_paise?: number;
+          daily_event_limit?: number;
         };
         Update: {
           id?: number;
@@ -45,6 +47,37 @@ export type Database = {
           books_start_date?: string | null;
           opening_cash_paise?: number;
           opening_bank_paise?: number;
+          daily_event_limit?: number;
+        };
+        Relationships: [];
+      };
+      calendar_blocks: {
+        Row: {
+          id: string;
+          start_date: string;
+          end_date: string;
+          title: string;
+          notes: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          start_date: string;
+          end_date: string;
+          title: string;
+          notes?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          start_date?: string;
+          end_date?: string;
+          title?: string;
+          notes?: string | null;
+          created_by?: string | null;
+          created_at?: string;
         };
         Relationships: [];
       };
@@ -1215,3 +1248,4 @@ export type EventIngredientCompare = Database['public']['Views']['event_ingredie
 export type EventEquipmentOut = Database['public']['Views']['event_equipment_out']['Row'];
 export type ExpenseTotalRow = Database['public']['Functions']['report_expense_totals']['Returns'][number];
 export type StaffPayoutRow = Database['public']['Functions']['report_staff_payouts']['Returns'][number];
+export type CalendarBlock = Database['public']['Tables']['calendar_blocks']['Row'];

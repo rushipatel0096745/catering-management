@@ -383,6 +383,7 @@ export function OrderDetailPage() {
               books_start_date: null,
               opening_cash_paise: 0,
               opening_bank_paise: 0,
+              daily_event_limit: 2,
             }
           }
           event={event}

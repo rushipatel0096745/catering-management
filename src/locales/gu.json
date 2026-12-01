@@ -235,7 +235,9 @@
       "openingBalancesNote": "આ પછીથી બદલવાથી દરેક બેલેન્સ બદલાઈ જશે.",
       "booksStartDate": "હિસાબ શરૂઆતની તારીખ",
       "openingCash": "શરૂઆતની રોકડ",
-      "openingBank": "શરૂઆતની બેંક સિલક"
+      "openingBank": "શરૂઆતની બેંક સિલક",
+      "dailyEventLimit": "દરરોજ સંભાળી શકાય તેવા પ્રસંગો",
+      "dailyEventLimitMin": "ઓછામાં ઓછું 1 હોવું જોઈએ"
     },
     "categories": {
       "add": "શ્રેણી ઉમેરો",
@@ -739,5 +741,62 @@
   "pwa": {
     "updateAvailable": "નવું વર્ઝન ઉપલબ્ધ છે",
     "reload": "રીલોડ"
+  },
+  "calendar": {
+    "prev": "પાછળ",
+    "next": "આગળ",
+    "today": "આજે",
+    "month": "મહિનો",
+    "year": "વર્ષ",
+    "views": {
+      "month": "મહિનો",
+      "week": "અઠવાડિયું",
+      "agenda": "યાદી"
+    },
+    "showCancelled": "રદ કરેલા બતાવો",
+    "weekStartsOn": "અઠવાડિયાની શરૂઆત",
+    "startSunday": "રવિવારથી શરૂ",
+    "startMonday": "સોમવારથી શરૂ",
+    "shareWeek": "શેડ્યૂલ શેર કરો",
+    "shareHeader": "શેડ્યૂલ ({{from}} – {{to}})",
+    "shareOpened": "WhatsApp શેર ખોલ્યું",
+    "noEventsThisWeek": "આ અઠવાડિયે કોઈ પ્રસંગ નથી.",
+    "noEventsOnDay": "આ તારીખે કોઈ પ્રસંગ નથી.",
+    "print": "પ્રિન્ટ",
+    "guestsCount": "{{count}} મહેમાન",
+    "newOrderOnDate": "આ તારીખે નવો ઓર્ડર",
+    "openOrder": "ઓર્ડર ખોલો",
+    "viewInCalendar": "કેલેન્ડરમાં જુઓ",
+    "status": {
+      "free": "{{count}}/{{limit}} પ્રસંગ બુક",
+      "full": "ભરાઈ ગયેલ ({{count}}/{{limit}} પ્રસંગ)",
+      "overbooked": "ઓવરબુક ({{count}}/{{limit}} પ્રસંગ)",
+      "blocked": "બંધ: {{title}}"
+    },
+    "warning": {
+      "underLimit": "આ તારીખે પહેલેથી {{limit}} માંથી {{count}} પ્રસંગ છે.",
+      "full": "આનાથી દિવસ ભરાઈ જશે ({{count}}/{{limit}} પ્રસંગ).",
+      "overbooked": "ઓવરબુક! {{limit}} ની મર્યાદા સામે {{count}} પ્રસંગ.",
+      "blocked": "તારીખ બંધ છે: {{title}}"
+    },
+    "block": {
+      "addButton": "તારીખ બંધ કરો",
+      "blockThisDate": "આ તારીખ બંધ કરો",
+      "addTitle": "તારીખો બંધ કરો",
+      "editTitle": "બ્લોક સુધારો",
+      "startDate": "શરૂઆતની તારીખ",
+      "endDate": "અંતિમ તારીખ",
+      "titleLabel": "કારણ / શીર્ષક",
+      "titlePlaceholder": "દા.ત. કૌટુંબિક પ્રસંગ, તહેવાર",
+      "endBeforeStart": "અંતિમ તારીખ શરૂઆતની તારીખ પછીની હોવી જોઈએ.",
+      "deleteTitle": "બ્લોક કાઢી નાખો",
+      "deleteConfirm": "\"{{title}}\" બ્લોક કાઢી નાખવો છે?"
+    },
+    "reschedule": {
+      "label": "નવી તારીખ નક્કી કરો",
+      "confirmTitle": "તારીખ બદલવાની પુષ્ટિ",
+      "confirmDesc": "આ ઓર્ડર {{date}} પર ખસેડવો છે?",
+      "confirmWarning": "ચેતવણી: {{date}} ભરેલી, ઓવરબુક અથવા બંધ છે. છતાં આગળ વધવું છે?"
+    }
   }
 }

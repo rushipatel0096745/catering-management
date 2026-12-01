@@ -17,6 +17,7 @@ type BusinessFormValues = {
   phone: string;
   bill_prefix: string;
   bill_footer: string;
+  daily_event_limit: number;
 };
 
 export function BusinessSettingsTab() {
@@ -35,6 +36,7 @@ export function BusinessSettingsTab() {
         phone: z.string(),
         bill_prefix: z.string().trim().min(1, t('common.required')),
         bill_footer: z.string(),
+        daily_event_limit: z.coerce.number().int().min(1, t('settings.business.dailyEventLimitMin')),
       }),
     [t],
   );
@@ -52,6 +54,7 @@ export function BusinessSettingsTab() {
       phone: '',
       bill_prefix: 'BILL-',
       bill_footer: '',
+      daily_event_limit: 2,
     },
   });
 
@@ -63,6 +66,7 @@ export function BusinessSettingsTab() {
         phone: data.phone ?? '',
         bill_prefix: data.bill_prefix,
         bill_footer: data.bill_footer ?? '',
+        daily_event_limit: data.daily_event_limit ?? 2,
       });
       setBooksStartDate(data.books_start_date ?? '');
       setOpeningCashPaise(data.opening_cash_paise ?? 0);
@@ -95,6 +99,7 @@ export function BusinessSettingsTab() {
       phone: values.phone.trim() || null,
       bill_prefix: values.bill_prefix.trim(),
       bill_footer: values.bill_footer.trim() || null,
+      daily_event_limit: values.daily_event_limit,
       books_start_date: booksStartDate || null,
       opening_cash_paise: openingCashPaise ?? 0,
       opening_bank_paise: openingBankPaise ?? 0,
@@ -151,6 +156,21 @@ export function BusinessSettingsTab() {
               className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
               {...register('bill_footer')}
             />
+          </div>
+
+          <div className="space-y-1.5 max-w-xs">
+            <Label htmlFor="biz-daily-limit">{t('settings.business.dailyEventLimit')}</Label>
+            <Input
+              id="biz-daily-limit"
+              type="number"
+              min={1}
+              step={1}
+              disabled={isSaving}
+              {...register('daily_event_limit')}
+            />
+            {errors.daily_event_limit && (
+              <p className="text-xs text-destructive">{errors.daily_event_limit.message}</p>
+            )}
           </div>
 
           <div className="space-y-3 border-t pt-4">

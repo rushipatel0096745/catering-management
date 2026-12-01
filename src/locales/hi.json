@@ -235,7 +235,9 @@
       "openingBalancesNote": "इन्हें बाद में बदलने से हर बैलेंस बदल जाएगा।",
       "booksStartDate": "हिसाब शुरू करने की तारीख",
       "openingCash": "प्रारंभिक नकद",
-      "openingBank": "प्रारंभिक बैंक शेष"
+      "openingBank": "प्रारंभिक बैंक शेष",
+      "dailyEventLimit": "प्रति दिन संभाले जा सकने वाले कार्यक्रम",
+      "dailyEventLimitMin": "कम से कम 1 होना चाहिए"
     },
     "categories": {
       "add": "श्रेणी जोड़ें",
@@ -739,5 +741,62 @@
   "pwa": {
     "updateAvailable": "नया वर्ज़न उपलब्ध है",
     "reload": "रीलोड"
+  },
+  "calendar": {
+    "prev": "पिछला",
+    "next": "अगला",
+    "today": "आज",
+    "month": "महीना",
+    "year": "साल",
+    "views": {
+      "month": "महीना",
+      "week": "सप्ताह",
+      "agenda": "सूची"
+    },
+    "showCancelled": "रद्द किए गए दिखाएं",
+    "weekStartsOn": "सप्ताह की शुरुआत",
+    "startSunday": "रविवार से शुरू",
+    "startMonday": "सोमवार से शुरू",
+    "shareWeek": "शेड्यूल शेयर करें",
+    "shareHeader": "शेड्यूल ({{from}} – {{to}})",
+    "shareOpened": "WhatsApp शेयर खोला गया",
+    "noEventsThisWeek": "इस सप्ताह कोई कार्यक्रम नहीं है।",
+    "noEventsOnDay": "इस तारीख को कोई कार्यक्रम नहीं है।",
+    "print": "प्रिंट",
+    "guestsCount": "{{count}} मेहमान",
+    "newOrderOnDate": "इस तारीख को नया ऑर्डर",
+    "openOrder": "ऑर्डर खोलें",
+    "viewInCalendar": "कैलेंडर में देखें",
+    "status": {
+      "free": "{{count}}/{{limit}} कार्यक्रम बुक",
+      "full": "भरा हुआ ({{count}}/{{limit}} कार्यक्रम)",
+      "overbooked": "ओवरबुक ({{count}}/{{limit}} कार्यक्रम)",
+      "blocked": "बंद: {{title}}"
+    },
+    "warning": {
+      "underLimit": "इस तारीख को पहले से {{limit}} में से {{count}} कार्यक्रम हैं।",
+      "full": "इससे यह दिन भर जाएगा ({{count}}/{{limit}} कार्यक्रम)।",
+      "overbooked": "ओवरबुक! {{limit}} की सीमा के मुकाबले {{count}} कार्यक्रम।",
+      "blocked": "तारीख बंद है: {{title}}"
+    },
+    "block": {
+      "addButton": "तारीखें बंद करें",
+      "blockThisDate": "यह तारीख बंद करें",
+      "addTitle": "तारीखें बंद करें",
+      "editTitle": "ब्लॉक संपादित करें",
+      "startDate": "शुरू की तारीख",
+      "endDate": "अंतिम तारीख",
+      "titleLabel": "कारण / शीर्षक",
+      "titlePlaceholder": "उदा. पारिवारिक कार्यक्रम, त्योहार",
+      "endBeforeStart": "अंतिम तारीख शुरू की तारीख के बाद की होनी चाहिए।",
+      "deleteTitle": "ब्लॉक हटाएं",
+      "deleteConfirm": "\"{{title}}\" ब्लॉक हटाएं?"
+    },
+    "reschedule": {
+      "label": "नई तारीख चुनें",
+      "confirmTitle": "तारीख बदलने की पुष्टि",
+      "confirmDesc": "क्या इस ऑर्डर को {{date}} पर ले जाएं?",
+      "confirmWarning": "चेतावनी: {{date}} भरी हुई, ओवरबुक या बंद है। फिर भी आगे बढ़ें?"
+    }
   }
 }

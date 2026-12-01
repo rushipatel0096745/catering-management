@@ -96,10 +96,13 @@ export function DashboardPage() {
                 <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-medium text-muted-foreground">
+                      <Link
+                        to={`/calendar?date=${ev.event_date}`}
+                        className="text-xs font-medium text-primary hover:underline"
+                      >
                         {formatDate(ev.event_date)}
                         {ev.event_time ? ` · ${formatTime(ev.event_time)}` : ''}
-                      </span>
+                      </Link>
                       <OrderStatusBadge status={ev.status} />
                     </div>
                     <Link
@@ -307,11 +310,17 @@ export function DashboardPage() {
           {/* Upcoming events & Needs attention */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Card>
-              <CardHeader className="pb-2">
+              <CardHeader className="pb-2 flex flex-row items-center justify-between gap-2">
                 <CardTitle className="flex items-center gap-2 text-base">
                   <CalendarDays className="h-4 w-4" />
                   {t('dashboard.upcomingEvents')}
                 </CardTitle>
+                <Link
+                  to="/calendar"
+                  className="text-xs font-medium text-primary hover:underline"
+                >
+                  {t('calendar.viewInCalendar')}
+                </Link>
               </CardHeader>
               <CardContent>
                 {d.upcomingEvents.length === 0 ? (
@@ -321,21 +330,26 @@ export function DashboardPage() {
                 ) : (
                   <div className="divide-y">
                     {d.upcomingEvents.map((ev) => (
-                      <Link
+                      <div
                         key={ev.event_id}
-                        to={`/orders/${ev.event_id}`}
                         className="flex items-center justify-between gap-2 py-2.5 text-sm hover:bg-muted/30"
                       >
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs text-muted-foreground tabular-nums">
+                            <Link
+                              to={`/calendar?date=${ev.event_date}`}
+                              className="text-xs text-primary hover:underline tabular-nums"
+                            >
                               {formatDate(ev.event_date)}
-                            </span>
+                            </Link>
                             <OrderStatusBadge status={ev.status} />
                           </div>
-                          <p className="truncate font-medium">
+                          <Link
+                            to={`/orders/${ev.event_id}`}
+                            className="block truncate font-medium hover:underline"
+                          >
                             {ev.title || `#${ev.bill_no}`}
-                          </p>
+                          </Link>
                           {ev.client_name && (
                             <p className="truncate text-xs text-muted-foreground">
                               {ev.client_name}
@@ -345,7 +359,7 @@ export function DashboardPage() {
                         <span className="shrink-0 font-semibold tabular-nums">
                           {formatINR(ev.due_paise)}
                         </span>
-                      </Link>
+                      </div>
                     ))}
                   </div>
                 )}
