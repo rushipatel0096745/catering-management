@@ -94,8 +94,9 @@ No custom backend server. Business logic lives in Postgres views and functions.
   calls, calculations, role rules, migrations or what data a screen shows.
 - Never rename or remove a route; keep old paths as redirects.
 - Before finishing any UI work run `npm run build`, `npm test`,
-  `npm run check:i18n` and `npm run e2e`, and go through
-  `docs/REGRESSION_CHECKLIST.md`.
+  `npm run check:i18n` and `npm run e2e:quick` (the fast suite), and go through
+  `docs/REGRESSION_CHECKLIST.md`. Run the full `npm run e2e` only at major
+  checkpoints or when asked.
 - Reuse the shared components (`PageHeader`, `ResponsiveList`, `FormSection`,
   `StickyActionBar`, `StatusBadge`, `MoneyText`, `Combobox`) instead of
   building one-off versions.
