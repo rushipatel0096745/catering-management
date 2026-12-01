@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { ArrowLeft, Pencil, RefreshCw } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, IndianRupee, Pencil, Receipt, RefreshCw, FileText } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { MoneyText } from '@/components/common/MoneyText';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/features/auth/useAuth';
@@ -39,7 +40,30 @@ type ActiveTab = 'menu' | 'payments' | 'expenses' | 'staff' | 'stock' | 'bill';
 export function OrderDetailPage() {
   const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
-  const [activeTab, setActiveTab] = useState<ActiveTab>('menu');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTab = (searchParams.get('tab') as ActiveTab | null) ?? 'menu';
+  const [activeTab, setActiveTabState] = useState<ActiveTab>(initialTab);
+  const tabRefs = useRef<Partial<Record<ActiveTab, HTMLButtonElement | null>>>({});
+
+  const setActiveTab = (tab: ActiveTab) => {
+    setActiveTabState(tab);
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.set('tab', tab);
+        return next;
+      },
+      { replace: true },
+    );
+  };
+
+  useEffect(() => {
+    tabRefs.current[activeTab]?.scrollIntoView({
+      behavior: 'smooth',
+      inline: 'nearest',
+      block: 'nearest',
+    });
+  }, [activeTab]);
   const role = useAuth((s) => s.profile?.role);
   const isSupervisor = role === 'supervisor';
   const isOwner = role === 'owner';
@@ -121,7 +145,7 @@ export function OrderDetailPage() {
           <CardHeader className="space-y-2">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <CardTitle className="text-xl">{event.title || t('orders.title')}</CardTitle>
+                <h1 className="text-xl font-bold">{event.title || t('orders.title')}</h1>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {formatDate(event.event_date)}
                   {event.event_time ? ` · ${formatTime(event.event_time)}` : ''}
@@ -324,29 +348,72 @@ export function OrderDetailPage() {
         </CardContent>
       </Card>
 
+      {/* Sticky summary + quick actions */}
+      <div className="sticky top-14 z-20 flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-card/95 px-3 py-2.5 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-card/85">
+        <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+          <OrderStatusBadge status={event.status} />
+          <span>
+            {t('orders.billTotal')}: <MoneyText paise={billTotal} />
+          </span>
+          <span>
+            {t('orders.received')}: <MoneyText paise={financials?.received_paise ?? 0} tone="received" />
+          </span>
+          <span>
+            {t('orders.due')}:{' '}
+            <MoneyText
+              paise={financials?.due_paise ?? billTotal}
+              tone={(financials?.due_paise ?? billTotal) > 0 ? 'due' : 'default'}
+            />
+          </span>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Button type="button" size="sm" variant="outline" onClick={() => setActiveTab('payments')}>
+            <IndianRupee className="h-3.5 w-3.5" />
+            {t('orders.detail.tabs.payments')}
+          </Button>
+          <Button asChild size="sm" variant="outline">
+            <Link to={`/expenses/new?eventId=${event.id}`}>
+              <Receipt className="h-3.5 w-3.5" />
+              {t('quickAdd.addExpense')}
+            </Link>
+          </Button>
+          <Button type="button" size="sm" variant="outline" onClick={() => setActiveTab('bill')}>
+            <FileText className="h-3.5 w-3.5" />
+            {t('orders.detail.tabs.bill')}
+          </Button>
+        </div>
+      </div>
+
       {/* Tabs bar (Menu, Payments, Expenses, Staff, Stock, Bill) */}
       <div className="flex gap-1 overflow-x-auto border-b pb-px">
         {(['menu', 'payments', 'expenses', ...(!isSupervisor ? (['staff'] as const) : []), 'stock'] as const).map((tab) => (
           <button
             key={tab}
+            ref={(el) => {
+              tabRefs.current[tab] = el;
+            }}
             type="button"
             onClick={() => setActiveTab(tab)}
             className={cn(
-              'shrink-0 border-b-2 px-3 py-2 text-sm font-medium cursor-pointer',
+              'shrink-0 min-h-11 border-b-2 px-3 py-2 text-sm font-medium cursor-pointer',
               activeTab === tab
                 ? 'border-primary text-primary'
                 : 'border-transparent text-muted-foreground hover:text-foreground',
             )}
           >
             {t(ORDER_TAB_KEY[tab])}
+            {tab === 'menu' && lines.length > 0 ? ` (${lines.length})` : ''}
           </button>
         ))}
 
         <button
+          ref={(el) => {
+            tabRefs.current.bill = el;
+          }}
           type="button"
           onClick={() => setActiveTab('bill')}
           className={cn(
-            'shrink-0 border-b-2 px-3 py-2 text-sm font-medium cursor-pointer',
+            'shrink-0 min-h-11 border-b-2 px-3 py-2 text-sm font-medium cursor-pointer',
             activeTab === 'bill'
               ? 'border-primary text-primary'
               : 'border-transparent text-muted-foreground hover:text-foreground',

@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/features/auth/useAuth';
+import { useOrderDraftStore } from '@/stores/orderDraft';
 import { DayAvailabilityAlert } from '@/features/calendar/DayAvailabilityAlert';
 import { useDateAvailability } from '@/features/calendar/useCalendar';
 import { useDishesList } from '@/features/dishes/useDishes';
@@ -128,6 +129,10 @@ export function OrderFormPage() {
 
   const createClient = useCreateClient();
   const saveEvent = useSaveEvent();
+  const draft = useOrderDraftStore((s) => s.draft);
+  const setDraft = useOrderDraftStore((s) => s.setDraft);
+  const clearDraft = useOrderDraftStore((s) => s.clearDraft);
+  const [draftDismissed, setDraftDismissed] = useState(false);
 
   const [allowLeave, setAllowLeave] = useState(false);
   const [pendingModeChange, setPendingModeChange] = useState<{
@@ -247,6 +252,7 @@ export function OrderFormPage() {
     control,
     watch,
     setValue,
+    setFocus,
     handleSubmit,
     reset,
     formState: { errors, isDirty, isSubmitting },
@@ -349,6 +355,15 @@ export function OrderFormPage() {
   const watchedDiscount = watch('discount_paise');
 
   const dateAvailability = useDateAvailability(watchedDate, id);
+
+  // Save draft for new orders on changes
+  useEffect(() => {
+    if (isEdit || !isDirty) return;
+    const sub = watch((values) => {
+      setDraft(values as Record<string, unknown>);
+    });
+    return () => sub.unsubscribe();
+  }, [isEdit, isDirty, watch, setDraft]);
 
   // Unsaved changes guard (browser tab + React Router navigation)
   useEffect(() => {
@@ -477,10 +492,18 @@ export function OrderFormPage() {
       };
 
       const savedId = await saveEvent.mutateAsync(payload);
+      if (!isEdit) clearDraft();
       setAllowLeave(true);
       navigate(`/orders/${savedId}`, { replace: true });
     } catch {
       // Error toast handled by useCrudMutation
+    }
+  };
+
+  const onInvalid = (errs: Record<string, unknown>) => {
+    const firstKey = Object.keys(errs)[0];
+    if (firstKey) {
+      setFocus(firstKey as keyof OrderFormValues);
     }
   };
 
@@ -507,9 +530,57 @@ export function OrderFormPage() {
         </h1>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+      {/* Desktop section jump list */}
+      <div className="hidden md:flex flex-wrap gap-2 text-xs">
+        {[
+          { href: '#sec-client', label: t('orders.form.clientSection') },
+          { href: '#sec-event', label: t('orders.form.eventSection') },
+          { href: '#sec-menu', label: t('orders.form.menuSection') },
+          { href: '#sec-extras', label: t('orders.form.extrasSection') },
+        ].map((s) => (
+          <a
+            key={s.href}
+            href={s.href}
+            className="rounded-full border bg-card px-3 py-1 font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+          >
+            {s.label}
+          </a>
+        ))}
+      </div>
+
+      {!isEdit && draft && !draftDismissed && !isDirty && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950">
+          <span>{t('orders.form.draftAvailable')}</span>
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                reset(draft as unknown as OrderFormValues);
+                setDraftDismissed(true);
+              }}
+            >
+              {t('orders.form.restoreDraft')}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                clearDraft();
+                setDraftDismissed(true);
+              }}
+            >
+              {t('orders.form.discardDraft')}
+            </Button>
+          </div>
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="space-y-4" noValidate>
         {/* 1. Client */}
-        <Card>
+        <Card id="sec-client">
           <CardHeader className="pb-3">
             <CardTitle className="text-base">{t('orders.form.clientSection')}</CardTitle>
           </CardHeader>
@@ -581,7 +652,7 @@ export function OrderFormPage() {
         </Card>
 
         {/* 2. Event Details */}
-        <Card>
+        <Card id="sec-event">
           <CardHeader className="pb-3">
             <CardTitle className="text-base">{t('orders.form.eventSection')}</CardTitle>
           </CardHeader>
@@ -723,7 +794,7 @@ export function OrderFormPage() {
         </Card>
 
         {/* 4. Menu Lines */}
-        <Card>
+        <Card id="sec-menu">
           <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 pb-3">
             <CardTitle className="text-base">{t('orders.form.menuSection')}</CardTitle>
             <div className="flex flex-wrap items-center gap-2">
@@ -921,7 +992,7 @@ export function OrderFormPage() {
         </Card>
 
         {/* 5. Extras & 6. Discount */}
-        <Card>
+        <Card id="sec-extras">
           <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
             <CardTitle className="text-base">{t('orders.form.extrasSection')}</CardTitle>
             <Button
@@ -996,7 +1067,7 @@ export function OrderFormPage() {
         </Card>
 
         {/* 7. Totals (sticky on mobile) */}
-        <Card className="sticky bottom-16 z-20 border-primary/30 bg-background/95 shadow-lg backdrop-blur md:static md:shadow-sm">
+        <Card className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-primary/30 bg-background/95 shadow-lg backdrop-blur md:static md:shadow-sm">
           <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs sm:flex sm:flex-wrap sm:items-center sm:gap-4 sm:text-sm">
               <span>

@@ -13,8 +13,9 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Combobox } from '@/components/common/Combobox';
 import { MoneyInput } from '@/components/common/MoneyInput';
+import { StickyActionBar } from '@/components/common/StickyActionBar';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/features/auth/useAuth';
@@ -316,9 +317,9 @@ export function ExpenseFormPage() {
 
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-xl">
+          <h1 className="text-xl font-bold tracking-tight">
             {isEdit ? t('expenses.editExpense') : t('expenses.newExpense')}
-          </CardTitle>
+          </h1>
           {!isEdit && (
             <div className="mt-2 flex gap-2">
               <Button type="button" size="sm" variant="default">
@@ -643,7 +644,7 @@ export function ExpenseFormPage() {
             </div>
 
             {/* Submit buttons */}
-            <div className="flex flex-col gap-2 pt-2 sm:flex-row">
+            <StickyActionBar className="sm:flex-nowrap">
               <Button
                 type="submit"
                 disabled={submitting || compressing}
@@ -664,7 +665,7 @@ export function ExpenseFormPage() {
                   {t('expenses.saveAndAddAnother')}
                 </Button>
               )}
-            </div>
+            </StickyActionBar>
           </form>
         </CardContent>
       </Card>
