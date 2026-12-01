@@ -1,0 +1,64 @@
+# Monthly encrypted backup of the Supabase "receipts" storage bucket.
+# Put this file at .github/workflows/backup-receipts.yml in a PRIVATE repository.
+#
+# Repository secrets needed:
+#   SUPABASE_URL               e.g. https://abcdxyz.supabase.co
+#   SUPABASE_SERVICE_ROLE_KEY  Supabase service role key (never in app or Cloudflare)
+#   BACKUP_PASSPHRASE          Same passphrase used by backup.yml
+
+name: Receipts backup
+
+on:
+  schedule:
+    - cron: "0 22 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup-receipts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Download receipts
+        id: download
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/backup-receipts.mjs
+
+      - name: Package and encrypt
+        if: steps.download.outputs.skipped != 'true'
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          DATE=$(date -u +%F)
+          tar -C receipts-out -cf "catering-receipts-${DATE}.tar" .
+          gpg --batch --yes --pinentry-mode loopback \
+            --passphrase "$BACKUP_PASSPHRASE" \
+            --symmetric --cipher-algo AES256 \
+            -o "catering-receipts-${DATE}.tar.gpg" "catering-receipts-${DATE}.tar"
+          rm -f "catering-receipts-${DATE}.tar"
+
+      - name: Upload encrypted receipts
+        if: steps.download.outputs.skipped != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: catering-receipts-${{ github.run_number }}
+          path: catering-receipts-*.tar.gpg
+          retention-days: 90
+          if-no-files-found: error

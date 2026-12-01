@@ -222,7 +222,8 @@
       "categories": "Expense Categories",
       "units": "Units",
       "pricingRules": "Pricing Rules",
-      "users": "Users"
+      "users": "Users",
+      "system": "System"
     },
     "business": {
       "businessName": "Business Name",
@@ -270,6 +271,24 @@
       "role": "Role",
       "you": "You",
       "selfGuard": "You cannot change your own role or deactivate your own account."
+    },
+    "system": {
+      "usageTitle": "Storage & Database Usage",
+      "databaseSize": "Database size",
+      "storageSize": "Receipt storage",
+      "storageFiles": "{{count}} receipt file(s)",
+      "nearLimitWarning": "Usage is above 80% of the free plan limit.",
+      "backupsTitle": "Backups",
+      "backupsDescription": "Encrypted database backups run weekly in GitHub Actions and are kept for 90 days.",
+      "restoreGuideLink": "How to restore a backup (docs/RESTORE.md)",
+      "exportTitle": "Data Export",
+      "exportDescription": "Download an Excel workbook containing orders, payments, expenses, staff ledger, stock movements, vendors, dishes and the cash book.",
+      "exportButton": "Export all data",
+      "exporting": "Exporting...",
+      "exportProgress": "Fetching {{sheet}} ({{step}}/{{total}})...",
+      "exportError": "Export failed",
+      "appVersion": "App version",
+      "buildDate": "Build date"
     }
   },
   "orders": {

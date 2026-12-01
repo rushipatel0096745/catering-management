@@ -12,7 +12,9 @@ dist-ssr
 *.local
 
 # Env
-# .env.*.local
+.env
+.env.*
+!.env.example
 
 # Editor
 .vscode/*

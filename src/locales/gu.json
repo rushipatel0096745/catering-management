@@ -222,7 +222,8 @@
       "categories": "ખર્ચ શ્રેણીઓ",
       "units": "એકમો",
       "pricingRules": "ભાવ નિયમો",
-      "users": "યુઝર્સ"
+      "users": "યુઝર્સ",
+      "system": "સિસ્ટમ"
     },
     "business": {
       "businessName": "વ્યવસાયનું નામ",
@@ -270,6 +271,24 @@
       "role": "ભૂમિકા",
       "you": "તમે",
       "selfGuard": "તમે તમારી પોતાની ભૂમિકા બદલી શકતા નથી અથવા તમારું એકાઉન્ટ નિષ્ક્રિય કરી શકતા નથી."
+    },
+    "system": {
+      "usageTitle": "સ્ટોરેજ અને ડેટાબેઝ વપરાશ",
+      "databaseSize": "ડેટાબેઝ સાઇઝ",
+      "storageSize": "રસીદ સ્ટોરેજ",
+      "storageFiles": "{{count}} રસીદ ફાઇલ(ઓ)",
+      "nearLimitWarning": "વપરાશ ફ્રી પ્લાનની મર્યાદાના 80% થી વધુ છે.",
+      "backupsTitle": "બેકઅપ્સ",
+      "backupsDescription": "એન્ક્રિપ્ટેડ ડેટાબેઝ બેકઅપ્સ GitHub Actions માં દર અઠવાડિયે ચાલે છે અને 90 દિવસ સુધી સચવાય છે.",
+      "restoreGuideLink": "બેકઅપ રિસ્ટોર કેવી રીતે કરવો (docs/RESTORE.md)",
+      "exportTitle": "ડેટા એક્સપોર્ટ",
+      "exportDescription": "ઓર્ડર, ચુકવણી, ખર્ચ, સ્ટાફ ખાતાવહી, સ્ટોક હલનચલન, વેપારીઓ, વાનગીઓ અને રોકડ ખાતાની Excel ફાઇલ ડાઉનલોડ કરો.",
+      "exportButton": "બધો ડેટા એક્સપોર્ટ કરો",
+      "exporting": "એક્સપોર્ટ થઈ રહ્યું છે...",
+      "exportProgress": "{{sheet}} લાવી રહ્યા છીએ ({{step}}/{{total}})...",
+      "exportError": "એક્સપોર્ટ નિષ્ફળ ગયું",
+      "appVersion": "એપ વર્ઝન",
+      "buildDate": "બિલ્ડ તારીખ"
     }
   },
   "orders": {

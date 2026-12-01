@@ -5,10 +5,11 @@ import { cn } from '@/lib/utils';
 import { BusinessSettingsTab } from './BusinessSettingsTab';
 import { CategoriesTab } from './CategoriesTab';
 import { PricingRulesTab } from './PricingRulesTab';
+import { SystemTab } from './SystemTab';
 import { UnitsTab } from './UnitsTab';
 import { UsersTab } from './UsersTab';
 
-type SettingsTabKey = 'business' | 'categories' | 'units' | 'pricingRules' | 'users';
+type SettingsTabKey = 'business' | 'categories' | 'units' | 'pricingRules' | 'users' | 'system';
 
 export function SettingsPage() {
   const { t } = useTranslation();
@@ -22,6 +23,7 @@ export function SettingsPage() {
       { key: 'units', label: t('settings.tabs.units'), ownerOnly: true },
       { key: 'pricingRules', label: t('settings.tabs.pricingRules'), ownerOnly: false },
       { key: 'users', label: t('settings.tabs.users'), ownerOnly: true },
+      { key: 'system', label: t('settings.tabs.system'), ownerOnly: true },
     ];
     return all.filter((tab) => !tab.ownerOnly || isOwner);
   }, [isOwner, t]);
@@ -61,6 +63,7 @@ export function SettingsPage() {
       {currentTab === 'units' && isOwner && <UnitsTab />}
       {currentTab === 'pricingRules' && <PricingRulesTab />}
       {currentTab === 'users' && isOwner && <UsersTab />}
+      {currentTab === 'system' && isOwner && <SystemTab />}
     </div>
   );
 }

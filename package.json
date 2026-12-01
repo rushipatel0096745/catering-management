@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "prebuild": "npm run check:i18n",
     "check:i18n": "node scripts/check-i18n.ts",
+    "check:rls": "node scripts/rls-check.ts",
     "test": "vitest run",
     "lint": "eslint .",
     "preview": "vite preview",

@@ -1,0 +1,43 @@
+# Put this file at .github/workflows/keepalive.yml
+#
+# Calls the public ping() function every 2 days so the free Supabase project
+# is not paused for inactivity. Daily use of the app does the same, but this
+# covers holidays and quiet weeks.
+#
+# Repository secrets needed:
+#   SUPABASE_URL        e.g. https://abcdxyz.supabase.co
+#   SUPABASE_ANON_KEY   the anon (public) key, the same one the app uses
+#
+# Note: GitHub can switch off scheduled workflows in a repository that has had
+# no activity for 60 days. If the keep-alive or backup stops running, open the
+# Actions tab and re-enable it, or make a small commit.
+
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: "15 4 */2 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call ping()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          code=$(curl -s -o /tmp/out.txt -w "%{http_code}" -X POST \
+            "${SUPABASE_URL}/rest/v1/rpc/ping" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+            -H "Content-Type: application/json" \
+            -d '{}')
+          cat /tmp/out.txt; echo
+          test "$code" = "200"

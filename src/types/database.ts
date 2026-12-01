@@ -1115,6 +1115,18 @@ export type Database = {
           net_due_paise: number;
         }[];
       };
+      ping: {
+        Args: Record<PropertyKey, never>;
+        Returns: string;
+      };
+      system_stats: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          db_size_bytes: number;
+          storage_bytes: number;
+          storage_files: number;
+        }[];
+      };
     };
     Enums: {
       app_role: 'owner' | 'manager' | 'accountant' | 'supervisor';
