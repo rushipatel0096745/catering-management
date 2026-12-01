@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Plus, Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { DataTable, type DataTableColumn } from '@/components/common/DataTable';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -35,10 +35,31 @@ export function OrdersListPage() {
   const { data: biz } = useBusinessSettings();
   const billPrefix = biz?.bill_prefix ?? 'BILL-';
 
-  const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState<'all' | EventStatus>('all');
-  const [fromDate, setFromDate] = useState('');
-  const [toDate, setToDate] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get('q') ?? '';
+  const statusFilter = (searchParams.get('status') as 'all' | EventStatus) || 'all';
+  const fromDate = searchParams.get('from') ?? '';
+  const toDate = searchParams.get('to') ?? '';
+
+  const updateParam = (key: string, val: string) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (!val || (key === 'status' && val === 'all')) {
+          next.delete(key);
+        } else {
+          next.set(key, val);
+        }
+        return next;
+      },
+      { replace: true },
+    );
+  };
+
+  const setSearch = (v: string) => updateParam('q', v);
+  const setStatusFilter = (v: 'all' | EventStatus) => updateParam('status', v);
+  const setFromDate = (v: string) => updateParam('from', v);
+  const setToDate = (v: string) => updateParam('to', v);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
