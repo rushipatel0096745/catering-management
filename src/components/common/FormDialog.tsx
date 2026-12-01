@@ -70,7 +70,7 @@ export function FormDialog({
           </Button>
         </div>
 
-        <div className="overflow-y-auto px-5 py-4">{children}</div>
+        <div className="overflow-y-auto px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] md:pb-4">{children}</div>
       </div>
     </div>
   );

@@ -13,26 +13,53 @@
   --color-secondary: #f1f5f9;
   --color-secondary-foreground: #0f172a;
   --color-muted: #f1f5f9;
-  --color-muted-foreground: #64748b;
+  --color-muted-foreground: #475569;
   --color-accent: #fef3c7;
   --color-accent-foreground: #78350f;
-  --color-destructive: #dc2626;
+  --color-success: #15803d;
+  --color-success-foreground: #ffffff;
+  --color-warning: #b45309;
+  --color-warning-foreground: #ffffff;
+  --color-destructive: #b91c1c;
   --color-destructive-foreground: #ffffff;
-  --color-border: #e2e8f0;
-  --color-input: #e2e8f0;
+  --color-border: #cbd5e1;
+  --color-input: #cbd5e1;
   --color-ring: #b45309;
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --shadow-sheet: 0 -4px 20px -2px rgb(15 23 42 / 0.14);
 }
 
 @layer base {
   * {
     @apply border-border;
   }
+  html {
+    height: 100%;
+    color-scheme: light;
+  }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100dvh;
+    line-height: 1.55;
   }
+  :lang(gu),
+  :lang(hi) {
+    line-height: 1.7;
+  }
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+}
+
+.money-tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 @media print {

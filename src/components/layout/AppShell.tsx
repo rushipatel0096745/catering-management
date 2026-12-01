@@ -41,17 +41,17 @@ export function AppShell() {
               type="button"
               variant="outline"
               size="sm"
-              className="h-8 gap-1.5 px-2.5"
+              className="min-h-11 gap-1.5 px-3 md:min-h-9"
               onClick={() => void signOut()}
               aria-label={t('common.signOut')}
             >
-              <LogOut className="h-3.5 w-3.5" />
+              <LogOut className="h-4 w-4" />
               <span className="hidden sm:inline">{t('common.signOut')}</span>
             </Button>
           </div>
         </header>
 
-        <main className="flex-1 p-4 pb-20 md:p-6 md:pb-6">
+        <main className="flex-1 p-4 pb-[calc(5rem+env(safe-area-inset-bottom))] md:p-6 md:pb-6">
           <Outlet />
         </main>
       </div>
