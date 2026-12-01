@@ -91,7 +91,16 @@
     "reports": "Reports",
     "settings": "Settings",
     "audit": "Audit Log",
-    "cashbook": "Cash Book"
+    "cashbook": "Cash Book",
+    "money": "Money",
+    "groups": {
+      "home": "Home",
+      "orders": "Orders",
+      "money": "Money",
+      "people": "People",
+      "kitchen": "Kitchen",
+      "settings": "Settings"
+    }
   },
   "dishes": {
     "title": "Dishes",
@@ -377,6 +386,9 @@
       "extrasTotal": "Extras",
       "statusSection": "Status",
       "unsavedWarning": "You have unsaved changes. Leave without saving?",
+      "draftAvailable": "You have an unsaved order draft on this device.",
+      "restoreDraft": "Restore",
+      "discardDraft": "Discard",
       "plateIncludes": "Dishes in this plate",
       "searchIncludeDish": "Search dishes to include...",
       "addCustomIncludePlaceholder": "Custom dish name...",
@@ -557,6 +569,8 @@
     "vendorPayable": "Vendor Payable",
     "staffDues": "Staff Dues",
     "upcomingEvents": "Upcoming Events (14 days)",
+    "todayTitle": "Today's Events",
+    "noEventsToday": "No events scheduled today.",
     "noUpcomingEvents": "No upcoming events.",
     "needsAttention": "Needs Attention (Completed with Due)",
     "noAttention": "No completed orders with pending dues.",
@@ -798,5 +812,25 @@
       "confirmDesc": "Move this order to {{date}}?",
       "confirmWarning": "Warning: {{date}} is full, overbooked, or blocked. Move this order anyway?"
     }
+  },
+  "quickAdd": {
+    "title": "Quick Add",
+    "pickOrder": "Pick an order for payment",
+    "newOrder": "New Order",
+    "addPayment": "Add Payment",
+    "addExpense": "Add Expense",
+    "stockPurchase": "Stock Purchase",
+    "issueStock": "Issue Stock",
+    "markAttendance": "Mark Attendance"
+  },
+  "search": {
+    "open": "Search",
+    "shortcut": "Search (/)",
+    "placeholder": "Search orders, bill #, clients, dishes, vendors...",
+    "hint": "Type at least 2 characters to search.",
+    "clients": "Clients"
+  },
+  "offline": {
+    "banner": "You are offline. You can view cached data, but saving is disabled until you reconnect."
   }
 }

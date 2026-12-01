@@ -11,6 +11,7 @@ interface MoneyInputProps {
   placeholder?: string;
   disabled?: boolean;
   className?: string;
+  enterKeyHint?: React.HTMLAttributes<HTMLInputElement>['enterKeyHint'];
 }
 
 export function MoneyInput({
@@ -21,6 +22,7 @@ export function MoneyInput({
   placeholder = '0',
   disabled = false,
   className,
+  enterKeyHint = 'next',
 }: MoneyInputProps) {
   const [focused, setFocused] = useState(false);
   const [text, setText] = useState(() => formatPaiseToRupeeString(value, true));
@@ -65,6 +67,7 @@ export function MoneyInput({
         id={id}
         type="text"
         inputMode="decimal"
+        enterKeyHint={enterKeyHint}
         value={text}
         onFocus={handleFocus}
         onChange={handleChange}

@@ -15,6 +15,7 @@ import { Input } from '@/components/ui/input';
 import { useAuth } from '@/features/auth/useAuth';
 import { useTodayCashBankBalances } from '@/features/cashbook/useCashbook';
 import { OrderStatusBadge } from '@/features/orders/OrderStatusBadge';
+import { todayIsoLocal } from '@/features/calendar/calendarUtils';
 import { formatDate, formatTime } from '@/lib/format';
 import { formatINR } from '@/lib/money';
 import { cn } from '@/lib/utils';
@@ -205,6 +206,60 @@ export function DashboardPage() {
         </Card>
       ) : d ? (
         <>
+          {/* Today first */}
+          {(() => {
+            const today = todayIsoLocal();
+            const todayEvents = d.upcomingEvents.filter((ev) => ev.event_date === today);
+            return (
+              <Card className="border-primary/30 bg-accent/20">
+                <CardHeader className="pb-2 flex flex-row items-center justify-between gap-2">
+                  <CardTitle className="flex items-center gap-2 text-base">
+                    <CalendarDays className="h-4 w-4 text-primary" />
+                    {t('dashboard.todayTitle')}
+                  </CardTitle>
+                  <Link to="/calendar" className="text-xs font-medium text-primary hover:underline">
+                    {t('calendar.viewInCalendar')}
+                  </Link>
+                </CardHeader>
+                <CardContent>
+                  {todayEvents.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">{t('dashboard.noEventsToday')}</p>
+                  ) : (
+                    <div className="divide-y">
+                      {todayEvents.map((ev) => (
+                        <div key={ev.event_id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <Link to={`/orders/${ev.event_id}`} className="font-semibold hover:underline">
+                                {ev.title || `#${ev.bill_no}`}
+                              </Link>
+                              <OrderStatusBadge status={ev.status} />
+                            </div>
+                            {ev.client_name && (
+                              <p className="text-xs text-muted-foreground">{ev.client_name}</p>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Button asChild size="sm" variant="outline">
+                              <Link to={`/attendance?eventId=${ev.event_id}`}>
+                                {t('dashboard.markAttendance')}
+                              </Link>
+                            </Button>
+                            <Button asChild size="sm">
+                              <Link to={`/orders/${ev.event_id}`}>
+                                {t('calendar.openOrder')}
+                              </Link>
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            );
+          })()}
+
           {/* KPI cards */}
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Card>

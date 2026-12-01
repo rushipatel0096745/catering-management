@@ -1,4 +1,5 @@
 import { AlertCircle, CheckCircle2, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { useToastStore } from '@/stores/toast';
 
@@ -30,6 +31,15 @@ export function Toaster() {
             <AlertCircle className="h-4 w-4 shrink-0" />
           )}
           <span className="flex-1 font-medium">{item.title}</span>
+          {item.action && (
+            <Link
+              to={item.action.to}
+              onClick={() => dismiss(item.id)}
+              className="shrink-0 rounded bg-emerald-700 px-2 py-1 text-xs font-semibold text-white hover:bg-emerald-800"
+            >
+              {item.action.label}
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => dismiss(item.id)}

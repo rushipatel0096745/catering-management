@@ -1,18 +1,22 @@
 import { useMemo, useState } from 'react';
-import { Plus, Zap } from 'lucide-react';
+import { MoreVertical, Plus, Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router-dom';
-import { DataTable, type DataTableColumn } from '@/components/common/DataTable';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { type DataTableColumn } from '@/components/common/DataTable';
+import { EmptyState } from '@/components/common/EmptyState';
+import { ListToolbar } from '@/components/common/ListToolbar';
+import { MoneyText } from '@/components/common/MoneyText';
+import { PageHeader } from '@/components/common/PageHeader';
+import { ResponsiveList } from '@/components/common/ResponsiveList';
+import { StatusBadge } from '@/components/common/StatusBadge';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/features/auth/useAuth';
 import { useBusinessSettings } from '@/features/settings/useSettings';
 import { formatDate } from '@/lib/format';
 import { EVENT_STATUS_KEY } from '@/lib/i18nKeys';
-import { formatINR } from '@/lib/money';
 import type { EventStatus } from '@/types/database';
-import { OrderStatusBadge } from './OrderStatusBadge';
 import { useOrdersList, type OrderListRow } from './useOrders';
 
 const ALL_STATUSES: EventStatus[] = [
@@ -35,10 +39,27 @@ export function OrdersListPage() {
   const { data: biz } = useBusinessSettings();
   const billPrefix = biz?.bill_prefix ?? 'BILL-';
 
-  const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState<'all' | EventStatus>('all');
-  const [fromDate, setFromDate] = useState('');
-  const [toDate, setToDate] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get('q') ?? '';
+  const statusFilter = (searchParams.get('status') as 'all' | EventStatus) || 'all';
+  const fromDate = searchParams.get('from') ?? '';
+  const toDate = searchParams.get('to') ?? '';
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+
+  const updateParam = (key: string, val: string) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (!val || (key === 'status' && val === 'all')) {
+          next.delete(key);
+        } else {
+          next.set(key, val);
+        }
+        return next;
+      },
+      { replace: true },
+    );
+  };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -50,10 +71,16 @@ export function OrdersListPage() {
       return (
         (row.title?.toLowerCase().includes(q) ?? false) ||
         (row.client_name?.toLowerCase().includes(q) ?? false) ||
-        `${billPrefix}${row.bill_no}`.toLowerCase().includes(q)
+        `${billPrefix}${row.bill_no}`.toLowerCase().includes(q) ||
+        String(row.bill_no).includes(q)
       );
     });
   }, [data, search, statusFilter, fromDate, toDate, billPrefix]);
+
+  const statusChips = [
+    { value: 'all', label: t('orders.allStatuses') },
+    ...ALL_STATUSES.map((s) => ({ value: s, label: t(EVENT_STATUS_KEY[s]) })),
+  ];
 
   const columns: DataTableColumn<OrderListRow>[] = [
     {
@@ -89,134 +116,191 @@ export function OrdersListPage() {
     {
       key: 'status',
       header: t('common.status'),
-      cell: (row) => <OrderStatusBadge status={row.status} />,
+      cell: (row) => <StatusBadge status={row.status} />,
     },
     {
       key: 'bill_total',
       header: t('orders.billTotal'),
-      className: 'text-right tabular-nums font-medium',
-      cell: (row) => formatINR(row.bill_total_paise),
+      className: 'text-right',
+      cell: (row) => <MoneyText paise={row.bill_total_paise} />,
     },
     {
       key: 'received',
       header: t('orders.received'),
-      className: 'text-right tabular-nums text-emerald-700',
-      cell: (row) => formatINR(row.received_paise),
+      className: 'text-right',
+      cell: (row) => <MoneyText paise={row.received_paise} tone="received" />,
     },
     {
       key: 'due',
       header: t('orders.due'),
-      className: 'text-right tabular-nums font-medium',
-      cell: (row) => formatINR(row.due_paise),
+      className: 'text-right',
+      cell: (row) => (
+        <MoneyText paise={row.due_paise} tone={row.due_paise > 0 ? 'due' : 'default'} />
+      ),
+    },
+    {
+      key: 'actions',
+      header: '',
+      className: 'w-10 text-right',
+      cell: (row) => (
+        <div className="relative inline-block">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={t('common.actions')}
+            onClick={() => setOpenMenuId((prev) => (prev === row.event_id ? null : row.event_id))}
+          >
+            <MoreVertical className="h-4 w-4" />
+          </Button>
+          {openMenuId === row.event_id && (
+            <div
+              className="absolute right-0 top-10 z-30 min-w-32 rounded-md border bg-popover p-1 text-left shadow-md"
+              onMouseLeave={() => setOpenMenuId(null)}
+            >
+              <Link
+                to={`/orders/${row.event_id}`}
+                onClick={() => setOpenMenuId(null)}
+                className="block rounded px-3 py-1.5 text-sm hover:bg-muted"
+              >
+                {t('calendar.openOrder')}
+              </Link>
+              {canCreate && (
+                <Link
+                  to={`/orders/${row.event_id}/edit`}
+                  onClick={() => setOpenMenuId(null)}
+                  className="block rounded px-3 py-1.5 text-sm hover:bg-muted"
+                >
+                  {t('common.edit')}
+                </Link>
+              )}
+            </div>
+          )}
+        </div>
+      ),
     },
   ];
 
   return (
     <div className="mx-auto max-w-6xl space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-bold tracking-tight">{t('orders.title')}</h1>
-        {canCreate && (
-          <div className="flex items-center gap-2">
-            <Button asChild variant="outline">
-              <Link to="/orders/new?mode=direct">
-                <Zap className="h-4 w-4" />
-                {t('orders.directOrder')}
-              </Link>
-            </Button>
-            <Button asChild>
-              <Link to="/orders/new">
-                <Plus className="h-4 w-4" />
-                {t('orders.newOrder')}
-              </Link>
-            </Button>
-          </div>
-        )}
-      </div>
+      <PageHeader
+        title={t('orders.title')}
+        actions={
+          canCreate && (
+            <>
+              <Button asChild variant="outline" size="sm">
+                <Link to="/orders/new?mode=direct">
+                  <Zap className="h-4 w-4" />
+                  {t('orders.directOrder')}
+                </Link>
+              </Button>
+              <Button asChild size="sm">
+                <Link to="/orders/new">
+                  <Plus className="h-4 w-4" />
+                  {t('orders.newOrder')}
+                </Link>
+              </Button>
+            </>
+          )
+        }
+      />
 
-      <DataTable
-        data={filtered}
-        columns={columns}
-        getRowId={(r) => r.event_id}
+      <ListToolbar
         search={search}
-        onSearchChange={setSearch}
+        onSearchChange={(v) => updateParam('q', v)}
         searchPlaceholder={t('orders.searchPlaceholder')}
-        isLoading={isLoading}
-        isError={isError}
-        errorMessage={error instanceof Error ? error.message : undefined}
-        onRetry={() => void refetch()}
-        emptyTitle={t('orders.empty')}
-        toolbar={
-          <div className="flex flex-wrap items-center gap-2">
-            <select
-              aria-label={t('common.status')}
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value as 'all' | EventStatus)}
-              className="h-10 rounded-md border border-input bg-background px-2.5 text-sm"
-            >
-              <option value="all">{t('orders.allStatuses')}</option>
-              {ALL_STATUSES.map((s) => (
-                <option key={s} value={s}>
-                  {t(EVENT_STATUS_KEY[s])}
-                </option>
-              ))}
-            </select>
-            <div className="flex items-center gap-1.5">
-              <Input
-                type="date"
-                aria-label={t('orders.fromDate')}
-                value={fromDate}
-                onChange={(e) => setFromDate(e.target.value)}
-                className="h-10 w-36 text-sm"
-              />
-              <span className="text-xs text-muted-foreground">–</span>
-              <Input
-                type="date"
-                aria-label={t('orders.toDate')}
-                value={toDate}
-                onChange={(e) => setToDate(e.target.value)}
-                className="h-10 w-36 text-sm"
-              />
-            </div>
+        chips={statusChips}
+        activeChip={statusFilter}
+        onChipChange={(v) => updateParam('status', v)}
+        extra={
+          <div className="flex items-center gap-2">
+            <Input
+              type="date"
+              aria-label={t('orders.fromDate')}
+              value={fromDate}
+              onChange={(e) => updateParam('from', e.target.value)}
+              className="w-36"
+            />
+            <Input
+              type="date"
+              aria-label={t('orders.toDate')}
+              value={toDate}
+              onChange={(e) => updateParam('to', e.target.value)}
+              className="w-36"
+            />
           </div>
         }
-        renderMobileCard={(row) => (
-          <Card
-            onClick={() => navigate(`/orders/${row.event_id}`)}
-            className="space-y-2 p-3.5 cursor-pointer hover:bg-muted/20"
-          >
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <span className="font-mono text-xs font-semibold text-primary">
-                  {billPrefix}
-                  {row.bill_no}
-                </span>
-                <p className="truncate font-semibold">
-                  {row.title || t('orders.title')}
-                </p>
-                {row.client_name && (
-                  <p className="truncate text-xs text-muted-foreground">
-                    {row.client_name}
-                  </p>
-                )}
-              </div>
-              <OrderStatusBadge status={row.status} />
-            </div>
-
-            <div className="flex items-center justify-between border-t pt-2 text-xs">
-              <span className="text-muted-foreground">{formatDate(row.event_date)}</span>
-              <div className="flex items-center gap-3 tabular-nums">
-                <span>
-                  {t('orders.billTotal')}:{' '}
-                  <strong>{formatINR(row.bill_total_paise)}</strong>
-                </span>
-                <span>
-                  {t('orders.due')}: <strong>{formatINR(row.due_paise)}</strong>
-                </span>
-              </div>
-            </div>
-          </Card>
-        )}
       />
+
+      {isLoading ? (
+        <div className="space-y-2">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-20 animate-pulse rounded-lg border bg-muted/40" />
+          ))}
+        </div>
+      ) : isError ? (
+        <Card>
+          <CardContent className="flex items-center justify-between p-4 text-sm text-destructive">
+            <span>{error instanceof Error ? error.message : t('common.loadError')}</span>
+            <Button type="button" variant="outline" size="sm" onClick={() => void refetch()}>
+              {t('common.retry')}
+            </Button>
+          </CardContent>
+        </Card>
+      ) : (
+        <ResponsiveList
+          data={filtered}
+          columns={columns}
+          getRowId={(r) => r.event_id}
+          emptyState={
+            <EmptyState
+              message={t('orders.empty')}
+              action={
+                canCreate && (
+                  <Button onClick={() => navigate('/orders/new')}>
+                    <Plus className="h-4 w-4" />
+                    {t('orders.newOrder')}
+                  </Button>
+                )
+              }
+            />
+          }
+          renderCard={(row) => (
+            <Link
+              to={`/orders/${row.event_id}`}
+              className="block rounded-lg border bg-card p-3.5 shadow-sm transition-colors hover:bg-muted/30 space-y-2"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <span className="font-mono font-semibold text-primary">
+                      {billPrefix}
+                      {row.bill_no}
+                    </span>
+                    <span>·</span>
+                    <span>{formatDate(row.event_date)}</span>
+                  </div>
+                  <p className="truncate font-semibold">{row.title || t('orders.title')}</p>
+                  {row.client_name && (
+                    <p className="truncate text-xs text-muted-foreground">{row.client_name}</p>
+                  )}
+                </div>
+                <StatusBadge status={row.status} />
+              </div>
+
+              <div className="flex items-center justify-between border-t pt-2 text-xs">
+                <span className="text-muted-foreground">
+                  {t('orders.billTotal')}: <MoneyText paise={row.bill_total_paise} />
+                </span>
+                <span>
+                  {t('orders.due')}:{' '}
+                  <MoneyText paise={row.due_paise} tone={row.due_paise > 0 ? 'due' : 'default'} />
+                </span>
+              </div>
+            </Link>
+          )}
+        />
+      )}
     </div>
   );
 }

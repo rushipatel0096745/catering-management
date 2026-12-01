@@ -1,46 +1,46 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { PlaceholderPage } from '@/components/common/PlaceholderPage';
 import { AppShell } from '@/components/layout/AppShell';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { RequireAuth } from '@/features/auth/RequireAuth';
 import { RequireRole } from '@/features/auth/RequireRole';
-import { CalendarPage } from '@/features/calendar/CalendarPage';
-import { DashboardPage } from '@/features/dashboard/DashboardPage';
-import { DishDetailPage } from '@/features/dishes/DishDetailPage';
-import { DishesPage } from '@/features/dishes/DishesPage';
-import { EquipmentDetailPage } from '@/features/equipment/EquipmentDetailPage';
-import { EquipmentPage } from '@/features/equipment/EquipmentPage';
-import { InventoryPage } from '@/features/inventory/InventoryPage';
-import { ItemDetailPage } from '@/features/inventory/ItemDetailPage';
-import { ItemsPage } from '@/features/inventory/ItemsPage';
-import { MovementsPage } from '@/features/inventory/MovementsPage';
-import { PurchasePage } from '@/features/inventory/PurchasePage';
-import { CashbookPage } from '@/features/cashbook/CashbookPage';
-import { ExpenseFormPage } from '@/features/expenses/ExpenseFormPage';
-import { ExpensesListPage } from '@/features/expenses/ExpensesListPage';
-import { OrderDetailPage } from '@/features/orders/OrderDetailPage';
-import { OrderFormPage } from '@/features/orders/OrderFormPage';
-import { OrdersListPage } from '@/features/orders/OrdersListPage';
-import { SettingsPage } from '@/features/settings/SettingsPage';
-import { AttendancePage } from '@/features/staff/AttendancePage';
-import { StaffDetailPage } from '@/features/staff/StaffDetailPage';
-import { StaffPage } from '@/features/staff/StaffPage';
-import { VendorDetailPage } from '@/features/vendors/VendorDetailPage';
-import { VendorsPage } from '@/features/vendors/VendorsPage';
 import type { AppRole } from '@/types/database';
 
-const ReportsPage = lazy(() =>
-  import('@/features/reports/ReportsPage').then((m) => ({ default: m.ReportsPage })),
-);
+const DashboardPage = lazy(() => import('@/features/dashboard/DashboardPage').then((m) => ({ default: m.DashboardPage })));
+const OrdersListPage = lazy(() => import('@/features/orders/OrdersListPage').then((m) => ({ default: m.OrdersListPage })));
+const OrderFormPage = lazy(() => import('@/features/orders/OrderFormPage').then((m) => ({ default: m.OrderFormPage })));
+const OrderDetailPage = lazy(() => import('@/features/orders/OrderDetailPage').then((m) => ({ default: m.OrderDetailPage })));
+const CalendarPage = lazy(() => import('@/features/calendar/CalendarPage').then((m) => ({ default: m.CalendarPage })));
+const DishesPage = lazy(() => import('@/features/dishes/DishesPage').then((m) => ({ default: m.DishesPage })));
+const DishDetailPage = lazy(() => import('@/features/dishes/DishDetailPage').then((m) => ({ default: m.DishDetailPage })));
+const ExpensesListPage = lazy(() => import('@/features/expenses/ExpensesListPage').then((m) => ({ default: m.ExpensesListPage })));
+const ExpenseFormPage = lazy(() => import('@/features/expenses/ExpenseFormPage').then((m) => ({ default: m.ExpenseFormPage })));
+const StaffPage = lazy(() => import('@/features/staff/StaffPage').then((m) => ({ default: m.StaffPage })));
+const StaffDetailPage = lazy(() => import('@/features/staff/StaffDetailPage').then((m) => ({ default: m.StaffDetailPage })));
+const AttendancePage = lazy(() => import('@/features/staff/AttendancePage').then((m) => ({ default: m.AttendancePage })));
+const InventoryPage = lazy(() => import('@/features/inventory/InventoryPage').then((m) => ({ default: m.InventoryPage })));
+const ItemsPage = lazy(() => import('@/features/inventory/ItemsPage').then((m) => ({ default: m.ItemsPage })));
+const ItemDetailPage = lazy(() => import('@/features/inventory/ItemDetailPage').then((m) => ({ default: m.ItemDetailPage })));
+const PurchasePage = lazy(() => import('@/features/inventory/PurchasePage').then((m) => ({ default: m.PurchasePage })));
+const MovementsPage = lazy(() => import('@/features/inventory/MovementsPage').then((m) => ({ default: m.MovementsPage })));
+const EquipmentPage = lazy(() => import('@/features/equipment/EquipmentPage').then((m) => ({ default: m.EquipmentPage })));
+const EquipmentDetailPage = lazy(() => import('@/features/equipment/EquipmentDetailPage').then((m) => ({ default: m.EquipmentDetailPage })));
+const VendorsPage = lazy(() => import('@/features/vendors/VendorsPage').then((m) => ({ default: m.VendorsPage })));
+const VendorDetailPage = lazy(() => import('@/features/vendors/VendorDetailPage').then((m) => ({ default: m.VendorDetailPage })));
+const CashbookPage = lazy(() => import('@/features/cashbook/CashbookPage').then((m) => ({ default: m.CashbookPage })));
+const ReportsPage = lazy(() => import('@/features/reports/ReportsPage').then((m) => ({ default: m.ReportsPage })));
+const SettingsPage = lazy(() => import('@/features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 
 const ALL_ROLES: AppRole[] = ['owner', 'manager', 'accountant', 'supervisor'];
 const OFFICE_ROLES: AppRole[] = ['owner', 'manager', 'accountant'];
 
-function roleGuard(roles: AppRole[], titleKey: string) {
+const RouteFallback = <div className="h-40 animate-pulse rounded-lg border bg-muted/40" />;
+
+function guard(roles: AppRole[], node: ReactNode) {
   return (
     <RequireRole roles={roles}>
-      <PlaceholderPage titleKey={titleKey} />
+      <Suspense fallback={RouteFallback}>{node}</Suspense>
     </RequireRole>
   );
 }
@@ -56,224 +56,41 @@ export const router = createBrowserRouter([
       {
         element: <AppShell />,
         children: [
-          {
-            path: '/',
-            element: (
-              <RequireRole roles={ALL_ROLES}>
-                <DashboardPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/orders',
-            element: (
-              <RequireRole roles={OFFICE_ROLES}>
-                <OrdersListPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/orders/new',
-            element: (
-              <RequireRole roles={['owner', 'manager']}>
-                <OrderFormPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/orders/:id/edit',
-            element: (
-              <RequireRole roles={['owner', 'manager']}>
-                <OrderFormPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/orders/:id',
-            element: (
-              <RequireRole roles={ALL_ROLES}>
-                <OrderDetailPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/calendar',
-            element: (
-              <RequireRole roles={['owner', 'manager', 'supervisor']}>
-                <CalendarPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/dishes',
-            element: (
-              <RequireRole roles={OFFICE_ROLES}>
-                <DishesPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/dishes/:id',
-            element: (
-              <RequireRole roles={OFFICE_ROLES}>
-                <DishDetailPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/expenses',
-            element: (
-              <RequireRole roles={ALL_ROLES}>
-                <ExpensesListPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/expenses/new',
-            element: (
-              <RequireRole roles={ALL_ROLES}>
-                <ExpenseFormPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/expenses/:id/edit',
-            element: (
-              <RequireRole roles={OFFICE_ROLES}>
-                <ExpenseFormPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/staff',
-            element: (
-              <RequireRole roles={ALL_ROLES}>
-                <StaffPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/staff/:id',
-            element: (
-              <RequireRole roles={OFFICE_ROLES}>
-                <StaffDetailPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/attendance',
-            element: (
-              <RequireRole roles={ALL_ROLES}>
-                <AttendancePage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/inventory',
-            element: (
-              <RequireRole roles={ALL_ROLES}>
-                <InventoryPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/inventory/items',
-            element: (
-              <RequireRole roles={ALL_ROLES}>
-                <ItemsPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/inventory/items/:id',
-            element: (
-              <RequireRole roles={ALL_ROLES}>
-                <ItemDetailPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/inventory/purchase',
-            element: (
-              <RequireRole roles={ALL_ROLES}>
-                <PurchasePage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/inventory/movements',
-            element: (
-              <RequireRole roles={ALL_ROLES}>
-                <MovementsPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/equipment',
-            element: (
-              <RequireRole roles={ALL_ROLES}>
-                <EquipmentPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/equipment/:id',
-            element: (
-              <RequireRole roles={ALL_ROLES}>
-                <EquipmentDetailPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/vendors',
-            element: (
-              <RequireRole roles={ALL_ROLES}>
-                <VendorsPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/vendors/:id',
-            element: (
-              <RequireRole roles={OFFICE_ROLES}>
-                <VendorDetailPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/cashbook',
-            element: (
-              <RequireRole roles={OFFICE_ROLES}>
-                <CashbookPage />
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/reports',
-            element: (
-              <RequireRole roles={OFFICE_ROLES}>
-                <Suspense fallback={<div className="h-40 animate-pulse rounded-lg border bg-muted/40" />}>
-                  <ReportsPage />
-                </Suspense>
-              </RequireRole>
-            ),
-          },
-          {
-            path: '/settings',
-            element: (
-              <RequireRole roles={['owner', 'manager']}>
-                <SettingsPage />
-              </RequireRole>
-            ),
-          },
+          { path: '/', element: guard(ALL_ROLES, <DashboardPage />) },
+          { path: '/orders', element: guard(OFFICE_ROLES, <OrdersListPage />) },
+          { path: '/orders/new', element: guard(['owner', 'manager'], <OrderFormPage />) },
+          { path: '/orders/:id/edit', element: guard(['owner', 'manager'], <OrderFormPage />) },
+          { path: '/orders/:id', element: guard(ALL_ROLES, <OrderDetailPage />) },
+          { path: '/calendar', element: guard(['owner', 'manager', 'supervisor'], <CalendarPage />) },
+          { path: '/dishes', element: guard(OFFICE_ROLES, <DishesPage />) },
+          { path: '/dishes/:id', element: guard(OFFICE_ROLES, <DishDetailPage />) },
+          { path: '/expenses', element: guard(ALL_ROLES, <ExpensesListPage />) },
+          { path: '/expenses/new', element: guard(ALL_ROLES, <ExpenseFormPage />) },
+          { path: '/expenses/:id/edit', element: guard(OFFICE_ROLES, <ExpenseFormPage />) },
+          { path: '/staff', element: guard(ALL_ROLES, <StaffPage />) },
+          { path: '/staff/:id', element: guard(OFFICE_ROLES, <StaffDetailPage />) },
+          { path: '/attendance', element: guard(ALL_ROLES, <AttendancePage />) },
+          { path: '/inventory', element: guard(ALL_ROLES, <InventoryPage />) },
+          { path: '/inventory/items', element: guard(ALL_ROLES, <ItemsPage />) },
+          { path: '/inventory/items/:id', element: guard(ALL_ROLES, <ItemDetailPage />) },
+          { path: '/inventory/purchase', element: guard(ALL_ROLES, <PurchasePage />) },
+          { path: '/inventory/movements', element: guard(ALL_ROLES, <MovementsPage />) },
+          { path: '/equipment', element: guard(ALL_ROLES, <EquipmentPage />) },
+          { path: '/equipment/:id', element: guard(ALL_ROLES, <EquipmentDetailPage />) },
+          { path: '/vendors', element: guard(ALL_ROLES, <VendorsPage />) },
+          { path: '/vendors/:id', element: guard(OFFICE_ROLES, <VendorDetailPage />) },
+          { path: '/cashbook', element: guard(OFFICE_ROLES, <CashbookPage />) },
+          { path: '/reports', element: guard(OFFICE_ROLES, <ReportsPage />) },
+          { path: '/settings', element: guard(['owner', 'manager'], <SettingsPage />) },
           {
             path: '/audit',
-            element: roleGuard(['owner', 'manager'], 'nav.audit'),
+            element: (
+              <RequireRole roles={['owner', 'manager']}>
+                <PlaceholderPage titleKey="nav.audit" />
+              </RequireRole>
+            ),
           },
-          {
-            path: '*',
-            element: <Navigate to="/" replace />,
-          },
+          { path: '*', element: <Navigate to="/" replace /> },
         ],
       },
     ],
