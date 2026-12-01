@@ -20,6 +20,7 @@ const AUTH_STORAGE_KEY = getAuthStorageKey();
 
 const IS_QUICK = process.env.E2E_QUICK === '1';
 const TAKE_SCREENSHOTS = process.env.SCREENSHOTS === '1';
+const SCREENSHOT_DIR = process.env.SCREENSHOT_DIR || 'after';
 
 const VIEWPORTS = IS_QUICK
   ? ([{ name: 'mobile', width: 375, height: 812 }] as const)
@@ -142,14 +143,7 @@ for (const role of ACTIVE_ROLES) {
         for (const path of routesToCheck) {
           await page.goto(path);
           await expect(page.locator('main')).toBeVisible({ timeout: 10_000 });
-          // TODO(Phase 5): /calendar, /expenses/new, and supervisor /orders/:id lack h1/h2 headings
-          if (
-            path !== '/calendar' &&
-            path !== '/expenses/new' &&
-            !(role === 'supervisor' && path.startsWith('/orders/'))
-          ) {
-            await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10_000 });
-          }
+          await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10_000 });
 
           const bodyText = await page.locator('body').innerText();
           expect(bodyText, `Raw translation key on ${path}`).not.toMatch(RAW_KEY_RE);
@@ -157,14 +151,11 @@ for (const role of ACTIVE_ROLES) {
           const overflow = await page.evaluate(
             () => document.documentElement.scrollWidth > window.innerWidth,
           );
-          // TODO(Phase 5): /calendar currently overflows at 375px in baseline
-          if (!(path === '/calendar' && vp.width === 375)) {
-            expect(overflow, `Horizontal overflow on ${path} at ${vp.width}px`).toBe(false);
-          }
+          expect(overflow, `Horizontal overflow on ${path} at ${vp.width}px`).toBe(false);
 
           if (TAKE_SCREENSHOTS) {
             await page.screenshot({
-              path: `e2e/screenshots/before/${role}-${vp.name}-${slugify(path)}.png`,
+              path: `e2e/screenshots/${SCREENSHOT_DIR}/${role}-${vp.name}-${slugify(path)}.png`,
               fullPage: false,
             });
           }

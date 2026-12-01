@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
+import { PageHeader } from '@/components/common/PageHeader';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/features/auth/useAuth';
 import { formatDate, formatTime } from '@/lib/format';
@@ -193,6 +194,9 @@ export function CalendarPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-4">
+      <div className="no-print">
+        <PageHeader title={t('nav.calendar')} />
+      </div>
       <div className="hidden print:block text-center text-lg font-bold">
         {monthNames[month - 1]} {year}
       </div>
@@ -200,7 +204,7 @@ export function CalendarPage() {
       {/* Header */}
       <div className="no-print flex flex-col gap-3 rounded-lg border bg-card p-3 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <Button
               type="button"
               variant="outline"

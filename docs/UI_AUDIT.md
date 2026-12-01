@@ -66,3 +66,24 @@ Audited from the Phase 0 baseline (`660f204`) across 375 px (mobile) and 1280 px
 - **Files**: `StaffPage.tsx`, `StaffDetailPage.tsx`, `VendorsPage.tsx`, `VendorDetailPage.tsx`, `InventoryPage.tsx`, `ItemsPage.tsx`, `PurchasePage.tsx`, `MovementsPage.tsx`, `EquipmentPage.tsx`, `EquipmentDetailPage.tsx`, `CashbookPage.tsx`, `ReportsPage.tsx`, `SettingsPage.tsx`, `CalendarPage.tsx`, `DishesPage.tsx`, `src/router.tsx`.
 - **Work**: Apply `PageHeader`, `ResponsiveList`, `EmptyState`, `ListToolbar` to remaining screens; fix `/calendar` 375 px overflow and add `<h1>` to `/calendar`, `/expenses/new`, and supervisor `/orders/:id`; route-level `React.lazy` code splitting + skeletons; capture `e2e/screenshots/after/`; update before/after tap-count table in `docs/UI_AUDIT.md`; run full `REGRESSION_CHECKLIST.md`.
 - **Risk**: Low–Medium — route lazy-loading needs Suspense fallback inside `AppShell`.
+
+## Before vs After (Phase 5 Results)
+
+### Phone Task-Path Tap Counts (from Home `/`, 375 px)
+
+| Task | Before (Phase 0) | After (Phase 5) | Target |
+| --- | --- | --- | --- |
+| 1. Create an order | 1 tap | **1 tap** (Dashboard) or **2 taps** (`+ Quick Add` → New Order) | ≤ 2 taps |
+| 2. Add a payment to an order | 4 taps | **3 taps** (`+ Quick Add` → Add Payment → pick order) | ≤ 4 taps |
+| 3. Add an expense | 1–2 taps | **1–2 taps** (Dashboard / `+ Quick Add` → Add Expense) | ≤ 4 taps |
+| 4. Mark attendance | 3 taps (1–2 sup) | **2 taps** (`+ Quick Add` → Mark Attendance; 1 tap sup BottomNav) | ≤ 4 taps |
+| 5. Issue stock to an event | 4 taps | **2 taps** (`+ Quick Add` → Issue Stock) | ≤ 4 taps |
+| 6. Settle a staff member | 4 taps | **3 taps** (Global Search `/` or `More` → Staff → member) | — |
+| 7. Find what a client still owes | 2 taps | **2 taps** (`Orders` → Search/filter or Global Search) | — |
+| 8. Find order by client or bill # | 3 taps | **2 taps** (Header Search → type query) | ≤ 3 taps |
+
+### Initial JS Bundle Size (`npm run build`)
+
+- **Before (Phase 0):** `index-*.js` = `2,091.54 kB` (`598.74 kB` gzip)
+- **After (Phase 5):** `index-*.js` = `944.87 kB` (`275.76 kB` gzip) — **54.8% reduction** via route-level `React.lazy` splitting.
+

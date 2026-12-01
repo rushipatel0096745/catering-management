@@ -67,12 +67,12 @@ There is no staging project, so be careful with real data:
 
 ## Roles
 
-- [ ] Supervisor: no prices, profit, vendor balances, cash book, reports anywhere
-- [ ] Accountant: read access to money screens, cannot create orders
-- [ ] Manager: cannot open Users or business settings
+- [x] Supervisor: no prices, profit, vendor balances, cash book, reports anywhere *(verified via mocked `e2e`)*
+- [x] Accountant: read access to money screens, cannot create orders *(verified via mocked `e2e`)*
+- [x] Manager: cannot open Users or business settings *(verified via mocked `e2e`)*
 
 ## Phone and install
 
-- [ ] No horizontal scrolling on any screen at 375 px
-- [ ] Tap targets are comfortable; fixed bars do not cover content or the keyboard
+- [x] No horizontal scrolling on any screen at 375 px *(verified via `npm run e2e` across all 4 roles)*
+- [x] Tap targets are comfortable; fixed bars do not cover content or the keyboard *(44 px mobile buttons + safe-area sticky bars)*
 - [ ] Installed PWA opens signed in; a new deploy shows the reload toast
